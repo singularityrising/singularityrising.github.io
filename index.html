@@ -150,6 +150,16 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="row"><button class="btn" id="nextBtn">UPGRADE LAB ▸</button><button class="btn ghost" id="againBtn">PLAY AGAIN</button><button class="btn ghost" id="wMenuBtn">MAIN MENU</button></div>
 </div>
 
+<script>
+// if start-up fails, say so instead of sitting on the loading screen for ever
+addEventListener('error', function (e) {
+  var l = document.getElementById('loading'); if (!l || l.hidden) return;
+  var gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (x) {}
+  l.style.cssText += ';letter-spacing:.02em;line-height:1.6;padding:24px;text-align:center;font-size:16px;color:#eef1fb';
+  l.textContent = gl ? 'The game couldn\u2019t load. Check your internet connection, then refresh this page.'
+    : 'This browser\u2019s 3D graphics are switched off, so the game can\u2019t start. Turn on \u201cgraphics acceleration\u201d in the browser\u2019s settings and restart it, or try a different browser.';
+}, true);
+</script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
