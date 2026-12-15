@@ -88,6 +88,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .up{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left;display:grid;gap:7px}
 .up h3{margin:0;font-family:var(--display);font-size:15px;letter-spacing:.08em}
 .up p{margin:0;font-size:13px;color:var(--dim)}
+.mklist{display:grid;gap:8px;width:min(620px,100%)}.mkcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left}.mkcard .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.4)}.mkinfo{flex:1;min-width:110px;display:grid}.mkinfo small{color:var(--dim)}.mkedit{display:flex;flex-direction:column;align-items:center;gap:10px}.mkedit[hidden]{display:none}.mkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}.chip{font-family:var(--ui);font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;min-width:34px;min-height:34px}.chip.on{border-color:var(--plasma);box-shadow:0 0 0 2px var(--plasma)}#mkPrev{position:relative;inset:auto;width:170px;height:170px;flex:none}#mkName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}#maker{gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}
 .lvbar{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.lvbar i{position:absolute;inset:0 auto 0 0;background:var(--plasma);box-shadow:0 0 8px var(--plasma)}.lvbar span{position:relative;font-size:11px;line-height:16px;display:block;text-align:center;font-weight:700}.buys{display:flex;gap:6px}.buys button{flex:1}.pips{display:flex;gap:4px}.pips i{width:18px;height:7px;border-radius:4px;background:rgba(255,255,255,.12)}.pips i.on{background:var(--plasma);box-shadow:0 0 8px var(--plasma)}
 .up button{justify-self:start;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;border-radius:999px;padding:9px 16px;border:0;background:linear-gradient(180deg,#ffe2bd,#ff8a2a);color:#180b02;cursor:pointer}
 .up button:disabled{background:rgba(255,255,255,.1);color:var(--dim);cursor:default}
@@ -127,9 +128,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="kicker">A game by Nico · Prototype</div>
   <h1 class="logo">SINGULARITY<br>RISING</h1>
   <p class="sub">An experiment at CERN goes wrong. A tiny black hole is born. Eat everything and grow.</p>
+  <div class="row" id="diffRow"><span class="hint" style="align-self:center">Difficulty:</span><button class="chip" data-d="easy">EASY</button><button class="chip" data-d="medium">MEDIUM</button><button class="chip" data-d="hard">HARD</button></div>
   <button class="btn" id="playBtn">PLAY</button>
-  <div class="row" id="lvlRow"><span class="hint" style="align-self:center">Jump to:</span><button class="btn ghost" data-l="1">1 · CERN</button><button class="btn ghost" data-l="2">2 · ALPS</button><button class="btn ghost" data-l="3">3 · EUROPE</button><button class="btn ghost" data-l="4">4 · EARTH</button><button class="btn ghost" data-l="5">5 · SPACE</button></div>
-  <button class="btn ghost" id="labBtn">UPGRADE LAB</button>
+  <div class="row" id="lvlRow"><span class="hint" style="align-self:center">Jump to:</span><button class="btn ghost" data-l="1">1 · CERN</button><button class="btn ghost" data-l="2">2 · ALPS</button><button class="btn ghost" data-l="3">3 · EUROPE</button><button class="btn ghost" data-l="4">4 · EARTH</button><button class="btn ghost" data-l="5">5 · SPACE</button><button class="btn ghost" data-l="6">6 · GALAXY</button><button class="btn ghost" data-l="7">7 · UNIVERSE</button></div>
+  <div class="row"><button class="btn ghost" id="labBtn">UPGRADE LAB</button><button class="btn ghost" id="makerBtn">ITEM MAKER</button></div>
   <p class="hint" id="startHint"><b>Tablet:</b> drag on the left side to move · tap <b>BOOST</b> to dash<br><b>Keyboard:</b> WASD or arrows · Space to boost</p>
 </div>
 
@@ -140,6 +142,22 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="ups" id="ups"></div>
   <button class="btn" id="shopGo">START ▸</button>
   <button class="link" id="shopReset">Give back all upgrades (refund tokens)</button>
+</div>
+
+<div id="maker" class="screen" hidden>
+  <div class="kicker">Design things to eat</div>
+  <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">ITEM MAKER</h1>
+  <div id="mkList" class="mklist"></div>
+  <div class="row" id="mkListBtns"><button class="btn" id="mkNew">+ NEW ITEM</button><button class="btn ghost" id="mkBack">DONE</button></div>
+  <div id="mkEdit" class="mkedit" hidden>
+    <canvas id="mkPrev" width="400" height="400"></canvas>
+    <input id="mkName" maxlength="18" placeholder="Give it a name" autocomplete="off">
+    <div class="mkrow" id="mkShape"></div>
+    <div class="mkrow" id="mkCol"></div>
+    <div class="mkrow" id="mkSize"></div>
+    <div class="mkrow" id="mkExtra"></div>
+    <div class="row"><button class="btn" id="mkSave">SAVE ITEM ▸</button><button class="btn ghost" id="mkCancel">CANCEL</button></div>
+  </div>
 </div>
 
 <div id="pause" class="screen" hidden>
@@ -342,7 +360,13 @@ const saveUp = () => { try { localStorage.setItem('sr-up', JSON.stringify(UP)); 
 // at 100: twice the speed, 80% less damage, twice the pull range, eat things 5% bigger than you. Density tops out where it did, to keep tablets smooth.
 const dupK = () => DUP + .012 * UP.density, spdK = () => 1 + .01 * UP.speed, defK = () => 1 - .008 * UP.defense, pullK = () => 1 + .01 * UP.strength, edK = () => .95 + .001 * UP.strength;
 // enemies toughen as you upgrade, so the game doesn't get too easy (up to 60% more damage and faster fire)
-const toughK = () => 1 + .6 * (UP.speed + UP.defense + UP.strength) / 300;
+// difficulty modes (Nico, 15 Dec): Easy is how round 2 played. Harder modes: slower growth, tougher and more enemies, a faster rival, more hazards, more tokens.
+const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz: 1, tok: 1 },
+  medium: { name: 'MEDIUM', grow: .8, tough: 1.5, extra: 1, rival: 1.12, hz: .75, tok: 1.5 },
+  hard: { name: 'HARD', grow: .65, tough: 2.2, extra: 2, rival: 1.25, hz: .55, tok: 2 } };
+let diff = 'medium'; try { diff = DIFFS[localStorage.getItem('sr-diff')] ? localStorage.getItem('sr-diff') : 'medium'; } catch (e) {}
+const DF = () => DIFFS[diff];
+const toughK = () => (1 + .6 * (UP.speed + UP.defense + UP.strength) / 300) * DF().tough;
 function defType(name, o) {
   const t = { name, label: o.label, size: o.size, cy: o.cy ?? o.size * .6, box: o.box || null, block: o.block !== false,
     tinted: !!o.tinted, meshes: [], used: 0, alive: 0, unlocked: false, rad: o.rad || 0,
@@ -1268,48 +1292,185 @@ function tickSolar(dt) {
   if (sunHalo) { sunHalo.visible = !!(LV.sun && LV.sun.alive && LV.sun.state === 0); sunHalo.material.opacity = .75 + Math.sin(T * 1.7) * .08; }
 }
 
+/* =================== LEVELS 6 and 7 · THE MILKY WAY and THE UNIVERSE (Nico, 15 Dec) =================== */
+function addStars(world, n = 3000) {
+  const sp = new Float32Array(n * 3), scol = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { _v.set(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize().multiplyScalar(700); sp.set([_v.x, _v.y, _v.z], i * 3); const k = rand(.5, 1.6), t = pick([[1, 1, 1], [1, .85, .7], [.75, .85, 1]]); scol.set([t[0] * k, t[1] * k, t[2] * k], i * 3); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sg.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+  world.add(new THREE.Points(sg, new THREE.PointsMaterial({ size: 1.8, sizeAttenuation: false, vertexColors: true, fog: false })));
+}
+// a cloud of glowing dots laid flat below the play area
+function dotCloud(n, fn, size = .5) {
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), c = new THREE.Color();
+  for (let i = 0; i < n; i++) { fn(i, _v, c); pos.set([_v.x, _v.y, _v.z], i * 3); col.set([c.r, c.g, c.b], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size, map: softTex, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pts.frustumCulled = false; return pts;
+}
+function softBlob(color, scale, opacity, y = -3) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity }));
+  s.scale.setScalar(scale); s.position.y = y; return s;
+}
+// a flat spiral-galaxy disc with glowing arms, r across
+function spiralGeo(r, c1, c2, arms = 2, seed = 0) {
+  const g = new THREE.RingGeometry(r * .02, r, 72, 14), p = g.attributes.position, col = new Float32Array(p.count * 3), a = new THREE.Color(c1), b = new THREE.Color(c2), cc = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), rr = Math.hypot(x, y) / r, th = Math.atan2(y, x);
+    const arm = Math.pow(.5 + .5 * Math.cos(arms * (th - Math.log(rr + .05) * 3.2 + seed)), 3);
+    const k = Math.max(0, (1 - rr) * (.25 + arm * .9) + Math.max(0, .35 - rr) * 3);
+    cc.copy(b).lerp(a, Math.max(0, 1 - rr * 1.6)).multiplyScalar(k * 1.6); col.set([cc.r, cc.g, cc.b], i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.rotateX(-PI / 2); return g;
+}
+const glowBall = (r, hex, k = 2, o = {}) => P(S(r, 16, 12), hex, o, k);
+const blobs = (n, R, r0, r1, cols, k = 1.4, flat = 1) => Array.from({ length: n }, () => { _v.set(rand(-1, 1), rand(-1, 1) * flat, rand(-1, 1)).normalize().multiplyScalar(rand(0, R)); return glowBall(rand(r0, r1), pick(cols), k, { x: _v.x, y: _v.y, z: _v.z }); });
+const STARRED = (x, y, z, o) => { PC(0xff7a40, 0x9a1a10, fbm(x * 3 + 4, y * 3 + z * 3 + T * .2) * 1.5 - .3, o); o.multiplyScalar(2); };
+const GOLDEN = (x, y, z, o) => { PC(0xfff2c8, 0xff9a30, fbm(x * 4 + 1, y * 4 + z * 4) * 1.4 - .3, o); o.multiplyScalar(2.6); };
+let galaxyBg = null;
+function buildGalaxy() {
+  const world = LV.group;
+  world.add(skyDome(0x020208, 0x070a1c, 0x020208)); addStars(world);
+  galaxyBg = new THREE.Group(); world.add(galaxyBg);
+  galaxyBg.add(dotCloud(26000, (i, v, c) => {
+    const arm = i % 4, t = Math.pow(Math.random(), .7), r = 6 + t * 110, th = arm * PI / 2 + Math.log(r) * 2.3 + rand(-.35, .35) * (1.2 - t * .6);
+    v.set(Math.cos(th) * r + rand(-3, 3), -4 - rand(0, 2), Math.sin(th) * r + rand(-3, 3));
+    c.set(pick([0x9fc0ff, 0xffffff, 0xffd8a8, 0xff9ad0])).multiplyScalar(rand(.12, .45) * (1 - t * .5));
+  }, .9));
+  galaxyBg.add(softBlob(0xffcf8a, 70, .55), softBlob(0xff9a60, 30, .7));
+  world.add(new THREE.PointLight(0xfff0d8, 2.2, 0, 0));
+  defType('gdust', { label: 'space dust', size: .1, cy: 0, count: 160, tinted: true, solid: [lumpGeo(.06, 1, 0xffffff, .3)] });
+  defType('gcomet', { label: 'comets', size: .2, cy: 0, count: 70, solid: [lumpGeo(.07, 3, 0x7a7068, .3)], glow: [P(C(.01, .07, .55, 8), 0x9fe8ff, { rx: -PI / 2, z: -.3 }, 1.2)] });
+  defType('rdwarf', { label: 'red dwarf stars', size: .3, cy: 0, count: 90, glow: [glowBall(.15, 0xff5a3a, 1.8)] });
+  defType('ystar', { label: 'yellow stars', size: .55, cy: 0, count: 60, glow: [glowBall(.27, 0xfff0b0, 2.2)] });
+  defType('starsys', { label: 'solar systems', size: .9, cy: 0, count: 30, glow: [glowBall(.16, 0xffe08a, 2.4), P(TOR(.36, .008, 4, 40), 0x8aa0d0, { rx: PI / 2 }, 1.2), P(TOR(.52, .008, 4, 48), 0x8aa0d0, { rx: PI / 2 }, 1.2)],
+    solid: [P(S(.05, 8, 6), 0x3a7ad8, { x: .36 }), P(S(.07, 8, 6), 0xd8a060, { x: -.52 * .7, z: .52 * .7 })] });
+  defType('bgiant', { label: 'blue giant stars', size: 1.4, cy: 0, count: 16, glow: [glowBall(.7, 0x9fc8ff, 2.4)] });
+  defType('nebula', { label: 'nebulas', size: 2.2, cy: 0, count: 7, glow: blobs(9, .9, .35, .7, [0xff5ec4, 0x7c5cff, 0x3fa9ff, 0xff8a9a], 1, .5) });
+  defType('gcluster', { label: 'star clusters', size: 3, cy: 0, count: 5, glow: blobs(40, 1.4, .06, .14, [0xffffff, 0xfff0c8, 0xcfe0ff], 2.2) });
+  defType('pulsar', { label: 'pulsars', size: 3.8, cy: 0, count: 4, glow: [glowBall(.75, 0xdff0ff, 3), P(C(.04, .45, 5, 10), 0x9fd8ff, { y: 2.6, rz: .5 }, 1.6), P(C(.45, .04, 5, 10), 0x9fd8ff, { y: -2.6, rz: .5 }, 1.6)] });
+  defType('rsuper', { label: 'red supergiant stars', size: 5, cy: 0, count: 3, rad: 2.6, glow: [planetGeo(2.7, STARRED)] });
+  defType('gcore', { label: 'THE GALACTIC CORE', size: 8, cy: 0, count: 1, rad: 6.5, shadow: false, glow: [planetGeo(6.5, GOLDEN)] });
+}
+function popGalaxy() {
+  const ALLG = [-76, 76, -46, 46];
+  spawn('gcore', 0, 0, 0, {});
+  for (let i = 0; i < 3; i++) place('rsuper', ALLG, { rad: 3.2 });
+  for (let i = 0; i < 4; i++) place('pulsar', ALLG, { rad: 2.5 });
+  for (let i = 0; i < 5; i++) place('gcluster', ALLG, { rad: 2 });
+  for (let i = 0; i < 7; i++) place('nebula', ALLG, { rad: 1.6 });
+  for (let i = 0; i < 16; i++) place('bgiant', ALLG, { rad: 1 });
+  for (let i = 0; i < 30; i++) place('starsys', ALLG, { rad: .6 }, false);
+  for (let i = 0; i < 60; i++) place('ystar', ALLG, { rad: .35 }, false);
+  for (let i = 0; i < 90; i++) place('rdwarf', ALLG, { rad: .2 }, false);
+  for (let i = 0; i < 70; i++) place('gcomet', ALLG, { rad: .15, ry: rand(0, TAU) }, false);
+  nearStart('gdust', 50, 1, 9, { tint: pick([0x8a847b, 0xa89a88]) }); nearStart('rdwarf', 8, 2, 9, {});
+  for (let i = 0; i < 110; i++) place('gdust', ALLG, { rad: .05, tint: pick([0x8a847b, 0x6f6a62, 0xa89a88, 0x9aa8c8]) }, false);
+}
+let webBg = null;
+function buildUniverse() {
+  const world = LV.group;
+  world.add(skyDome(0x010106, 0x05051a, 0x010106)); addStars(world, 2000);
+  // the cosmic web: glowing threads joining clumps of galaxies
+  const nodes = Array.from({ length: 26 }, () => new THREE.Vector3(rand(-120, 120), -5, rand(-80, 80)));
+  const links = []; for (const a of nodes) { const near = nodes.filter(b => b !== a).sort((p, q) => p.distanceTo(a) - q.distanceTo(a)).slice(0, 3); for (const b of near) links.push([a, b]); }
+  webBg = dotCloud(30000, (i, v, c) => {
+    if (i % 5 === 0) { const n = pick(nodes); v.set(n.x + rand(-5, 5), n.y - rand(0, 2), n.z + rand(-5, 5)); c.set(pick([0xffd8f0, 0xffffff, 0xbfd0ff])).multiplyScalar(rand(.4, 1)); return; }
+    const [a, b] = pick(links), t = Math.random(); v.lerpVectors(a, b, t); v.x += rand(-2, 2); v.z += rand(-2, 2); v.y -= rand(0, 2);
+    c.set(pick([0x7c8cff, 0xb07cff, 0xff7cc8, 0x7cd0ff])).multiplyScalar(rand(.12, .4));
+  }, 1);
+  world.add(webBg, softBlob(0x6a5cff, 120, .18, -6));
+  world.add(new THREE.PointLight(0xe8e0ff, 1.6, 0, 0));
+  defType('ugas', { label: 'gas clouds', size: .1, cy: 0, count: 160, tinted: true, glow: [P(S(.06, 8, 6), 0xffffff, {}, .9), P(S(.04, 8, 6), 0xffffff, { x: .05, y: .02 }, .9)] });
+  defType('uclust', { label: 'star clusters', size: .3, cy: 0, count: 90, glow: blobs(6, .14, .03, .05, [0xffffff, 0xfff0c8, 0xbfe0ff], 2.2) });
+  defType('dwarfg', { label: 'dwarf galaxies', size: .55, cy: 0, count: 60, tinted: true, glow: [P(S(.28, 14, 10), 0xffffff, { sy: .3 }, 1), P(S(.12, 10, 8), 0xffffff, { sy: .5 }, 1.8)] });
+  defType('spiralg', { label: 'spiral galaxies', size: .9, cy: 0, count: 30, glow: [spiralGeo(.5, 0xfff0d0, 0x6a8cff)] });
+  defType('ellipg', { label: 'elliptical galaxies', size: 1.4, cy: 0, count: 16, glow: [planetGeo(.7, (x, y, z, o) => { PC(0xffe8c0, 0xc07a40, Math.abs(y) * 1.4, o); o.multiplyScalar(1.6); })].map(g => g.scale(1.4, .6, 1)) });
+  defType('quasar', { label: 'quasars', size: 2.2, cy: 0, count: 7, glow: [glowBall(.35, 0xffffff, 3), P(new THREE.RingGeometry(.45, 1.15, 40, 2), 0xff9a40, { rx: -PI / 2 + .3 }, 1.6), P(C(.02, .28, 4.5, 8), 0x9fd0ff, { y: 2.4, rz: .4 }, 1.8), P(C(.28, .02, 4.5, 8), 0x9fd0ff, { y: -2.4, rz: .4 }, 1.8)] });
+  defType('galcl', { label: 'galaxy clusters', size: 3, cy: 0, count: 5, glow: Array.from({ length: 12 }, (_, k) => { const g = spiralGeo(rand(.18, .35), 0xfff0d0, pick([0x6a8cff, 0xff7cc8, 0x9fffd0]), 2, k); g.rotateY(rand(0, TAU)); g.translate(rand(-1.4, 1.4), rand(-.3, .3), rand(-1.4, 1.4)); return g; }) });
+  defType('andromeda', { label: 'THE ANDROMEDA GALAXY', size: 3.8, cy: 0, count: 1, glow: [spiralGeo(2.6, 0xfff2d8, 0x8aa0ff, 2, 1)] });
+  defType('supercl', { label: 'superclusters', size: 5, cy: 0, count: 3, rad: 2.5, glow: blobs(60, 3, .08, .22, [0xffffff, 0xffd8f0, 0xbfd0ff, 0xb07cff], 1.8, .4) });
+  defType('gwall', { label: 'THE GREAT WALL OF GALAXIES', size: 8, cy: 0, count: 1, rad: 6, shadow: false, glow: blobs(220, 6.5, .12, .32, [0xffffff, 0xffd8f0, 0xbfd0ff, 0xb07cff, 0x7cd0ff], 2, .35) });
+}
+function popUniverse() {
+  const ALLU = [-76, 76, -46, 46];
+  spawn('gwall', 0, 0, 0, {}); LV.spin = [];
+  for (let i = 0; i < 3; i++) place('supercl', ALLU, { rad: 3 });
+  const an = place('andromeda', ALLU, { rad: 2.8, rx: .35 }); if (an) LV.spin.push(an);
+  for (let i = 0; i < 5; i++) place('galcl', ALLU, { rad: 2 });
+  for (let i = 0; i < 7; i++) place('quasar', ALLU, { rad: 1.6 });
+  for (let i = 0; i < 16; i++) place('ellipg', ALLU, { rad: 1 });
+  for (let i = 0; i < 30; i++) { const s = place('spiralg', ALLU, { rad: .6, rx: rand(-.5, .5) }, false); if (s) LV.spin.push(s); }
+  for (let i = 0; i < 60; i++) place('dwarfg', ALLU, { rad: .35, tint: pick([0xffe8c0, 0xbfd0ff, 0xffc8e8]) }, false);
+  for (let i = 0; i < 90; i++) place('uclust', ALLU, { rad: .2 }, false);
+  nearStart('ugas', 50, 1, 9, { tint: pick([0xb07cff, 0x7cd0ff, 0xff7cc8]) }); nearStart('uclust', 8, 2, 9, {});
+  for (let i = 0; i < 110; i++) place('ugas', ALLU, { rad: .05, tint: pick([0xb07cff, 0x7cd0ff, 0xff7cc8, 0xffffff]) }, false);
+}
+function tickSpin(dt) { for (const s of LV.spin || []) if (s.alive && !s.state) { s.ry += dt * .25; writeMatrix(s); } }
+
 /* =================== the levels =================== */
 const LEVELS = [
   { title: 'CERN EXPERIMENT CAVERN', unit: 1, build: buildCERN, populate: popCERN, start: new THREE.Vector3(0, .3, 18),
     reserved: (x, z) => Math.abs(x) < 19.5 && Math.abs(z) < 15, okAt: (x, z) => !(Math.abs(x) < 19 && Math.abs(z) < 14),
     env: { bg: 0x05070d, fog: 0x070b16, fogK: .011, hemi: [0xbfd4ff, 0x3a3226, 1.15], sun: [0xfff1dc, 2.3], exp: .9, bloom: .45 },
-    patrol: { name: 'Security drones', at: [1.2, 3.2], n: 2, cd: [4.5, 7], shot: .9, dmg: .05, spd: .9 },
-    boss: { name: 'Containment Drone', short: 'drone', n: 8, fire: 1, spd: 1, dmg: 1, color: 0xff2a3a, body: 0x2a3040 },
+    patrol: { name: 'Security drones', unit: ['drone', 'drones'], look: 'drone', col: 0xffb020, body: 0x3a4152, at: [1.2, 3.2], n: 2, cd: [4.5, 7], shot: .9, dmg: .05, spd: .9 },
+    boss: { name: 'Containment Drone', short: 'drone', look: 'drone', shape: 'ico', minis: 'drones', n: 8, fire: 1, spd: 1, dmg: 1, color: 0xff2a3a, body: 0x2a3040 },
     tips: ['Eat the tiny stuff to grow: bolts, cups, hard hats!'], winTitle: 'CAVERN<br>DEVOURED', next: 'Next stop: the Swiss Alps.' },
   { title: 'THE SWISS ALPS', unit: 40, build: buildAlps, populate: popAlps, start: new THREE.Vector3(0, .3, 12),
     reserved: (x, z, rad) => Math.hypot(x, z + 30) < 12 || (Math.abs(x - 52) < 11 && Math.abs(z + 22) < 4) || (rad > .2 && (Math.abs(z - 34) < 1.3 + rad || Math.abs(z - 18) < 1.2 + rad)),
     okAt: (x, z) => Math.hypot(x, z + 30) > 11 && !(Math.abs(x - 52) < 10 && Math.abs(z + 22) < 3),
     env: { bg: 0xa8c8e8, fog: 0xc8dbec, fogK: .0055, hemi: [0xd6e8ff, 0x6b6250, 1.0], sun: [0xfff2df, 3.0], exp: .78, bloom: .22 },
-    patrol: { name: 'Mountain rescue drones', at: [.8, 2.2, 4.2], n: 3, cd: [3.8, 6], shot: 1, dmg: .05, spd: 1 },
-    boss: { name: 'Glacier Guardian', short: 'guardian', n: 10, fire: .85, spd: 1.1, dmg: 1.15, color: 0xff8a00, body: 0xc9d3de },
+    hazards: ['graviton'], hzEvery: 40,
+    patrol: { name: 'Mountain rescue helicopters', unit: ['helicopter', 'helicopters'], look: 'heli', col: 0xff3b30, body: 0xe4e8ec, at: [.8, 2.2, 4.2], n: 3, cd: [3.8, 6], shot: 1, dmg: .05, spd: 1 },
+    boss: { name: 'Glacier Guardian', short: 'guardian', look: 'crystal', shape: 'octa', minis: 'ice crystals', mbody: 0xbfe0f0, n: 10, fire: .85, spd: 1.1, dmg: 1.15, color: 0xff8a00, body: 0xc9d3de },
     intro: ['The black hole bursts out of CERN and races into the mountains…', 'Welcome to the Swiss Alps.', 'Eat your way up to the mighty Matterhorn.'],
     tips: ['Start small: rocks, sledges, sheep!'], winTitle: 'ALPS<br>SWALLOWED', next: 'Next stop: all of Europe.' },
   { title: 'EUROPE', unit: 25000, map: true, build: buildEurope, populate: popEurope, start: new THREE.Vector3(-31, .3, 7),
     okAt: (x, z, it) => it.walker === 'sea' ? !landAt(x, z) : it.walker === 'land' ? landAt(x, z) : true,
     env: { bg: 0x9ec2e6, fog: 0xb5d0ea, fogK: .0035, hemi: [0xd8ecff, 0x40503a, 1.1], sun: [0xfff4e4, 2.8], exp: .9, bloom: .25 },
     tick: () => { if (euClouds) euClouds.position.x = Math.sin(T * .015) * 14; },
-    patrol: { name: 'Air-force drones', at: [.6, 1.5, 3, 5.5], n: 4, cd: [3.2, 5.2], shot: 1.15, dmg: .06, spd: 1.1 },
-    boss: { name: 'EuroShield Mothership', short: 'mothership', n: 12, fire: .7, spd: 1.2, dmg: 1.3, color: 0xffd400, body: 0x1b2a6b },
+    hazards: ['white'], hzEvery: 35,
+    patrol: { name: 'Air-force jets', unit: ['jet', 'jets'], look: 'jet', col: 0x3fe0ff, body: 0x7d8794, at: [.6, 1.5, 3, 5.5], n: 4, cd: [3.2, 5.2], shot: 1.15, dmg: .06, spd: 1.1 },
+    boss: { name: 'EuroShield Mothership', short: 'mothership', look: 'jet', shape: 'dodeca', minis: 'fighter jets', mbody: 0x2a3a7a, n: 12, fire: .7, spd: 1.2, dmg: 1.3, color: 0xffd400, body: 0x1b2a6b },
     intro: ['Too big for Switzerland now, it rises into the sky…', 'All of Europe is on the menu.', 'Cities, ships, the Eiffel Tower… then the Alps themselves.'],
     tips: ['You are over France. Eat cars, trees and houses!'], winTitle: 'EUROPE<br>EATEN', next: 'Next stop: the whole planet!' },
   { title: 'PLANET EARTH', unit: 200000, map: true, build: buildEarth, populate: popEarth, start: new THREE.Vector3(-17.4, .3, -33),
     okAt: (x, z, it) => it.walker === 'sea' ? !landAt(x, z) : it.walker === 'land' ? landAt(x, z) : true,
     env: { bg: 0x9ec2e6, fog: 0xb5d0ea, fogK: .003, hemi: [0xd8ecff, 0x40503a, 1.1], sun: [0xfff4e4, 2.8], exp: .9, bloom: .25 },
     tick: dt => { if (euClouds) euClouds.position.x = Math.sin(T * .015) * 14; for (const h of LV.spin || []) if (h.alive && !h.state) { h.ry += dt * 1.4; writeMatrix(h); } },
-    patrol: { name: 'Space-force drones', at: [.6, 1.4, 2.6, 4, 6], n: 4, cd: [3, 5], shot: 1.2, dmg: .06, spd: 1.15 },
-    boss: { name: 'Planetary Defence Station', short: 'station', n: 13, fire: .62, spd: 1.25, dmg: 1.4, color: 0x3fe0ff, body: 0x2a3a4a },
+    hazards: ['white', 'graviton'], hzEvery: 32,
+    patrol: { name: 'Space-force cruisers', unit: ['spaceship', 'spaceships'], look: 'cruiser', col: 0x7dff6a, body: 0x5a6470, big: 1.5, at: [.6, 1.4, 2.6, 4, 6], n: 4, cd: [3, 5], shot: 1.2, dmg: .06, spd: 1.15 },
+    boss: { name: 'Planetary Defence Station', short: 'station', look: 'cruiser', shape: 'box', minis: 'spaceships', mbody: 0x4a5560, n: 13, fire: .62, spd: 1.25, dmg: 1.4, color: 0x3fe0ff, body: 0x2a3a4a },
     intro: ['Europe was just a snack…', 'Now the whole planet is in danger.', 'Hurricanes, the Pyramids, the Himalayas… eat them all!'],
     tips: ['You are over the Atlantic. Eat boats and cars!'], winTitle: 'EARTH<br>DEVOURED', next: 'Next stop: the Solar System!' },
   { title: 'THE SOLAR SYSTEM', unit: 3e6, build: buildSolar, populate: popSolar, start: new THREE.Vector3(0, .3, 28),
     reserved: (x, z) => Math.hypot(x, z) < 11,
     env: { bg: 0x020309, fog: 0x020309, fogK: .0012, hemi: [0x8899cc, 0x1a1520, .35], sun: [0xfff1dc, .5], exp: 1, bloom: .6 },
     tick: tickSolar,
-    patrol: { name: 'Alien drones', at: [.6, 1.3, 2.5, 4, 6], n: 5, cd: [2.8, 4.6], shot: 1.25, dmg: .065, spd: 1.2 },
-    boss: { name: 'Star Eater Sentinel', short: 'sentinel', n: 14, fire: .55, spd: 1.3, dmg: 1.5, color: 0xb066ff, body: 0x1a1030 },
+    space: true, hazards: ['white', 'graviton'], hzEvery: 28,
+    patrol: { name: 'Alien flying saucers', unit: ['saucer', 'saucers'], look: 'saucer', col: 0x7dffb0, body: 0x9aa0b0, at: [.6, 1.3, 2.5, 4, 6], n: 5, cd: [2.8, 4.6], shot: 1.25, dmg: .065, spd: 1.2 },
+    boss: { name: 'Star Eater Sentinel', short: 'sentinel', look: 'saucer', shape: 'knot', minis: 'saucers', mbody: 0x6a5a8a, n: 14, fire: .55, spd: 1.3, dmg: 1.5, color: 0xb066ff, body: 0x1a1030 },
     intro: ['Earth is gone. The black hole drifts into space…', 'Welcome to the Solar System.', 'Planets, moons… and finally, the Sun itself.'],
-    tips: ['Eat space pebbles, satellites and astronauts!'], winTitle: 'SOLAR SYSTEM<br>SWALLOWED', next: 'You ate the Solar System! The Galaxy is next… one day.' }
+    tips: ['Eat space pebbles, satellites and astronauts!'], winTitle: 'SOLAR SYSTEM<br>SWALLOWED', next: 'Next stop: the Milky Way galaxy!' },
+  { title: 'THE MILKY WAY', unit: 9.46e15, space: true, build: buildGalaxy, populate: popGalaxy, start: new THREE.Vector3(0, .3, 30),
+    reserved: (x, z) => Math.hypot(x, z) < 9,
+    env: { bg: 0x020208, fog: 0x020208, fogK: .001, hemi: [0x8899cc, 0x1a1520, .35], sun: [0xfff1dc, .4], exp: 1, bloom: .7 },
+    tick: dt => { if (galaxyBg) galaxyBg.rotation.y += dt * .01; },
+    hazards: ['white', 'graviton'], hzEvery: 26, rival: { r: 1.1, k: 1, grow: 1, z: -30 },
+    patrol: { name: 'Galactic warships', unit: ['warship', 'warships'], look: 'warship', col: 0xff4fd8, body: 0x3a2a4a, big: 1.4, at: [.8, 2.2, 4.5], n: 3, cd: [2.8, 4.4], shot: 1.3, dmg: .065, spd: 1.2 },
+    boss: { name: 'Galactic Warden', short: 'warden', look: 'warship', shape: 'octa1', minis: 'warships', mbody: 0x3a2a4a, n: 15, fire: .5, spd: 1.35, dmg: 1.6, color: 0xff4fd8, body: 0x241434 },
+    intro: ['The Sun is gone. Now the whole galaxy glitters below…', 'But you are not the only black hole here.', 'Eat its food. Do NOT get eaten!'],
+    tips: ['Watch out for the RED black hole! Eat faster than it does.'], winTitle: 'GALAXY<br>GOBBLED', next: 'Next stop: the whole Universe!' },
+  { title: 'THE UNIVERSE', unit: 9.46e20, space: true, build: buildUniverse, populate: popUniverse, start: new THREE.Vector3(0, .3, 30),
+    reserved: (x, z) => Math.hypot(x, z) < 9,
+    env: { bg: 0x010106, fog: 0x010106, fogK: .0008, hemi: [0x8899cc, 0x1a1520, .35], sun: [0xfff1dc, .4], exp: 1, bloom: .75 },
+    tick: dt => { tickSpin(dt); if (webBg) webBg.rotation.y += dt * .004; },
+    hazards: ['white', 'graviton'], hzEvery: 22, hzMax: 2, rival: { r: 1.5, k: 1.08, grow: 1.15, z: -30 },
+    patrol: { name: 'Cosmic crystals', unit: ['crystal', 'crystals'], look: 'crystal', col: 0x00ffd5, body: 0x203048, big: 1.2, at: [.7, 1.8, 3.4, 5.5], n: 4, cd: [2.6, 4.2], shot: 1.35, dmg: .07, spd: 1.25 },
+    boss: { name: 'Cosmic Overlord', short: 'overlord', look: 'crystal', shape: 'dodeca1', minis: 'crystals', mbody: 0x203048, n: 16, fire: .45, spd: 1.4, dmg: 1.7, color: 0x00ffd5, body: 0x0c1824 },
+    intro: ['One galaxy was not enough…', 'Now the WHOLE UNIVERSE is on the menu.', 'And the red black hole is back, even bigger!'],
+    tips: ['Eat gas clouds and star clusters. Avoid the red black hole!'], winTitle: 'UNIVERSE<br>DEVOURED', next: 'You ate the ENTIRE UNIVERSE! More coming soon…' }
 ];
-function fmtSize(r) { const v = r * LV.def.unit; return v >= 1000 ? (v / 1000).toFixed(v < 1e4 ? 2 : 1) + ' km' : v < 10 ? v.toFixed(2) + ' m' : v.toFixed(v < 100 ? 1 : 0) + ' m'; }
+function fmtSize(r) { const v = r * LV.def.unit; if (v > 9.46e14) { const ly = v / 9.46e15; return ly >= 1e9 ? (ly / 1e9).toFixed(1) + ' billion ly' : ly >= 1e6 ? (ly / 1e6).toFixed(1) + ' million ly' : ly >= 1000 ? Math.round(ly).toLocaleString() + ' ly' : ly.toFixed(ly < 10 ? 2 : 0) + ' ly'; } return v >= 1000 ? (v / 1000).toFixed(v < 1e4 ? 2 : 1) + ' km' : v < 10 ? v.toFixed(2) + ' m' : v.toFixed(v < 100 ? 1 : 0) + ' m'; }
 function applyEnv(e) {
   scene.background = new THREE.Color(e.bg); scene.fog.color.set(e.fog);
   hemi.color.set(e.hemi[0]); hemi.groundColor.set(e.hemi[1]); hemi.intensity = e.hemi[2];
@@ -1333,16 +1494,18 @@ function densify() {
 function loadLevel(n) {
   const L = LEVELS[n - 1];
   scene.remove(LV.group); LV.group.traverse(o => { if (o.geometry) o.geometry.dispose(); });
-  for (const k in TYPES) delete TYPES[k]; TYPE_LIST.length = 0; items.length = 0; placed.length = 0; clearDrones(); euClouds = null;
+  for (const k in TYPES) delete TYPES[k]; TYPE_LIST.length = 0; items.length = 0; placed.length = 0; clearDrones(); clearHazards(); euClouds = null; galaxyBg = webBg = null;
   LV = { group: new THREE.Group(), def: L, n, wave: 0 }; scene.add(LV.group);
   hole.p.copy(L.start); hole.r = hole.rT = hole.maxR = .3; hole.vel.set(0, 0, 0); hole.boost = hole.boostCd = 0; hole.eaten = 0;
   boss.phase = 'off'; boss.t = 0; boss.g.visible = false; boss.shield.visible = true; boss.shield.scale.setScalar(1); shieldMat.uniforms.uA.value = 1;
   boss.scale = 1; boss.g.rotation.set(0, 0, 0); boss.vel.set(0, 0, 0); boss.fireCd = 3; boss.spawned = 0;
   for (const m of [boss.bandM, boss.eyeM, minionBandMat]) m.color.copy(glowCol(L.boss.color, 3.5)); boss.body.material.color.set(L.boss.body);
-  MAPC = null; applyEnv(L.env); L.build(); L.populate(); densify(); LV.total = items.length; hole.hits = 0;
+  boss.body.geometry = gget('boss_' + (L.boss.shape || 'ico'), BOSS_GEOS[L.boss.shape || 'ico']); minionMat.color.set(L.boss.mbody || 0x3a4152);
+  if (L.patrol) { patrolMat.color.copy(glowCol(L.patrol.col || 0xffb020, 3.5)); patrolBodyMat.color.set(L.patrol.body || 0x3a4152); }
+  MAPC = null; applyEnv(L.env); L.build(); L.populate(); addCustom(); densify(); resetRival(); LV.total = items.length; hole.hits = 0;
   for (const t of TYPE_LIST) for (const m of [...t.meshes, ...(t.alt || [])]) { m.count = t.used; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
   BY_SIZE = sortedTypes();
-  $('lvlTxt').textContent = `LEVEL ${n} · ${L.title}`;
+  $('lvlTxt').textContent = `LEVEL ${n} · ${L.title} · ${DF().name}`;
   tunnel.visible = false; panicT = 0; setAlarm(false); playT = 0;
 }
 let lvlT = 0;
@@ -1393,13 +1556,78 @@ const minions = [];
 const projGeo = S(.4, 12, 8), projMat = new THREE.MeshBasicMaterial({ color: glowCol(0xff5a2a, 4) });
 const projs = [];
 const minionEye = S(.32, 10, 8), patrolMat = new THREE.MeshBasicMaterial({ color: glowCol(0xffb020, 3.5) });
+/* =================== enemy looks: different on every level (Nico, 15 Dec) =================== */
+// each look builds a model about 1 unit across, facing +z. roll: spins around its nose like the old drones.
+const GEO = {}, gget = (k, fn) => GEO[k] || (GEO[k] = fn());
+const patrolBodyMat = new THREE.MeshStandardMaterial({ color: 0x3a4152, metalness: .75, roughness: .35, flatShading: true });
+const LOOKS = {
+  drone(g, body, glow) {
+    const r = new THREE.Mesh(minionBand, glow); r.rotation.x = PI / 2;
+    const e = new THREE.Mesh(minionEye, glow); e.position.z = .85;
+    g.add(new THREE.Mesh(minionGeo, body), r, e); return { roll: true };
+  },
+  heli(g, body, glow) {
+    const hull = new THREE.Mesh(gget('heliHull', () => S(.75, 16, 12).scale(.85, .8, 1.35)), body);
+    const tail = new THREE.Mesh(gget('heliTail', () => C(.1, .22, 1.9, 8).rotateX(PI / 2).translate(0, .15, -1.7)), body);
+    const fin = new THREE.Mesh(gget('heliFin', () => B(.06, .6, .4).translate(0, .45, -2.55)), body);
+    const glass = new THREE.Mesh(gget('heliGlass', () => S(.42, 12, 8).scale(1, .8, 1).translate(0, .2, .72)), glow);
+    const spin = new THREE.Group(); spin.position.y = .75;
+    spin.add(new THREE.Mesh(gget('rotor', () => B(4, .04, .18)), body), new THREE.Mesh(gget('rotor2', () => B(.18, .04, 4)), body));
+    g.add(hull, tail, fin, glass, spin); return { roll: false, spin };
+  },
+  jet(g, body, glow) {
+    g.add(new THREE.Mesh(gget('jetBody', () => C(.22, .4, 2.6, 10).rotateX(PI / 2)), body),
+      new THREE.Mesh(gget('jetNose', () => C(.22, 0, .9, 10).rotateX(-PI / 2).translate(0, 0, 1.75)), body),
+      new THREE.Mesh(gget('jetWing', () => { const s = new THREE.Shape(); s.moveTo(0, .9); s.lineTo(1.8, -.5); s.lineTo(-1.8, -.5); s.closePath();
+        return new THREE.ExtrudeGeometry(s, { depth: .08, bevelEnabled: false }).rotateX(PI / 2).translate(0, .04, -.1); }), body),
+      new THREE.Mesh(gget('jetFin', () => B(.06, .7, .6).translate(0, .4, -1.05)), body),
+      new THREE.Mesh(gget('jetCan', () => S(.2, 10, 8).scale(1, .8, 2).translate(0, .25, .7)), glow),
+      new THREE.Mesh(gget('jetFire', () => C(.3, 0, .7, 10).rotateX(-PI / 2).translate(0, 0, -1.6)), glow));
+    return { roll: false };
+  },
+  cruiser(g, body, glow) {
+    g.add(new THREE.Mesh(gget('crHull', () => B(1.3, .55, 3.2)), body),
+      new THREE.Mesh(gget('crNose', () => C(0, .75, 1.1, 4).rotateX(PI / 2).rotateZ(PI / 4).scale(1, .5, 1).translate(0, 0, 2.15)), body),
+      new THREE.Mesh(gget('crBridge', () => B(.6, .45, .9).translate(0, .45, -.5)), body),
+      new THREE.Mesh(gget('crPods', () => mergeGeometries([C(.28, .28, 1.6, 10).rotateX(PI / 2).translate(.95, 0, -.9), C(.28, .28, 1.6, 10).rotateX(PI / 2).translate(-.95, 0, -.9)])), body),
+      new THREE.Mesh(gget('crFire', () => mergeGeometries([S(.26, 10, 8).translate(.95, 0, -1.75), S(.26, 10, 8).translate(-.95, 0, -1.75), B(1.35, .08, .25).translate(0, .3, 1)])), glow));
+    return { roll: false };
+  },
+  saucer(g, body, glow) {
+    const spin = new THREE.Group();
+    spin.add(new THREE.Mesh(gget('scDisc', () => S(1.25, 24, 12).scale(1, .26, 1)), body),
+      new THREE.Mesh(gget('scDome', () => HS(.55, 16).translate(0, .18, 0)), glow),
+      new THREE.Mesh(gget('scLights', () => mergeGeometries(Array.from({ length: 10 }, (_, k) => S(.11, 8, 6).translate(Math.cos(k * TAU / 10) * 1.12, -.05, Math.sin(k * TAU / 10) * 1.12)))), glow));
+    g.add(spin); return { roll: false, spin, spinK: 3 };
+  },
+  warship(g, body, glow) {
+    g.add(new THREE.Mesh(gget('wsHull', () => C(.15, .95, 3.8, 6).rotateX(PI / 2)), body),
+      new THREE.Mesh(gget('wsWings', () => mergeGeometries([B(3.4, .1, 1.1).translate(0, 0, -.9), B(.1, 1.3, 1).translate(0, .55, -1.2)])), body),
+      new THREE.Mesh(gget('wsSpikes', () => mergeGeometries([C(0, .12, 1, 6).rotateX(PI / 2).translate(1.7, 0, -.2), C(0, .12, 1, 6).rotateX(PI / 2).translate(-1.7, 0, -.2)])), body),
+      new THREE.Mesh(gget('wsGlow', () => mergeGeometries([S(.42, 10, 8).translate(0, 0, -1.95), B(.12, .12, 2.4).translate(0, .2, .3), S(.14, 8, 6).translate(1.7, 0, -1.4), S(.14, 8, 6).translate(-1.7, 0, -1.4)])), glow));
+    return { roll: false };
+  },
+  crystal(g, body, glow) {
+    const spin = new THREE.Group();
+    spin.add(new THREE.Mesh(gget('cyOuter', () => new THREE.OctahedronGeometry(1.05, 0).scale(1, 1.5, 1)), body),
+      new THREE.Mesh(gget('cyInner', () => new THREE.OctahedronGeometry(.55, 0).scale(1, 1.5, 1)), glow),
+      new THREE.Mesh(gget('cyRing', () => TOR(1.45, .05, 6, 40).rotateX(PI / 2)), glow));
+    g.add(spin); return { roll: false, spin, spinK: 2.5 };
+  }
+};
+const BOSS_GEOS = {
+  ico: () => new THREE.IcosahedronGeometry(3.6, 1), octa: () => new THREE.OctahedronGeometry(4.4, 0), dodeca: () => new THREE.DodecahedronGeometry(3.9, 0),
+  box: () => new THREE.BoxGeometry(5.4, 5.4, 5.4, 2, 2, 2), knot: () => new THREE.TorusKnotGeometry(2.5, .95, 90, 10), octa1: () => new THREE.OctahedronGeometry(4.4, 1),
+  dodeca1: () => new THREE.DodecahedronGeometry(4.1, 1)
+};
+
 function spawnMinion(i, patrol) {
-  const g = new THREE.Group(); const b = new THREE.Mesh(minionGeo, minionMat); const r = new THREE.Mesh(minionBand, patrol ? patrolMat : minionBandMat); r.rotation.x = PI / 2;
-  const e = new THREE.Mesh(minionEye, patrol ? patrolMat : minionBandMat); e.position.z = .85; g.add(b, r, e);
-  const sc = patrol ? Math.max(.25, hole.r * .55) : 1.3; g.scale.setScalar(sc); scene.add(g);
+  const D = patrol ? (LV.def.patrol || {}) : LV.def.boss, g = new THREE.Group();
+  const info = (LOOKS[D.look] || LOOKS.drone)(g, patrol ? patrolBodyMat : minionMat, patrol ? patrolMat : minionBandMat) || {};
+  const sc = (patrol ? Math.max(.25, hole.r * .55) : 1.3) * (D.big || 1); g.scale.setScalar(sc); scene.add(g);
   let p = boss.p.clone();
   if (patrol) { const a = rand(0, TAU), d = 14 + hole.r * 6; p = new THREE.Vector3(clamp(hole.p.x + Math.cos(a) * d, -76, 76), hole.p.y + sc * 1.4, clamp(hole.p.z + Math.sin(a) * d, -46, 46)); }
-  const m = { g, p, sc, patrol: !!patrol, vel: new THREE.Vector3(rand(-1, 1), 0, rand(-1, 1)).normalize().multiplyScalar(patrol ? 2 : 14), alive: true, pulled: false, pullT: 0, fireCd: rand(2.5, 5), ph: i };
+  const m = { g, p, sc, patrol: !!patrol, vel: new THREE.Vector3(rand(-1, 1), 0, rand(-1, 1)).normalize().multiplyScalar(patrol ? 2 : 14), alive: true, pulled: false, pullT: 0, fireCd: rand(2.5, 5), ph: i, roll: info.roll, spin: info.spin, spinK: info.spinK || 14 };
   minions.push(m);
 }
 function clearDrones() {
@@ -1408,12 +1636,137 @@ function clearDrones() {
 }
 function spawnWave() {
   const P = LV.def.patrol; toast(`⚠ ${P.name} incoming! Eat them before they zap you!`, 2.8); sfx.alarm();
-  for (let k = 0; k < P.n; k++) spawnMinion(k, true);
+  for (let k = 0; k < P.n + DF().extra; k++) spawnMinion(k, true);
 }
 function fire(from, big, sc = 0) {
   const m = new THREE.Mesh(projGeo, sc ? patrolMat : projMat); m.scale.setScalar(sc ? sc * .5 : big ? 2.4 : 1); m.position.copy(from); scene.add(m);
   const v = _v.copy(hole.p).sub(from); v.y = 0; v.normalize().multiplyScalar(sc ? (4 + hole.r * 1.3) * LV.def.patrol.shot : big ? 11 : 15);
   projs.push({ m, v: v.clone(), life: 6, big, sc });
+}
+
+/* =================== things that stop you without shooting (Nico, 15 Dec) =================== */
+// white hole: pushes you away and spits stuff out of you if you get too close
+// graviton star: its gravity drags you in; touch the core and it zaps a chunk off you
+const HZ = [];
+const hzGlow = (hex, k) => new THREE.MeshBasicMaterial({ color: glowCol(hex, k) });
+function spawnHazard(kind) {
+  const g = new THREE.Group(), white = kind === 'white';
+  g.add(new THREE.Mesh(gget('hzCore', () => S(1, 24, 16)), hzGlow(white ? 0xffffff : 0x8a6cff, white ? 3.2 : 3)));
+  const rings = [];
+  for (let k = 0; k < (white ? 2 : 3); k++) {
+    const m = new THREE.Mesh(gget('hzRing', () => TOR(1.7, .06, 6, 64)), hzGlow(white ? 0xbfe8ff : pick([0x9fd0ff, 0xd08aff, 0x6cf0ff]), 2.4));
+    m.rotation.set(rand(0, PI), rand(0, PI), 0); g.add(m); rings.push(m);
+  }
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: white ? 0xdff4ff : 0x7a5cff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .85 }));
+  sp.scale.setScalar(white ? 7 : 8); g.add(sp);
+  const a = rand(0, TAU), d = 16 + hole.r * 7;
+  const p = new THREE.Vector3(clamp(hole.p.x + Math.cos(a) * d, -72, 72), hole.p.y, clamp(hole.p.z + Math.sin(a) * d, -42, 42));
+  const h = { kind, g, p, rings, R: Math.max(.6, hole.r * 1.1), life: 22, t: 0 };
+  g.scale.setScalar(.01); scene.add(g); HZ.push(h);
+  toast(white ? '⚠ A WHITE HOLE! It pushes you away and spits stuff out of you. Keep clear!' : '⚠ A GRAVITON STAR! Its gravity drags you in. Boost away!', 3.2); sfx.alarm();
+}
+function clearHazards() { for (const h of HZ) scene.remove(h.g); HZ.length = 0; }
+function updateHazards(dt) {
+  const D = LV.def;
+  if (state === 'play' && D.hazards && boss.phase === 'off' && playT > 15) {
+    LV.hzT = (LV.hzT ?? 4) - dt;
+    if (LV.hzT <= 0 && HZ.length < (D.hzMax || 1)) { LV.hzT = (D.hzEvery || 30) * DF().hz; spawnHazard(pick(D.hazards)); }
+  }
+  const hs = (3 + hole.r * 1.6) * spdK();
+  for (let i = HZ.length - 1; i >= 0; i--) {
+    const h = HZ[i]; h.t += dt; if (state === 'play') h.life -= dt;
+    h.R += (Math.max(.6, hole.r * 1.1) - h.R) * Math.min(1, dt * .5);
+    const dx = hole.p.x - h.p.x, dz = hole.p.z - h.p.z, d = Math.hypot(dx, dz) || 1e-3, nx = dx / d, nz = dz / d, reach = h.R * 7 + hole.r * 2;
+    // white holes drift towards you; graviton stars sit still
+    if (h.kind === 'white') { const v = (1 + hole.r * .5) * .45 * dt; h.p.x = clamp(h.p.x + nx * v, -76, 76); h.p.z = clamp(h.p.z + nz * v, -46, 46); }
+    h.p.y += (hole.p.y - h.p.y) * Math.min(1, dt * 2);
+    if (state === 'play' && d < reach) {
+      const f = 1 - d / reach;
+      if (h.kind === 'white') {
+        hole.p.x += nx * f * hs * 1.1 * dt; hole.p.z += nz * f * hs * 1.1 * dt;
+        if (d < h.R * 2.2 + hole.r) { hole.rT = Math.max(.3, hole.rT * (1 - .22 * dt * defK() * toughK())); if (Math.random() < .5) emit(hole.p.x, hole.p.y, hole.p.z, 0xffffff, 2, PI); shake = Math.max(shake, .15); }
+      } else {
+        hole.p.x -= nx * f * hs * .85 * dt; hole.p.z -= nz * f * hs * .85 * dt;
+        if (d < h.R * 1.3 + hole.r * .5) {
+          hole.rT = Math.max(.3, hole.rT * (1 - .1 * defK() * toughK())); hole.hits++; hitFlash(); sfx.hit(); shake = .6;
+          hole.vel.x += nx * hs * 2.5; hole.vel.z += nz * hs * 2.5; hole.p.x += nx * h.R; hole.p.z += nz * h.R; h.life = Math.min(h.life, 3);
+        }
+      }
+    }
+    const grow = Math.min(1, h.t * 1.5) * Math.min(1, h.life / 1.5), pulse = 1 + Math.sin(T * (h.kind === 'white' ? 3 : 6)) * .08;
+    h.g.position.copy(h.p); h.g.scale.setScalar(Math.max(.001, h.R * grow * pulse));
+    h.rings.forEach((m, k) => { m.rotation.x += dt * (1 + k * .4); m.rotation.y += dt * (.7 + k * .3); });
+    if (h.life <= 0) { scene.remove(h.g); HZ.splice(i, 1); }
+  }
+}
+
+/* =================== the rival black hole (Levels 6 and 7, Nico, 15 Dec) =================== */
+// it eats the same food as you. Smaller than it? Run. Bigger? Eat it.
+const rivalDiskMat = new THREE.ShaderMaterial({ uniforms: { uTime: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  vertexShader: diskMat.vertexShader,
+  fragmentShader: diskMat.fragmentShader.replace('vec3(1.,.78,.45)', 'vec3(1.,.6,.55)').replace('vec3(1.,.42,.08)', 'vec3(1.,.1,.12)').replace('vec3(.55,.18,1.)', 'vec3(.75,0.,.3)') });
+const rivalG = new THREE.Group(); scene.add(rivalG); rivalG.visible = false;
+const rivalDisk = new THREE.Mesh(new THREE.RingGeometry(1.2, 3.4, 96, 1), rivalDiskMat); rivalDisk.rotation.x = -PI / 2 + .3;
+const rivalHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: 0xff2030, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .55 }));
+rivalHalo.scale.setScalar(5.5);
+rivalG.add(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshBasicMaterial({ color: 0x000000 })), rivalDisk, rivalHalo);
+const rival = { p: new THREE.Vector3(), r: 1, rT: 1, vel: new THREE.Vector3(), on: false, alive: false, target: null, retarget: 0, told: 0 };
+function resetRival() {
+  const R = LV.def.rival; rival.on = rival.alive = !!R; rivalG.visible = !!R; if (!R) return;
+  rival.r = rival.rT = R.r; rival.p.set(R.x || 0, R.r, R.z ?? -28); rival.vel.set(0, 0, 0); rival.target = null; rival.retarget = 0; rival.told = 0;
+}
+function updateRival(dt) {
+  if (!rival.on || !rival.alive) return;
+  const R = LV.def.rival; rivalDiskMat.uniforms.uTime.value = T; rivalDisk.rotation.z -= dt * .4;
+  if (state === 'play') {
+    const dx = hole.p.x - rival.p.x, dz = hole.p.z - rival.p.z, dp = Math.hypot(dx, dz) || 1e-3;
+    const bigger = rival.r > hole.r * 1.08, smaller = hole.r > rival.r * 1.08;
+    let mode = 'food';
+    if (bigger && dp < 14 + rival.r * 5) mode = 'chase'; else if (smaller && dp < 10 + hole.r * 4) mode = 'flee';
+    if (mode === 'chase' && rival.told < 1) { rival.told = 1; toast('⚠ The RED black hole is hunting you! Boost away!', 3); sfx.alarm(); }
+    if (smaller && rival.told < 2) { rival.told = 2; toast('You are bigger than the red black hole now. EAT IT!', 3); sfx.unlock(); }
+    let tx = 0, tz = 0;
+    if (mode === 'chase') { tx = dx / dp; tz = dz / dp; }
+    else if (mode === 'flee') { tx = -dx / dp; tz = -dz / dp; }
+    else {
+      rival.retarget -= dt;
+      if (rival.retarget <= 0 || !rival.target || !rival.target.alive || rival.target.state) {
+        rival.retarget = .6; rival.target = null; let bd = 1e9;
+        for (const it of items) { if (!it.alive || it.state || it.size >= rival.r * .9) continue; const d = (it.p.x - rival.p.x) ** 2 + (it.p.z - rival.p.z) ** 2; if (d < bd) { bd = d; rival.target = it; } }
+      }
+      if (rival.target) { const ex = rival.target.p.x - rival.p.x, ez = rival.target.p.z - rival.p.z, el = Math.hypot(ex, ez) || 1; tx = ex / el; tz = ez / el; }
+    }
+    const sp = (2.6 + rival.r * 1.35) * R.k * DF().rival * (mode === 'chase' ? .82 : 1);
+    rival.vel.x += (tx * sp - rival.vel.x) * Math.min(1, dt * 3); rival.vel.z += (tz * sp - rival.vel.z) * Math.min(1, dt * 3);
+    rival.p.x = clamp(rival.p.x + rival.vel.x * dt, -RX + rival.r, RX - rival.r); rival.p.z = clamp(rival.p.z + rival.vel.z * dt, -RZ + rival.r, RZ - rival.r);
+    // it eats whatever it touches that is small enough
+    for (const it of items) {
+      if (!it.alive || it.state || it.size >= rival.r * .9) continue;
+      const ex = it.p.x - rival.p.x, ez = it.p.z - rival.p.z;
+      if (ex * ex + ez * ez < (rival.r * 1.3 + it.size * .3) ** 2) { it.alive = false; it.state = 2; it.t.alive--; writeMatrix(it, 0); rival.rT = Math.sqrt(rival.rT * rival.rT + .3 * R.grow * DF().rival * it.size * it.size); }
+    }
+    rival.r += (rival.rT - rival.r) * Math.min(1, dt * 3);
+    // touching: the bigger one wins
+    if (dp < (hole.r + rival.r) * .75) {
+      if (smaller) {
+        rival.alive = false; rivalG.visible = false; grow(rival.r * 1.6); hole.eaten++; hole.score += 20000 * LV.n;
+        flash(); sfx.boom(); shake = 1; toast('YOU ATE THE RIVAL BLACK HOLE!', 3.2);
+      } else if (bigger) { lose(); return; }
+      else { hole.p.x += dx / dp * dt * 6; hole.p.z += dz / dp * dt * 6; rival.p.x -= dx / dp * dt * 6; rival.p.z -= dz / dp * dt * 6; }
+    }
+  }
+  rival.p.y += (rival.r - rival.p.y) * Math.min(1, dt * 3);
+  rivalG.position.copy(rival.p); rivalG.scale.setScalar(rival.r); rivalHalo.material.opacity = .45 + Math.sin(T * 4) * .12;
+}
+function lose() {
+  state = 'lost'; sfx.boom(); flash(); setAlarm(false); shake = 1; joyZone.style.pointerEvents = 'none'; holeG.visible = halo.visible = false;
+  setTimeout(() => {
+    const s = Math.floor(playT); $('wTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    $('wEaten').textContent = hole.eaten.toLocaleString(); $('wSize').textContent = fmtSize(hole.r);
+    $('wKick').textContent = `Level ${LV.n}`; $('wTitle').innerHTML = 'YOU GOT<br>EATEN!';
+    $('wSub').textContent = 'The red black hole swallowed you. Grow bigger than it before you get close!';
+    $('wTokens').innerHTML = ''; $('nextBtn').hidden = true; $('hud').hidden = true; $('win').hidden = false;
+  }, 1400);
 }
 
 /* =================== audio =================== */
@@ -1495,7 +1848,7 @@ let state = 'loading', T = 0, playT = 0, panicT = 0, introT = 0;
 const sortedTypes = () => TYPE_LIST.slice().sort((a, b) => a.size - b.size);
 let BY_SIZE = [];
 // levels about twice as fast (Nico, 15 Dec): each bite grows you twice as much
-function grow(size) { hole.rT = Math.sqrt(hole.rT * hole.rT + .3 * size * size); }
+function grow(size) { hole.rT = Math.sqrt(hole.rT * hole.rT + .3 * DF().grow * size * size); }
 function eat(it) {
   it.alive = false; it.state = 2; it.t.alive--; writeMatrix(it, 0);
   grow(it.size); hole.eaten++; hole.score += Math.ceil(it.size * it.size * 120) + 5;
@@ -1618,7 +1971,7 @@ function updateHUD() {
   $('meterFill').style.width = (nextType ? clamp((r - from) / (need - from), 0, 1) * 100 : 100) + '%';
   $('sizeTxt').textContent = fmtSize(r);
   const pl = minions.filter(m => m.patrol && m.alive).length;
-  $('nextTxt').textContent = boss.phase !== 'off' ? (boss.phase === 'vuln' ? `Eat the ${LV.def.boss.short}!` : `Drones left: ${minions.filter(m => m.alive && !m.patrol).length}`) : pl ? `⚠ ${pl} drone${pl > 1 ? 's' : ''}: eat them!` : nextType ? `Next: ${nextType.label}` : 'Eat everything!';
+  $('nextTxt').textContent = boss.phase !== 'off' ? (boss.phase === 'vuln' ? `Eat the ${LV.def.boss.short}!` : `${(LV.def.boss.minis || 'drones').replace(/^./, c => c.toUpperCase())} left: ${minions.filter(m => m.alive && !m.patrol).length}`) : pl ? `⚠ ${pl} ${(LV.def.patrol.unit || ['drone', 'drones'])[pl > 1 ? 1 : 0]}: eat them!` : nextType ? `Next: ${nextType.label}` : 'Eat everything!';
   $('score').textContent = hole.score.toLocaleString();
 }
 
@@ -1626,7 +1979,7 @@ function updateHUD() {
 function triggerBoss() {
   boss.phase = 'descend'; boss.t = 0; boss.g.visible = true; boss.p.set(0, 80, -14);
   for (const m of minions) if (m.patrol && m.alive) { m.alive = false; m.g.visible = false; }
-  setAlarm(true); sfx.alarm(); toast(`⚠ ${LV.def.boss.name.toUpperCase()} INCOMING ⚠`, 3); toast('Eat all its little drones to break the shield!', 3.2);
+  setAlarm(true); sfx.alarm(); toast(`⚠ ${LV.def.boss.name.toUpperCase()} INCOMING ⚠`, 3); toast(`Eat all its little ${LV.def.boss.minis || 'drones'} to break the shield!`, 3.2);
 }
 function updateBoss(dt) {
   if (boss.phase === 'off') {
@@ -1645,12 +1998,12 @@ function updateBoss(dt) {
     boss.p.y = lerp(80, 16, smooth(boss.t / 4)); if (boss.t > 4) { boss.phase = 'shield'; boss.t = 0; boss.spawned = 0; }
   } else if (boss.phase === 'shield') {
     boss.p.x = Math.sin(T * .35) * 22; boss.p.z = -14 + Math.sin(T * .5) * 10; boss.p.y = 16 + Math.sin(T * 1.3) * 1.2;
-    if (boss.spawned < BD.n && boss.t > boss.spawned * .45) { spawnMinion(boss.spawned++); sfx.zap(); }
+    if (boss.spawned < BD.n + DF().extra * 2 && boss.t > boss.spawned * .45) { spawnMinion(boss.spawned++); sfx.zap(); }
     boss.fireCd -= dt; if (boss.fireCd < 0) { boss.fireCd = 4.2 * BD.fire / toughK(); fire(boss.p.clone().setY(hole.p.y), true); }
     const dx = hole.p.x - boss.p.x, dz = hole.p.z - boss.p.z, l = Math.hypot(dx, dz), RR = hole.r + 7.8;
     if (l < RR && Math.abs(hole.p.y - boss.p.y) < RR) { hole.p.x = boss.p.x + dx / (l || 1) * RR; hole.p.z = boss.p.z + dz / (l || 1) * RR; }
-    if (boss.spawned === BD.n && minions.every(m => m.patrol || !m.alive)) {
-      boss.phase = 'break'; boss.t = 0; sfx.boom(); flash(); shake = 1; toast('SHIELD DOWN! EAT THE DRONE!', 3);
+    if (boss.spawned === BD.n + DF().extra * 2 && minions.every(m => m.patrol || !m.alive)) {
+      boss.phase = 'break'; boss.t = 0; sfx.boom(); flash(); shake = 1; toast('SHIELD DOWN! EAT THE BOSS!', 3);
       for (let i = 0; i < 80; i++) { const a = rand(0, TAU); emit(boss.p.x + Math.cos(a) * 8, hole.p.y, boss.p.z + Math.sin(a) * 8, 0x47e3ff, 1, .1); }
     }
   } else if (boss.phase === 'break') {
@@ -1685,7 +2038,7 @@ function updateDrones(dt) {
       const sp = hs * (m.patrol ? .68 * (PD.spd || 1) : .78 * BD.spd); m.vel.x += (tx * sp - m.vel.x) * Math.min(1, dt * 3); m.vel.z += (tz * sp - m.vel.z) * Math.min(1, dt * 3);
       m.p.x = clamp(m.p.x + m.vel.x * dt, -77, 77); m.p.z = clamp(m.p.z + m.vel.z * dt, -47, 47);
       m.p.y = lerp(m.p.y, m.patrol ? hole.p.y + m.sc * (1.4 + Math.sin(T * 2 + m.ph) * .3) : hole.p.y * .6 + 2 + Math.sin(T * 2 + m.ph) * .8, Math.min(1, dt * 2));
-      m.g.lookAt(hole.p); m.g.rotation.z += dt * 3;
+      m.g.lookAt(hole.p); if (m.roll) m.g.rotation.z += dt * 3; if (m.spin) m.spin.rotation.y += dt * m.spinK;
       m.fireCd -= dt; if (m.fireCd < 0) { m.fireCd = (m.patrol ? rand(PD.cd[0], PD.cd[1]) : rand(3.2, 5.5) * BD.fire) / toughK(); if (l < (m.patrol ? 20 + hole.r * 8 : 55)) { fire(m.p, false, m.patrol ? m.sc : 0); sfx.zap(); } }
       if (m.p.distanceTo(hole.p) < pullR + (m.patrol ? m.sc : 1.5)) { m.pulled = true; m.pullT = 0; }
     }
@@ -1893,9 +2246,9 @@ function win() {
     $('wEaten').textContent = hole.eaten.toLocaleString(); $('wSize').textContent = fmtSize(hole.r);
     $('wKick').textContent = `Level ${LV.n} complete`; $('wTitle').innerHTML = LV.def.winTitle; $('wSub').textContent = LV.def.next;
     $('nextBtn').hidden = LV.n >= LEVELS.length;
-    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, earn = 30 + tm + nh + ea;
+    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, earn = Math.round((30 + tm + nh + ea) * DF().tok);
     UP.tokens += earn; saveUp();
-    $('wTokens').innerHTML = `<b>+${earn} upgrade tokens · ◆${UP.tokens} to spend</b><span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
+    $('wTokens').innerHTML = `<b>+${earn} upgrade tokens${DF().tok > 1 ? ` (×${DF().tok} for ${DF().name})` : ''} · ◆${UP.tokens} to spend</b><span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
     $('hud').hidden = true; $('win').hidden = false;
   }, 1800);
 }
@@ -1914,6 +2267,114 @@ function adapt(dt) {
   } else if (fps > 58 && pixelRatio < maxPR) { pixelRatio = Math.min(maxPR, pixelRatio + .1); renderer.setPixelRatio(pixelRatio); composer.setPixelRatio(pixelRatio); }
 }
 
+/* =================== item maker: Nico designs something to eat (15 Dec) =================== */
+// saved in this browser; it turns up in every level, sized to fit that level
+const MK_SHAPES = [['cube', 'Cube'], ['ball', 'Ball'], ['pyramid', 'Pyramid'], ['can', 'Can'], ['donut', 'Donut'], ['star', 'Star'], ['gem', 'Gem'], ['burger', 'Burger']];
+const MK_COLS = [0xff3b4e, 0xff8a2a, 0xffd43b, 0x69db7c, 0x22c3a6, 0x3fa9ff, 0x7c5cff, 0xff5ec4, 0xffffff, 0x2a2d33];
+const MK_SIZES = ['Tiny', 'Small', 'Medium', 'Big', 'Huge'];
+// many items (Nico, 15 Dec): each can be switched in or out of the game, edited or deleted
+const MK_NEW = () => ({ on: true, name: '', shape: 'donut', col: 0xff5ec4, size: 2, eyes: true, glow: false });
+let MKS = [];
+try { MKS = JSON.parse(localStorage.getItem('sr-items') || 'null') || []; } catch (e) {}
+if (!MKS.length) { try { const old = JSON.parse(localStorage.getItem('sr-item') || 'null'); if (old && (old.on || old.name)) MKS = [Object.assign(MK_NEW(), old)]; } catch (e) {} }
+const saveMK = () => { try { localStorage.setItem('sr-items', JSON.stringify(MKS)); } catch (e) {} };
+let MK = MK_NEW(), mkEditing = -1;  // the item on the drawing board; -1 = a new one
+const ni = g => g.index ? g.toNonIndexed() : g;
+// returns { solid, glow } geometry lists, about R across, resting on y = 0
+function mkGeo(c, R) {
+  const col = c.col, dark = new THREE.Color(col).multiplyScalar(.55).getHex(), body = [], extra = [];
+  const sh = c.shape;
+  if (sh === 'cube') body.push(P(B(1.4 * R, 1.4 * R, 1.4 * R), col, { y: .7 * R }));
+  else if (sh === 'ball') body.push(P(S(R, 22, 16), col, { y: R }));
+  else if (sh === 'pyramid') body.push(P(C(0, 1.15 * R, 1.7 * R, 4), col, { y: .85 * R, ry: PI / 4 }));
+  else if (sh === 'can') { body.push(P(C(.7 * R, .7 * R, 1.7 * R, 20), col, { y: .85 * R })); extra.push(P(C(.72 * R, .72 * R, .08 * R, 20), 0xd8dde3, { y: 1.7 * R }), P(B(1.42 * R, .5 * R, .05 * R), 0xffffff, { y: .9 * R, z: 0 })); }
+  else if (sh === 'donut') { body.push(P(TOR(.62 * R, .36 * R, 14, 28), 0xe8b06a, { y: .36 * R, rx: PI / 2 })); extra.push(P(TOR(.62 * R, .3 * R, 12, 28), col, { y: .5 * R, rx: PI / 2 })); }
+  else if (sh === 'star') { const s = new THREE.Shape(); for (let k = 0; k < 10; k++) { const a = k * PI / 5 + PI / 2, rr = k % 2 ? .45 * R : 1.1 * R; k ? s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    body.push(P(new THREE.ExtrudeGeometry(s, { depth: .45 * R, bevelEnabled: true, bevelThickness: .08 * R, bevelSize: .08 * R, bevelSegments: 1 }), col, { y: 1.1 * R, z: -.22 * R })); }
+  else if (sh === 'gem') body.push(P(new THREE.OctahedronGeometry(R, 0), col, { y: 1.3 * R, sy: 1.3 }));
+  else if (sh === 'burger') { body.push(P(HS(R, 18), 0xd99a4e, { y: .75 * R, sy: .7 }), P(C(R, R * .95, .25 * R, 18), 0x6b3a22, { y: .6 * R }), P(C(1.05 * R, 1.05 * R, .08 * R, 18), col, { y: .45 * R }), P(C(R * .95, R * .9, .3 * R, 18), 0xd99a4e, { y: .2 * R })); }
+  const top = { cube: 1.4, ball: 2, pyramid: 1.2, can: 1.7, donut: .72, star: 2.2, gem: 2.6, burger: 1.3 }[sh] || 1.4;
+  const front = { cube: .71, ball: .8, pyramid: .5, can: .71, donut: .98, star: .3, gem: .45, burger: .95 }[sh] || .7;
+  if (c.eyes) for (const x of [-.32, .32]) {
+    const y = Math.max(.45, top * .62) * R;
+    extra.push(P(S(.24 * R, 12, 10), 0xffffff, { x: x * R, y, z: front * R }), P(S(.12 * R, 10, 8), 0x101010, { x: x * R, y: y + .03 * R, z: (front + .19) * R }));
+  }
+  const b = body.map(ni), e = extra.map(ni);
+  if (c.glow) return { solid: e, glow: b.map(g => { const a = g.attributes.color; for (let i = 0; i < a.count * 3; i++) a.array[i] *= 1.9; return g; }) };
+  return { solid: [...b, ...e], glow: [] };
+}
+function addCustom() {
+  const on = MKS.filter(m => m.on); if (!on.length) return;
+  const sizes = TYPE_LIST.map(t => t.size).sort((a, b) => a - b), space = !!LV.def.space, zone = [-74, 74, -44, 44];
+  const per = on.length <= 3 ? 22 : Math.max(8, Math.round(66 / on.length));  // keep the total sensible for tablets
+  on.forEach((c, k) => {
+    const pct = [.04, .22, .45, .7, .9][c.size] ?? .45, size = sizes[Math.floor(pct * (sizes.length - 1))] * 1.02, R = size * .55, g = mkGeo(c, R), nm = 'mine' + k;
+    defType(nm, { label: c.name || 'your own item', size, cy: space ? 0 : R, count: per, solid: g.solid, glow: g.glow, shadow: !space });
+    for (let i = 0; i < per; i++) place(nm, zone, { rad: size * .6, ry: rand(-.6, .6) + PI }, false);
+  });
+}
+// --- the maker screen ---
+let mkR = null, mkScene = null, mkCam = null, mkObj = null, mkOpen = false, mkDelAsk = -1;
+function mkPreview() {
+  if (!mkR) {
+    mkR = new THREE.WebGLRenderer({ canvas: $('mkPrev'), antialias: true, alpha: true }); mkR.setPixelRatio(Math.min(2, devicePixelRatio || 1)); mkR.setSize(200, 200, false);
+    mkR.toneMapping = THREE.ACESFilmicToneMapping; mkScene = new THREE.Scene(); mkScene.environment = scene.environment;
+    mkScene.add(new THREE.HemisphereLight(0xdfe8ff, 0x302820, 1.3)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(2, 4, 3); mkScene.add(dl);
+    mkCam = new THREE.PerspectiveCamera(35, 1, .1, 50); mkCam.position.set(0, 2.2, 5.2); mkCam.lookAt(0, .85, 0);
+  }
+  if (mkObj) { mkScene.remove(mkObj); mkObj.traverse(o => o.geometry && o.geometry.dispose()); }
+  const g = mkGeo(MK, .8); mkObj = new THREE.Group();
+  if (g.solid.length) mkObj.add(new THREE.Mesh(mergeGeometries(g.solid), matMatte));
+  if (g.glow.length) mkObj.add(new THREE.Mesh(mergeGeometries(g.glow), matGlow));
+  mkScene.add(mkObj);
+}
+function mkLoop() { if (!mkOpen) return; requestAnimationFrame(mkLoop); if (mkObj && !$('mkEdit').hidden) { mkObj.rotation.y += .02; mkR.render(mkScene, mkCam); } }
+const hex6 = c => '#' + c.toString(16).padStart(6, '0'), esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// list view: every item with In game / Edit / Delete
+function mkList() {
+  $('mkEdit').hidden = true; $('mkList').hidden = $('mkListBtns').hidden = false;
+  const on = MKS.filter(m => m.on).length;
+  $('mkList').innerHTML = MKS.length ? MKS.map((m, i) => `<div class="mkcard"><span class="dot" style="background:${hex6(m.col)}"></span><div class="mkinfo"><b>${esc(m.name || 'No name')}</b><small>${MK_SHAPES.find(x => x[0] === m.shape)[1]} · ${MK_SIZES[m.size]}</small></div>` +
+      `<button class="chip${m.on ? ' on' : ''}" data-a="on" data-i="${i}">${m.on ? 'In game ✓' : 'Not in game'}</button><button class="chip" data-a="edit" data-i="${i}">Edit</button>` +
+      `<button class="chip" data-a="del" data-i="${i}">${mkDelAsk === i ? 'Sure? Tap again' : 'Delete'}</button></div>`).join('') + `<p class="hint">${on} of ${MKS.length} in the game</p>`
+    : '<p class="hint">No items yet. Make your first one!</p>';
+}
+$('mkList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return; const i = +b.dataset.i, a = b.dataset.a;
+  if (a === 'on') { MKS[i].on = !MKS[i].on; saveMK(); }
+  if (a === 'edit') { mkDelAsk = -1; mkEdit(i); return; }
+  if (a === 'del') { if (mkDelAsk === i) { MKS.splice(i, 1); mkDelAsk = -1; saveMK(); } else mkDelAsk = i; } else mkDelAsk = -1;
+  mkList();
+});
+// edit view: the drawing board
+function mkRender() {
+  const chips = (id, list, cur, fn) => { $(id).innerHTML = list.map(([v, l, st]) => `<button class="chip${v === cur ? ' on' : ''}" data-v="${v}" ${st ? `style="${st}"` : ''}>${l}</button>`).join(''); $(id).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); mkRender(); } }; };
+  chips('mkShape', MK_SHAPES, MK.shape, v => MK.shape = v);
+  chips('mkCol', MK_COLS.map(c => [String(c), '', `background:${hex6(c)}`]), String(MK.col), v => MK.col = +v);
+  chips('mkSize', MK_SIZES.map((l, i) => [String(i), l]), String(MK.size), v => MK.size = +v);
+  chips('mkExtra', [['eyes', 'Googly eyes ' + (MK.eyes ? '✓' : '✗')], ['glow', 'Glowing ' + (MK.glow ? '✓' : '✗')]], '', v => MK[v] = !MK[v]);
+  mkPreview();
+}
+function mkEdit(i) {
+  mkEditing = i; MK = i >= 0 ? Object.assign(MK_NEW(), MKS[i]) : MK_NEW();
+  $('mkList').hidden = $('mkListBtns').hidden = true; $('mkEdit').hidden = false; $('mkName').value = MK.name; mkRender();
+}
+function openMaker() { $('start').hidden = true; $('maker').hidden = false; mkDelAsk = -1; if (MKS.length) mkList(); else mkEdit(-1); mkOpen = true; mkLoop(); }
+function closeMaker() { mkOpen = false; $('maker').hidden = true; $('start').hidden = false; }
+$('makerBtn').addEventListener('click', () => { audioInit(); openMaker(); });
+$('mkName').addEventListener('input', e => { MK.name = e.target.value.slice(0, 18); });
+$('mkSave').addEventListener('click', () => {
+  MK.name = $('mkName').value.trim().slice(0, 18);
+  if (mkEditing >= 0) MKS[mkEditing] = MK; else if (MKS.length < 12) MKS.push(MK);
+  saveMK(); sfx.unlock(); mkList();
+});
+$('mkCancel').addEventListener('click', () => MKS.length ? mkList() : closeMaker());
+$('mkNew').addEventListener('click', () => { if (MKS.length >= 12) { $('mkList').insertAdjacentHTML('beforeend', '<p class="hint">That’s the most (12). Delete one to make another.</p>'); return; } mkEdit(-1); });
+$('mkBack').addEventListener('click', closeMaker);
+
+function renderDiff() { for (const b of document.querySelectorAll('#diffRow .chip')) b.classList.toggle('on', b.dataset.d === diff); }
+for (const b of document.querySelectorAll('#diffRow .chip')) b.addEventListener('click', () => { diff = b.dataset.d; try { localStorage.setItem('sr-diff', diff); } catch (e) {} renderDiff(); $('lvlTxt').textContent = `LEVEL ${LV.n} · ${LV.def.title} · ${DF().name}`; });
+renderDiff();
 /* =================== main loop =================== */
 const clock = new THREE.Clock();
 function frame() {
@@ -1931,11 +2392,11 @@ function frame() {
     updateIntro(dt);
   } else if (state === 'lvlintro') {
     updateLvlIntro(dt);
-  } else if (state === 'play' || state === 'won') {
+  } else if (state === 'play' || state === 'won' || state === 'lost') {
     if (state === 'play') { playT += dt; updateHole(dt); }
     gameCam(dt, false);
     followShadow(hole.p, Math.min(95, 14 + hole.r * 5.5));
-    updateBoss(dt); updateDrones(dt);
+    updateBoss(dt); updateDrones(dt); updateHazards(dt); updateRival(dt);
     updateHUD();
   }
   if (state !== 'menu') updateItems(dt);
@@ -1952,5 +2413,5 @@ loadLevel(1);
 state = 'menu';
 $('loading').hidden = true; $('start').hidden = false;
 frame();
-window.__game = { hole, items, boss, minions, TYPES, get state() { return state; }, get level() { return LV.n; }, startGame, triggerBoss, loadLevel, startLevelIntro, landAt };
+window.__game = { get MKS() { return MKS; }, get diff() { return diff; }, hole, items, boss, minions, rival, HZ, spawnHazard, TYPES, LEVELS, get state() { return state; }, get level() { return LV.n; }, startGame, triggerBoss, loadLevel, startLevelIntro, landAt };
 </script>
