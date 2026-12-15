@@ -2274,6 +2274,7 @@ const MK_COLS = [0xff3b4e, 0xff8a2a, 0xffd43b, 0x69db7c, 0x22c3a6, 0x3fa9ff, 0x7
 const MK_SIZES = ['Tiny', 'Small', 'Medium', 'Big', 'Huge'];
 // many items (Nico, 15 Dec): each can be switched in or out of the game, edited or deleted
 const MK_NEW = () => ({ on: true, name: '', shape: 'donut', col: 0xff5ec4, size: 2, eyes: true, glow: false });
+const MK_MAX = 30;
 let MKS = [];
 try { MKS = JSON.parse(localStorage.getItem('sr-items') || 'null') || []; } catch (e) {}
 if (!MKS.length) { try { const old = JSON.parse(localStorage.getItem('sr-item') || 'null'); if (old && (old.on || old.name)) MKS = [Object.assign(MK_NEW(), old)]; } catch (e) {} }
@@ -2306,7 +2307,7 @@ function mkGeo(c, R) {
 function addCustom() {
   const on = MKS.filter(m => m.on); if (!on.length) return;
   const sizes = TYPE_LIST.map(t => t.size).sort((a, b) => a - b), space = !!LV.def.space, zone = [-74, 74, -44, 44];
-  const per = on.length <= 3 ? 22 : Math.max(8, Math.round(66 / on.length));  // keep the total sensible for tablets
+  const per = on.length <= 5 ? 22 : Math.max(6, Math.round(110 / on.length));  // up to 30 items (Nico, 15 Dec); share the copies out so tablets stay smooth
   on.forEach((c, k) => {
     const pct = [.04, .22, .45, .7, .9][c.size] ?? .45, size = sizes[Math.floor(pct * (sizes.length - 1))] * 1.02, R = size * .55, g = mkGeo(c, R), nm = 'mine' + k;
     defType(nm, { label: c.name || 'your own item', size, cy: space ? 0 : R, count: per, solid: g.solid, glow: g.glow, shadow: !space });
@@ -2365,11 +2366,11 @@ $('makerBtn').addEventListener('click', () => { audioInit(); openMaker(); });
 $('mkName').addEventListener('input', e => { MK.name = e.target.value.slice(0, 18); });
 $('mkSave').addEventListener('click', () => {
   MK.name = $('mkName').value.trim().slice(0, 18);
-  if (mkEditing >= 0) MKS[mkEditing] = MK; else if (MKS.length < 12) MKS.push(MK);
+  if (mkEditing >= 0) MKS[mkEditing] = MK; else if (MKS.length < MK_MAX) MKS.push(MK);
   saveMK(); sfx.unlock(); mkList();
 });
 $('mkCancel').addEventListener('click', () => MKS.length ? mkList() : closeMaker());
-$('mkNew').addEventListener('click', () => { if (MKS.length >= 12) { $('mkList').insertAdjacentHTML('beforeend', '<p class="hint">That’s the most (12). Delete one to make another.</p>'); return; } mkEdit(-1); });
+$('mkNew').addEventListener('click', () => { if (MKS.length >= MK_MAX) { $('mkList').insertAdjacentHTML('beforeend', `<p class="hint">That’s the most (${MK_MAX}). Delete one to make another.</p>`); return; } mkEdit(-1); });
 $('mkBack').addEventListener('click', closeMaker);
 
 function renderDiff() { for (const b of document.querySelectorAll('#diffRow .chip')) b.classList.toggle('on', b.dataset.d === diff); }
