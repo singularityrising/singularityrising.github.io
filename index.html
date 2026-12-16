@@ -2553,9 +2553,9 @@ function win() {
     $('wEaten').textContent = hole.eaten.toLocaleString(); $('wSize').textContent = fmtSize(hole.r);
     $('wKick').textContent = `Level ${LV.n} complete`; $('wTitle').innerHTML = LV.def.winTitle; $('wSub').textContent = LV.def.next;
     $('nextBtn').hidden = LV.n >= LEVELS.length;
-    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, earn = Math.round((30 + tm + nh + ea) * DF().tok);
+    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, lvK = 1 + (LV.n - 1) * .25, earn = Math.round((30 + tm + nh + ea) * DF().tok * lvK);  // higher levels pay more (Nico, 16 Dec): Level 9 pays 3×
     UP.tokens += earn; saveUp();
-    $('wTokens').innerHTML = `<b>+${earn} upgrade tokens${DF().tok > 1 ? ` (×${DF().tok} for ${DF().name})` : ''} · ◆${UP.tokens} to spend</b><span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
+    $('wTokens').innerHTML = `<b>+${earn} upgrade tokens · ◆${UP.tokens} to spend</b>` + (lvK > 1 ? `<span>Level ${LV.n} ×${lvK}</span>` : '') + (DF().tok > 1 ? `<span>${DF().name} ×${DF().tok}</span>` : '') + `<span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
     $('hud').hidden = true; $('win').hidden = false;
   }, 1800);
 }
