@@ -371,23 +371,24 @@ const TYPES = {}, TYPE_LIST = [], items = [];
 // more things to eat: each small/medium thing gets a nearby twin this often (Nico, 29 Nov)
 const DUP = .85, NO_DUP = new Set(['stand', 'rack', 'desk', 'pylon', 'comet', 'smallmoon', 'moon', 'dwarf', 'hurricane']);
 /* upgrades bought in the Upgrade Lab with tokens earned by finishing levels (kept in this browser) */
-const UPS = [{ k: 'speed', icon: '⚡', name: 'Speed', desc: 'Zoom around faster', max: 200 }, { k: 'defense', icon: '🛡️', name: 'Defence', desc: 'Enemy zaps hurt less', max: 200 },
-  { k: 'strength', icon: '🌀', name: 'Strength', desc: 'Pull from further away, eat bigger things', max: 200 }, { k: 'density', icon: '✨', name: 'More stuff', desc: 'More things to eat in every level', max: 200 },
+const UPS = [{ k: 'speed', icon: '⚡', name: 'Speed', desc: 'Zoom around faster', max: 500 }, { k: 'defense', icon: '🛡️', name: 'Defence', desc: 'Enemy zaps hurt less', max: 500 },
+  { k: 'strength', icon: '🌀', name: 'Strength', desc: 'Pull from further away, eat bigger things', max: 500 }, { k: 'density', icon: '✨', name: 'More stuff', desc: 'More things to eat in every level', max: 500 },
   // more spaces in the lab (Nico, 16 Dec)
-  { k: 'boost', icon: '🚀', name: 'Boost', desc: 'Faster, longer boosts that recharge quicker', max: 200 }, { k: 'growth', icon: '🍔', name: 'Growth', desc: 'Every bite makes you grow more', max: 200 },
-  { k: 'shield', icon: '🫧', name: 'Shield', desc: 'Start each level with a bubble that blocks zaps (1 more every 20 steps)', max: 200 },
-  { k: 'lucky', icon: '🍀', name: 'Lucky', desc: 'More tokens for every win', max: 200 }, { k: 'hazard', icon: '🧲', name: 'Hazard armour', desc: 'White holes and graviton stars push and pull you less', max: 200 }];
+  { k: 'boost', icon: '🚀', name: 'Boost', desc: 'Faster, longer boosts that recharge quicker', max: 500 }, { k: 'growth', icon: '🍔', name: 'Growth', desc: 'Every bite makes you grow more', max: 500 },
+  { k: 'shield', icon: '🫧', name: 'Shield', desc: 'Start each level with a bubble that blocks zaps (1 more every 20 steps, up to 15)', max: 500 },
+  { k: 'lucky', icon: '🍀', name: 'Lucky', desc: 'More tokens for every win', max: 500 }, { k: 'hazard', icon: '🧲', name: 'Hazard armour', desc: 'White holes and graviton stars push and pull you less', max: 500 }];
 // 100 steps each (Nico, 15 Dec): 1 token a step at first, up to 4 near the top
 // up to 200 steps (Nico, 16 Dec): steps 101-200 cost 5 to 8 tokens and count half as much, so maxed out is strong but not silly
-const COST = Array.from({ length: 200 }, (_, i) => 1 + Math.floor(i / 25));
-const E = k => Math.min(UP[k], 100) + .5 * Math.max(0, UP[k] - 100);
+// up to 500 steps (Nico, 16 Dec): steps 201-500 cost 9 to 20 tokens and count a quarter as much
+const COST = Array.from({ length: 500 }, (_, i) => 1 + Math.floor(i / 25));
+const E = k => Math.min(UP[k], 100) + .5 * clamp(UP[k] - 100, 0, 100) + .25 * Math.max(0, UP[k] - 200);
 const UP = { tokens: 0, speed: 0, defense: 0, strength: 0, density: 0, boost: 0, growth: 0, shield: 0, lucky: 0, hazard: 0 };
 try { Object.assign(UP, JSON.parse(localStorage.getItem('sr-up') || '{}')); } catch (e) {}
 // saves from the 6-step lab: scale steps and tokens up to the 100-step lab
 if (!UP.v) { UP.speed *= 16; UP.defense *= 16; UP.strength *= 16; UP.density *= 25; UP.tokens *= 10; UP.v = 2; }
 const saveUp = () => { try { localStorage.setItem('sr-up', JSON.stringify(UP)); } catch (e) {} };
 // at 100: twice the speed, 80% less damage, twice the pull range, eat things 5% bigger than you. Density tops out where it did, to keep tablets smooth.
-const dupK = () => DUP + .012 * Math.min(UP.density, 100) + .004 * Math.max(0, UP.density - 100), spdK = () => 1 + .01 * E('speed'), defK = () => Math.max(.05, 1 - .008 * E('defense')), pullK = () => 1 + .01 * E('strength'), edK = () => .95 + .001 * E('strength');
+const dupK = () => DUP + .012 * Math.min(UP.density, 100) + .004 * clamp(UP.density - 100, 0, 100) + .001 * Math.max(0, UP.density - 200), spdK = () => 1 + .01 * E('speed'), defK = () => Math.max(.05, 1 - .008 * E('defense')), pullK = () => 1 + .01 * E('strength'), edK = () => .95 + .001 * E('strength');
 // enemies toughen as you upgrade, so the game doesn't get too easy (up to 60% more damage and faster fire)
 // difficulty modes (Nico, 15 Dec): Easy is how round 2 played. Harder modes: slower growth, tougher and more enemies, a faster rival, more hazards, more tokens.
 const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz: 1, tok: 1.5 },  // more tokens on every mode, Easy too (Nico, 16 Dec); harder modes still pay most
@@ -2505,7 +2506,7 @@ function startGame() {
   holeG.visible = halo.visible = true; hole.p.copy(LV.def.start); hole.r = hole.rT = .3; hole.vel.set(0, 0, 0);
   if (LV.n === 1) { if (!alarmOn) setAlarm(true); setTimeout(() => { if (boss.phase === 'off') setAlarm(false); }, 5000); panicT = Math.max(panicT, 8); }
   $('hud').hidden = false; $('win').hidden = true; $('pause').hidden = true; $('start').hidden = true; joyZone.style.pointerEvents = 'auto'; playT = 0;
-  hole.shield = Math.floor(UP.shield / 20); recStart(); $('wWatch').hidden = $('wSave').hidden = true;
+  hole.shield = Math.floor(Math.min(UP.shield, 300) / 20); recStart(); $('wWatch').hidden = $('wSave').hidden = true;
   for (const tip of LV.def.tips) toast(tip, 3.4);
   if (IS_TOUCH) toast('Drag on the left to move. Tap BOOST to dash.', 3);
 }
