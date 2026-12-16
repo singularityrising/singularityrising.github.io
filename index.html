@@ -371,21 +371,23 @@ const TYPES = {}, TYPE_LIST = [], items = [];
 // more things to eat: each small/medium thing gets a nearby twin this often (Nico, 29 Nov)
 const DUP = .85, NO_DUP = new Set(['stand', 'rack', 'desk', 'pylon', 'comet', 'smallmoon', 'moon', 'dwarf', 'hurricane']);
 /* upgrades bought in the Upgrade Lab with tokens earned by finishing levels (kept in this browser) */
-const UPS = [{ k: 'speed', icon: '⚡', name: 'Speed', desc: 'Zoom around faster', max: 100 }, { k: 'defense', icon: '🛡️', name: 'Defence', desc: 'Enemy zaps hurt less', max: 100 },
-  { k: 'strength', icon: '🌀', name: 'Strength', desc: 'Pull from further away, eat bigger things', max: 100 }, { k: 'density', icon: '✨', name: 'More stuff', desc: 'More things to eat in every level', max: 100 },
+const UPS = [{ k: 'speed', icon: '⚡', name: 'Speed', desc: 'Zoom around faster', max: 200 }, { k: 'defense', icon: '🛡️', name: 'Defence', desc: 'Enemy zaps hurt less', max: 200 },
+  { k: 'strength', icon: '🌀', name: 'Strength', desc: 'Pull from further away, eat bigger things', max: 200 }, { k: 'density', icon: '✨', name: 'More stuff', desc: 'More things to eat in every level', max: 200 },
   // more spaces in the lab (Nico, 16 Dec)
-  { k: 'boost', icon: '🚀', name: 'Boost', desc: 'Faster, longer boosts that recharge quicker', max: 100 }, { k: 'growth', icon: '🍔', name: 'Growth', desc: 'Every bite makes you grow more', max: 100 },
-  { k: 'shield', icon: '🫧', name: 'Shield', desc: 'Start each level with a bubble that blocks zaps (1 more every 20 steps)', max: 100 },
-  { k: 'lucky', icon: '🍀', name: 'Lucky', desc: 'More tokens for every win', max: 100 }, { k: 'hazard', icon: '🧲', name: 'Hazard armour', desc: 'White holes and graviton stars push and pull you less', max: 100 }];
+  { k: 'boost', icon: '🚀', name: 'Boost', desc: 'Faster, longer boosts that recharge quicker', max: 200 }, { k: 'growth', icon: '🍔', name: 'Growth', desc: 'Every bite makes you grow more', max: 200 },
+  { k: 'shield', icon: '🫧', name: 'Shield', desc: 'Start each level with a bubble that blocks zaps (1 more every 20 steps)', max: 200 },
+  { k: 'lucky', icon: '🍀', name: 'Lucky', desc: 'More tokens for every win', max: 200 }, { k: 'hazard', icon: '🧲', name: 'Hazard armour', desc: 'White holes and graviton stars push and pull you less', max: 200 }];
 // 100 steps each (Nico, 15 Dec): 1 token a step at first, up to 4 near the top
-const COST = Array.from({ length: 100 }, (_, i) => 1 + Math.floor(i / 25));
+// up to 200 steps (Nico, 16 Dec): steps 101-200 cost 5 to 8 tokens and count half as much, so maxed out is strong but not silly
+const COST = Array.from({ length: 200 }, (_, i) => 1 + Math.floor(i / 25));
+const E = k => Math.min(UP[k], 100) + .5 * Math.max(0, UP[k] - 100);
 const UP = { tokens: 0, speed: 0, defense: 0, strength: 0, density: 0, boost: 0, growth: 0, shield: 0, lucky: 0, hazard: 0 };
 try { Object.assign(UP, JSON.parse(localStorage.getItem('sr-up') || '{}')); } catch (e) {}
 // saves from the 6-step lab: scale steps and tokens up to the 100-step lab
 if (!UP.v) { UP.speed *= 16; UP.defense *= 16; UP.strength *= 16; UP.density *= 25; UP.tokens *= 10; UP.v = 2; }
 const saveUp = () => { try { localStorage.setItem('sr-up', JSON.stringify(UP)); } catch (e) {} };
 // at 100: twice the speed, 80% less damage, twice the pull range, eat things 5% bigger than you. Density tops out where it did, to keep tablets smooth.
-const dupK = () => DUP + .012 * UP.density, spdK = () => 1 + .01 * UP.speed, defK = () => 1 - .008 * UP.defense, pullK = () => 1 + .01 * UP.strength, edK = () => .95 + .001 * UP.strength;
+const dupK = () => DUP + .012 * Math.min(UP.density, 100) + .004 * Math.max(0, UP.density - 100), spdK = () => 1 + .01 * E('speed'), defK = () => Math.max(.05, 1 - .008 * E('defense')), pullK = () => 1 + .01 * E('strength'), edK = () => .95 + .001 * E('strength');
 // enemies toughen as you upgrade, so the game doesn't get too easy (up to 60% more damage and faster fire)
 // difficulty modes (Nico, 15 Dec): Easy is how round 2 played. Harder modes: slower growth, tougher and more enemies, a faster rival, more hazards, more tokens.
 const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz: 1, tok: 1.5 },  // more tokens on every mode, Easy too (Nico, 16 Dec); harder modes still pay most
@@ -393,8 +395,8 @@ const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz:
   hard: { name: 'HARD', grow: .65, tough: 2.2, extra: 2, rival: 1.25, hz: .55, tok: 3 } };
 let diff = 'medium'; try { diff = DIFFS[localStorage.getItem('sr-diff')] ? localStorage.getItem('sr-diff') : 'medium'; } catch (e) {}
 const DF = () => DIFFS[diff];
-const toughK = () => (1 + .6 * (UP.speed + UP.defense + UP.strength + UP.boost + UP.growth + UP.shield) / 600) * DF().tough;
-const hzK = () => 1 - .007 * UP.hazard;  // hazard armour: down to 30% at 100
+const toughK = () => (1 + .6 * (E('speed') + E('defense') + E('strength') + E('boost') + E('growth') + E('shield')) / 600) * DF().tough;
+const hzK = () => Math.max(.1, 1 - .007 * E('hazard'));  // hazard armour: 30% at 100, 10% at 200
 function defType(name, o) {
   const t = { name, label: o.label, size: o.size, cy: o.cy ?? o.size * .6, box: o.box || null, block: o.block !== false,
     tinted: !!o.tinted, meshes: [], used: 0, alive: 0, unlocked: false, rad: o.rad || 0,
@@ -2122,7 +2124,7 @@ joyZone.addEventListener('pointermove', e => {
 const joyEnd = e => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; joyBase.style.opacity = 0; };
 joyZone.addEventListener('pointerup', joyEnd); joyZone.addEventListener('pointercancel', joyEnd);
 $('boostBtn').addEventListener('pointerdown', e => { e.preventDefault(); tryBoost(); });
-function tryBoost() { if (state !== 'play' || hole.boostCd > 0) return; hole.boost = .7 * (1 + .01 * UP.boost); hole.boostCd = hole.boostMax = 2.6 * (1 - .005 * UP.boost); tone(220, .5, 'sawtooth', .08, 880); }
+function tryBoost() { if (state !== 'play' || hole.boostCd > 0) return; hole.boost = .7 * (1 + .01 * E('boost')); hole.boostCd = hole.boostMax = 2.6 * Math.max(.25, 1 - .005 * E('boost')); tone(220, .5, 'sawtooth', .08, 880); }
 
 /* =================== UI helpers =================== */
 let toastQ = [], toastT = 0;
@@ -2143,7 +2145,7 @@ let state = 'loading', T = 0, playT = 0, panicT = 0, introT = 0;
 const sortedTypes = () => TYPE_LIST.slice().sort((a, b) => a.size - b.size);
 let BY_SIZE = [];
 // levels about twice as fast (Nico, 15 Dec): each bite grows you twice as much
-function grow(size) { hole.rT = Math.sqrt(hole.rT * hole.rT + .3 * DF().grow * (1 + .005 * UP.growth) * size * size); }
+function grow(size) { hole.rT = Math.sqrt(hole.rT * hole.rT + .3 * DF().grow * (1 + .005 * E('growth')) * size * size); }
 function eat(it) {
   it.alive = false; it.state = 2; it.t.alive--; writeMatrix(it, 0);
   grow(it.size); hole.eaten++; hole.score += Math.ceil(it.size * it.size * 120) + 5;
@@ -2238,7 +2240,7 @@ function updateHole(dt) {
   const l = Math.hypot(ix, iz); if (l > 1) { ix /= l; iz /= l; }
   hole.boost = Math.max(0, hole.boost - dt); hole.boostCd = Math.max(0, hole.boostCd - dt);
   $('boostBtn').style.setProperty('--cd', (1 - hole.boostCd / (hole.boostMax || 2.6)).toFixed(3));
-  const speed = (3 + hole.r * 1.6) * (hole.boost > 0 ? 2.3 + .007 * UP.boost : 1) * spdK();
+  const speed = (3 + hole.r * 1.6) * (hole.boost > 0 ? 2.3 + .007 * E('boost') : 1) * spdK();
   const k = 1 - Math.exp(-dt * 7);
   hole.vel.x += (ix * speed - hole.vel.x) * k; hole.vel.z += (iz * speed - hole.vel.z) * k;
   hole.p.x += hole.vel.x * dt; hole.p.z += hole.vel.z * dt;
@@ -2543,12 +2545,12 @@ let shopNext = 0;
 function renderShop() {
   $('tokTxt').textContent = `◆ ${UP.tokens} token${UP.tokens === 1 ? '' : 's'}`;
   $('ups').innerHTML = UPS.map(u => { const lv = UP[u.k], c = COST[lv], max = lv >= u.max;
-    return `<div class="up"><h3>${u.icon} ${u.name}</h3><p>${u.desc}</p><div class="lvbar"><i style="width:${lv}%"></i><span>${lv} / ${u.max}</span></div>` +
+    return `<div class="up"><h3>${u.icon} ${u.name}</h3><p>${u.desc}</p><div class="lvbar"><i style="width:${lv / u.max * 100}%"></i><span>${lv} / ${u.max}</span></div>` +
       `<div class="buys"><button data-k="${u.k}" data-n="1" ${max || UP.tokens < c ? 'disabled' : ''}>${max ? 'MAXED' : `+1 · ◆${c}`}</button>` +
       (max ? '' : `<button data-k="${u.k}" data-n="10" ${UP.tokens < cost10(lv) ? 'disabled' : ''}>+10 · ◆${cost10(lv)}</button>`) + `</div></div>`; }).join('');
   $('shopGo').textContent = shopNext ? `START LEVEL ${shopNext} ▸` : 'BACK ▸';
 }
-function cost10(lv) { let t = 0; for (let i = lv; i < Math.min(100, lv + 10); i++) t += COST[i]; return t; }
+function cost10(lv) { let t = 0; for (let i = lv; i < Math.min(COST.length, lv + 10); i++) t += COST[i]; return t; }
 function openShop(next) { shopNext = next; $('win').hidden = true; $('start').hidden = true; $('shop').hidden = false; renderShop(); }
 $('ups').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const u = UPS.find(x => x.k === b.dataset.k), n = +b.dataset.n || 1;
   for (let i = 0; i < n && UP[u.k] < u.max && UP.tokens >= COST[UP[u.k]]; i++) { UP.tokens -= COST[UP[u.k]]; UP[u.k]++; }
@@ -2564,7 +2566,7 @@ function win() {
     $('wEaten').textContent = hole.eaten.toLocaleString(); $('wSize').textContent = fmtSize(hole.r);
     $('wKick').textContent = `Level ${LV.n} complete`; $('wTitle').innerHTML = LV.def.winTitle; $('wSub').textContent = LV.def.next;
     $('nextBtn').hidden = LV.n >= LEVELS.length;
-    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, lvK = 1 + (LV.n - 1) * .25, luck = 1 + .01 * UP.lucky, earn = Math.round((30 + tm + nh + ea) * DF().tok * lvK * luck);  // higher levels pay more (Nico, 16 Dec): Level 9 pays 3×
+    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, lvK = 1 + (LV.n - 1) * .25, luck = 1 + .01 * E('lucky'), earn = Math.round((30 + tm + nh + ea) * DF().tok * lvK * luck);  // higher levels pay more (Nico, 16 Dec): Level 9 pays 3×
     UP.tokens += earn; saveUp();
     $('wTokens').innerHTML = `<b>+${earn} upgrade tokens · ◆${UP.tokens} to spend</b>` + (lvK > 1 ? `<span>Level ${LV.n} ×${lvK}</span>` : '') + (DF().tok > 1 ? `<span>${DF().name} ×${DF().tok}</span>` : '') + (luck > 1 ? `<span>Lucky ×${luck.toFixed(2)}</span>` : '') + `<span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
     $('hud').hidden = true; $('win').hidden = false;
