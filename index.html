@@ -388,9 +388,9 @@ const saveUp = () => { try { localStorage.setItem('sr-up', JSON.stringify(UP)); 
 const dupK = () => DUP + .012 * UP.density, spdK = () => 1 + .01 * UP.speed, defK = () => 1 - .008 * UP.defense, pullK = () => 1 + .01 * UP.strength, edK = () => .95 + .001 * UP.strength;
 // enemies toughen as you upgrade, so the game doesn't get too easy (up to 60% more damage and faster fire)
 // difficulty modes (Nico, 15 Dec): Easy is how round 2 played. Harder modes: slower growth, tougher and more enemies, a faster rival, more hazards, more tokens.
-const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz: 1, tok: 1 },
-  medium: { name: 'MEDIUM', grow: .8, tough: 1.5, extra: 1, rival: 1.12, hz: .75, tok: 1.5 },
-  hard: { name: 'HARD', grow: .65, tough: 2.2, extra: 2, rival: 1.25, hz: .55, tok: 2 } };
+const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz: 1, tok: 1.5 },  // more tokens on every mode, Easy too (Nico, 16 Dec); harder modes still pay most
+  medium: { name: 'MEDIUM', grow: .8, tough: 1.5, extra: 1, rival: 1.12, hz: .75, tok: 2 },
+  hard: { name: 'HARD', grow: .65, tough: 2.2, extra: 2, rival: 1.25, hz: .55, tok: 3 } };
 let diff = 'medium'; try { diff = DIFFS[localStorage.getItem('sr-diff')] ? localStorage.getItem('sr-diff') : 'medium'; } catch (e) {}
 const DF = () => DIFFS[diff];
 const toughK = () => (1 + .6 * (UP.speed + UP.defense + UP.strength + UP.boost + UP.growth + UP.shield) / 600) * DF().tough;
