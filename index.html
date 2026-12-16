@@ -98,7 +98,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #wTokens{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px}
 #wTokens span{background:rgba(255,138,42,.14);border:1px solid rgba(255,138,42,.4);border-radius:999px;padding:5px 11px;font-size:13px}
 #wTokens b{width:100%;font-family:var(--display);color:var(--plasma);font-size:18px}
-@media (max-width:520px){.ups{grid-template-columns:1fr}}
+@media (max-width:520px){.ups{grid-template-columns:1fr}}#shop{overflow-y:auto;justify-content:safe center}
 .card span{font-size:11px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 @media (max-width:520px){ .tl{min-width:0} .ctrlhint{display:none} #boostBtn{width:84px;height:84px} }
 @media (prefers-reduced-motion:reduce){ #alarm.on{animation:none;opacity:.5} }
@@ -372,10 +372,14 @@ const TYPES = {}, TYPE_LIST = [], items = [];
 const DUP = .85, NO_DUP = new Set(['stand', 'rack', 'desk', 'pylon', 'comet', 'smallmoon', 'moon', 'dwarf', 'hurricane']);
 /* upgrades bought in the Upgrade Lab with tokens earned by finishing levels (kept in this browser) */
 const UPS = [{ k: 'speed', icon: '⚡', name: 'Speed', desc: 'Zoom around faster', max: 100 }, { k: 'defense', icon: '🛡️', name: 'Defence', desc: 'Enemy zaps hurt less', max: 100 },
-  { k: 'strength', icon: '🌀', name: 'Strength', desc: 'Pull from further away, eat bigger things', max: 100 }, { k: 'density', icon: '✨', name: 'More stuff', desc: 'More things to eat in every level', max: 100 }];
+  { k: 'strength', icon: '🌀', name: 'Strength', desc: 'Pull from further away, eat bigger things', max: 100 }, { k: 'density', icon: '✨', name: 'More stuff', desc: 'More things to eat in every level', max: 100 },
+  // more spaces in the lab (Nico, 16 Dec)
+  { k: 'boost', icon: '🚀', name: 'Boost', desc: 'Faster, longer boosts that recharge quicker', max: 100 }, { k: 'growth', icon: '🍔', name: 'Growth', desc: 'Every bite makes you grow more', max: 100 },
+  { k: 'shield', icon: '🫧', name: 'Shield', desc: 'Start each level with a bubble that blocks zaps (1 more every 20 steps)', max: 100 },
+  { k: 'lucky', icon: '🍀', name: 'Lucky', desc: 'More tokens for every win', max: 100 }, { k: 'hazard', icon: '🧲', name: 'Hazard armour', desc: 'White holes and graviton stars push and pull you less', max: 100 }];
 // 100 steps each (Nico, 15 Dec): 1 token a step at first, up to 4 near the top
 const COST = Array.from({ length: 100 }, (_, i) => 1 + Math.floor(i / 25));
-const UP = { tokens: 0, speed: 0, defense: 0, strength: 0, density: 0 };
+const UP = { tokens: 0, speed: 0, defense: 0, strength: 0, density: 0, boost: 0, growth: 0, shield: 0, lucky: 0, hazard: 0 };
 try { Object.assign(UP, JSON.parse(localStorage.getItem('sr-up') || '{}')); } catch (e) {}
 // saves from the 6-step lab: scale steps and tokens up to the 100-step lab
 if (!UP.v) { UP.speed *= 16; UP.defense *= 16; UP.strength *= 16; UP.density *= 25; UP.tokens *= 10; UP.v = 2; }
@@ -389,7 +393,8 @@ const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz:
   hard: { name: 'HARD', grow: .65, tough: 2.2, extra: 2, rival: 1.25, hz: .55, tok: 2 } };
 let diff = 'medium'; try { diff = DIFFS[localStorage.getItem('sr-diff')] ? localStorage.getItem('sr-diff') : 'medium'; } catch (e) {}
 const DF = () => DIFFS[diff];
-const toughK = () => (1 + .6 * (UP.speed + UP.defense + UP.strength) / 300) * DF().tough;
+const toughK = () => (1 + .6 * (UP.speed + UP.defense + UP.strength + UP.boost + UP.growth + UP.shield) / 600) * DF().tough;
+const hzK = () => 1 - .007 * UP.hazard;  // hazard armour: down to 30% at 100
 function defType(name, o) {
   const t = { name, label: o.label, size: o.size, cy: o.cy ?? o.size * .6, box: o.box || null, block: o.block !== false,
     tinted: !!o.tinted, meshes: [], used: 0, alive: 0, unlocked: false, rad: o.rad || 0,
@@ -744,7 +749,11 @@ function drawFace(face, hat) {
     g.fillStyle = '#ff3b4e'; g.beginPath(); g.arc(cx, top - 4, 9, 0, TAU); g.fill(); g.fillStyle = '#3fa9ff'; for (const x of [-38, 38]) { g.beginPath(); g.arc(cx + x, top + 2, 7, 0, TAU); g.fill(); } }
   faceTex.needsUpdate = true;
 }
+const shieldBubble = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshBasicMaterial({ color: glowCol(0x6cf0ff, 1.2), transparent: true, opacity: .16, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(shieldBubble); shieldBubble.visible = false;
 function updateSkinFX(dt) {
+  shieldBubble.visible = holeG.visible && state === 'play' && hole.shield > 0;
+  if (shieldBubble.visible) { shieldBubble.position.copy(hole.p); shieldBubble.scale.setScalar(hole.r * (1.9 + Math.sin(T * 4) * .05)); }
   coreMat.uniforms.uTime.value = T;
   if (faceG.visible && holeG.visible) { _v.copy(camera.position).sub(hole.p).normalize(); faceG.position.copy(hole.p).addScaledVector(_v, hole.r * 1.05); faceG.quaternion.copy(camera.quaternion); faceG.scale.setScalar(Math.max(hole.r, .0001)); }
   const tr = UP.skin.trail, sp = Math.hypot(hole.vel.x, hole.vel.z);
@@ -1969,12 +1978,12 @@ function updateHazards(dt) {
     if (state === 'play' && d < reach) {
       const f = 1 - d / reach;
       if (h.kind === 'white') {
-        hole.p.x += nx * f * hs * 1.1 * dt; hole.p.z += nz * f * hs * 1.1 * dt;
-        if (d < h.R * 2.2 + hole.r) { hole.rT = Math.max(.3, hole.rT * (1 - .22 * dt * defK() * toughK())); if (Math.random() < .5) emit(hole.p.x, hole.p.y, hole.p.z, 0xffffff, 2, PI); shake = Math.max(shake, .15); }
+        hole.p.x += nx * f * hs * 1.1 * hzK() * dt; hole.p.z += nz * f * hs * 1.1 * hzK() * dt;
+        if (d < h.R * 2.2 + hole.r) { hole.rT = Math.max(.3, hole.rT * (1 - .22 * dt * defK() * toughK() * hzK())); if (Math.random() < .5) emit(hole.p.x, hole.p.y, hole.p.z, 0xffffff, 2, PI); shake = Math.max(shake, .15); }
       } else {
-        hole.p.x -= nx * f * hs * .85 * dt; hole.p.z -= nz * f * hs * .85 * dt;
+        hole.p.x -= nx * f * hs * .85 * hzK() * dt; hole.p.z -= nz * f * hs * .85 * hzK() * dt;
         if (d < h.R * 1.3 + hole.r * .5) {
-          hole.rT = Math.max(.3, hole.rT * (1 - .1 * defK() * toughK())); hole.hits++; hitFlash(); sfx.hit(); shake = .6;
+          hole.rT = Math.max(.3, hole.rT * (1 - .1 * defK() * toughK() * hzK())); hole.hits++; hitFlash(); sfx.hit(); shake = .6;
           hole.vel.x += nx * hs * 2.5; hole.vel.z += nz * hs * 2.5; hole.p.x += nx * h.R; hole.p.z += nz * h.R; h.life = Math.min(h.life, 3);
         }
       }
@@ -2113,7 +2122,7 @@ joyZone.addEventListener('pointermove', e => {
 const joyEnd = e => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; joyBase.style.opacity = 0; };
 joyZone.addEventListener('pointerup', joyEnd); joyZone.addEventListener('pointercancel', joyEnd);
 $('boostBtn').addEventListener('pointerdown', e => { e.preventDefault(); tryBoost(); });
-function tryBoost() { if (state !== 'play' || hole.boostCd > 0) return; hole.boost = .7; hole.boostCd = 2.6; tone(220, .5, 'sawtooth', .08, 880); }
+function tryBoost() { if (state !== 'play' || hole.boostCd > 0) return; hole.boost = .7 * (1 + .01 * UP.boost); hole.boostCd = hole.boostMax = 2.6 * (1 - .005 * UP.boost); tone(220, .5, 'sawtooth', .08, 880); }
 
 /* =================== UI helpers =================== */
 let toastQ = [], toastT = 0;
@@ -2134,7 +2143,7 @@ let state = 'loading', T = 0, playT = 0, panicT = 0, introT = 0;
 const sortedTypes = () => TYPE_LIST.slice().sort((a, b) => a.size - b.size);
 let BY_SIZE = [];
 // levels about twice as fast (Nico, 15 Dec): each bite grows you twice as much
-function grow(size) { hole.rT = Math.sqrt(hole.rT * hole.rT + .3 * DF().grow * size * size); }
+function grow(size) { hole.rT = Math.sqrt(hole.rT * hole.rT + .3 * DF().grow * (1 + .005 * UP.growth) * size * size); }
 function eat(it) {
   it.alive = false; it.state = 2; it.t.alive--; writeMatrix(it, 0);
   grow(it.size); hole.eaten++; hole.score += Math.ceil(it.size * it.size * 120) + 5;
@@ -2228,8 +2237,8 @@ function updateHole(dt) {
   ix += joy.x; iz += joy.y; if (window.__input) { ix += window.__input.x; iz += window.__input.z; }
   const l = Math.hypot(ix, iz); if (l > 1) { ix /= l; iz /= l; }
   hole.boost = Math.max(0, hole.boost - dt); hole.boostCd = Math.max(0, hole.boostCd - dt);
-  $('boostBtn').style.setProperty('--cd', (1 - hole.boostCd / 2.6).toFixed(3));
-  const speed = (3 + hole.r * 1.6) * (hole.boost > 0 ? 2.3 : 1) * spdK();
+  $('boostBtn').style.setProperty('--cd', (1 - hole.boostCd / (hole.boostMax || 2.6)).toFixed(3));
+  const speed = (3 + hole.r * 1.6) * (hole.boost > 0 ? 2.3 + .007 * UP.boost : 1) * spdK();
   const k = 1 - Math.exp(-dt * 7);
   hole.vel.x += (ix * speed - hole.vel.x) * k; hole.vel.z += (iz * speed - hole.vel.z) * k;
   hole.p.x += hole.vel.x * dt; hole.p.z += hole.vel.z * dt;
@@ -2257,7 +2266,7 @@ function updateHUD() {
   let prev = 0; for (const t of BY_SIZE) if (t.unlocked && t.size > prev) prev = t.size;
   const need = nextType ? nextType.size / edK() : r, from = prev / edK() || .2;
   $('meterFill').style.width = (nextType ? clamp((r - from) / (need - from), 0, 1) * 100 : 100) + '%';
-  $('sizeTxt').textContent = (UP.skin.name ? UP.skin.name + ' · ' : '') + fmtSize(r);
+  $('sizeTxt').textContent = (UP.skin.name ? UP.skin.name + ' · ' : '') + fmtSize(r) + (hole.shield > 0 ? ` · 🫧${hole.shield}` : '');
   const pl = minions.filter(m => m.patrol && m.alive).length;
   $('nextTxt').textContent = boss.phase !== 'off' ? (boss.phase === 'vuln' ? `Eat the ${LV.def.boss.short}!` : `${(LV.def.boss.minis || 'drones').replace(/^./, c => c.toUpperCase())} left: ${minions.filter(m => m.alive && !m.patrol).length}`) : pl ? `⚠ ${pl} ${(LV.def.patrol.unit || ['drone', 'drones'])[pl > 1 ? 1 : 0]}: eat them!` : nextType ? `Next: ${nextType.label}` : 'Eat everything!';
   $('score').textContent = hole.score.toLocaleString();
@@ -2353,7 +2362,9 @@ function updateDrones(dt) {
     const pr = projs[i]; pr.life -= dt; pr.m.position.addScaledVector(pr.v, dt);
     if (state === 'play' && pr.life > 0 && shotBlocked(pr)) pr.life = 0;
     const d = pr.m.position.distanceTo(hole.p);
-    if (state === 'play' && d < hole.r * .95 + (pr.sc ? pr.sc * .25 : pr.big ? .9 : .4)) {
+    if (state === 'play' && d < hole.r * .95 + (pr.sc ? pr.sc * .25 : pr.big ? .9 : .4) && hole.shield > 0) {
+      hole.shield--; pr.life = 0; noise(.2, .12, 3000, 800); toast(hole.shield ? `🫧 Shield blocked it! ${hole.shield} left` : '🫧 Shield blocked it! That was the last one', 2); rec('h');
+    } else if (state === 'play' && d < hole.r * .95 + (pr.sc ? pr.sc * .25 : pr.big ? .9 : .4)) {
       hole.hits++;
       if (pr.sc) { hole.rT = Math.max(hole.rT * (1 - PD.dmg * defK() * toughK()), .3); shake = .35; }
       else { hole.rT = Math.max(hole.rT * (1 - (pr.big ? .07 : .04) * BD.dmg * defK() * toughK()), 5); shake = .7; } hitFlash(); sfx.hit(); pr.life = 0;
@@ -2492,7 +2503,7 @@ function startGame() {
   holeG.visible = halo.visible = true; hole.p.copy(LV.def.start); hole.r = hole.rT = .3; hole.vel.set(0, 0, 0);
   if (LV.n === 1) { if (!alarmOn) setAlarm(true); setTimeout(() => { if (boss.phase === 'off') setAlarm(false); }, 5000); panicT = Math.max(panicT, 8); }
   $('hud').hidden = false; $('win').hidden = true; $('pause').hidden = true; $('start').hidden = true; joyZone.style.pointerEvents = 'auto'; playT = 0;
-  recStart(); $('wWatch').hidden = $('wSave').hidden = true;
+  hole.shield = Math.floor(UP.shield / 20); recStart(); $('wWatch').hidden = $('wSave').hidden = true;
   for (const tip of LV.def.tips) toast(tip, 3.4);
   if (IS_TOUCH) toast('Drag on the left to move. Tap BOOST to dash.', 3);
 }
@@ -2553,9 +2564,9 @@ function win() {
     $('wEaten').textContent = hole.eaten.toLocaleString(); $('wSize').textContent = fmtSize(hole.r);
     $('wKick').textContent = `Level ${LV.n} complete`; $('wTitle').innerHTML = LV.def.winTitle; $('wSub').textContent = LV.def.next;
     $('nextBtn').hidden = LV.n >= LEVELS.length;
-    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, lvK = 1 + (LV.n - 1) * .25, earn = Math.round((30 + tm + nh + ea) * DF().tok * lvK);  // higher levels pay more (Nico, 16 Dec): Level 9 pays 3×
+    const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, lvK = 1 + (LV.n - 1) * .25, luck = 1 + .01 * UP.lucky, earn = Math.round((30 + tm + nh + ea) * DF().tok * lvK * luck);  // higher levels pay more (Nico, 16 Dec): Level 9 pays 3×
     UP.tokens += earn; saveUp();
-    $('wTokens').innerHTML = `<b>+${earn} upgrade tokens · ◆${UP.tokens} to spend</b>` + (lvK > 1 ? `<span>Level ${LV.n} ×${lvK}</span>` : '') + (DF().tok > 1 ? `<span>${DF().name} ×${DF().tok}</span>` : '') + `<span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
+    $('wTokens').innerHTML = `<b>+${earn} upgrade tokens · ◆${UP.tokens} to spend</b>` + (lvK > 1 ? `<span>Level ${LV.n} ×${lvK}</span>` : '') + (DF().tok > 1 ? `<span>${DF().name} ×${DF().tok}</span>` : '') + (luck > 1 ? `<span>Lucky ×${luck.toFixed(2)}</span>` : '') + `<span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
     $('hud').hidden = true; $('win').hidden = false;
   }, 1800);
 }
