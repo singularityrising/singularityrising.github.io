@@ -90,6 +90,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .up p{margin:0;font-size:13px;color:var(--dim)}
 .mklist{display:grid;gap:8px;width:min(620px,100%)}.mkcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left}.mkcard .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.4)}.mkinfo{flex:1;min-width:110px;display:grid}.mkinfo small{color:var(--dim)}.mkedit{display:flex;flex-direction:column;align-items:center;gap:10px}.mkedit[hidden]{display:none}#rpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:8px 12px;max-width:calc(100vw - 32px)}#rpBar[hidden]{display:none}#rpTxt{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--ink);margin-right:4px}body.cine::before,body.cine::after{content:'';position:fixed;left:0;right:0;height:9vh;background:#000;z-index:25;pointer-events:none}body.cine::before{top:0}body.cine::after{bottom:0}
 .mklab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:-4px}.mkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}.chip{font-family:var(--ui);font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;min-width:34px;min-height:34px}.chip.on{border-color:var(--plasma);box-shadow:0 0 0 2px var(--plasma)}#dsPrev{position:relative;inset:auto;width:180px;height:180px;flex:none}#designer{background:rgba(4,5,11,.88);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#dsName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}.chip.locked{opacity:.75;border-style:dashed}#dsCats input[type=color]{width:44px;height:30px;border:0;background:none;vertical-align:middle}
+#camp{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}.cplock{opacity:.55}#cpList small{line-height:1.5}
 #saves,#manual{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#svCode{font-family:monospace;font-size:12px;width:min(560px,90vw);border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:8px}.manual{max-width:620px;text-align:left;display:grid;gap:4px}.manual h3{margin:10px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.06em;color:var(--plasma)}.manual p{margin:0;color:var(--ink);line-height:1.5;font-size:15px}
 #mkPrev{position:relative;inset:auto;width:170px;height:170px;flex:none}#mkName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}#maker{gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}
 .lvbar{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.lvbar i{position:absolute;inset:0 auto 0 0;background:var(--plasma);box-shadow:0 0 8px var(--plasma)}.lvbar span{position:relative;font-size:11px;line-height:16px;display:block;text-align:center;font-weight:700}.buys{display:flex;gap:6px}.buys button{flex:1}.pips{display:flex;gap:4px}.pips i{width:18px;height:7px;border-radius:4px;background:rgba(255,255,255,.12)}.pips i.on{background:var(--plasma);box-shadow:0 0 8px var(--plasma)}
@@ -132,7 +133,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <h1 class="logo">SINGULARITY<br>RISING</h1>
   <p class="sub">An experiment at CERN goes wrong. A tiny black hole is born. Eat everything and grow.</p>
   <div class="row" id="diffRow"><span class="hint" style="align-self:center">Difficulty:</span><button class="chip" data-d="easy">EASY</button><button class="chip" data-d="medium">MEDIUM</button><button class="chip" data-d="hard">HARD</button><button class="chip" data-d="extreme">🔥 EXTREME</button></div>
-  <button class="btn" id="playBtn">PLAY</button>
+  <div class="row"><button class="btn" id="campBtn">🗺️ CAMPAIGN</button><button class="btn ghost" id="playBtn">FREE PLAY</button></div>
   <div class="row" id="lvlRow"><span class="hint" style="align-self:center">Jump to:</span><button class="btn ghost" data-l="1">1 · CERN</button><button class="btn ghost" data-l="2">2 · ALPS</button><button class="btn ghost" data-l="3">3 · EUROPE</button><button class="btn ghost" data-l="4">4 · EARTH</button><button class="btn ghost" data-l="5">5 · SPACE</button><button class="btn ghost" data-l="6">6 · GALAXY</button><button class="btn ghost" data-l="7">7 · UNIVERSE</button><button class="btn ghost" data-l="8">8 · MULTIVERSE</button><button class="btn ghost" data-l="9">9 · QUANTUM</button></div>
   <div class="row"><button class="btn ghost" id="labBtn">UPGRADE LAB</button><button class="btn ghost" id="makerBtn">ITEM MAKER</button><button class="btn ghost" id="replaysBtn">REPLAYS</button><button class="btn ghost" id="designerBtn">MY BLACK HOLE</button><button class="btn ghost" id="savesBtn">💾 SAVES</button><button class="btn ghost" id="manualBtn">📖 HOW TO PLAY</button></div>
   <p class="hint" id="startHint"><b>Tablet:</b> drag on the left side to move · tap <b>BOOST</b> to dash<br><b>Keyboard:</b> WASD or arrows · Space to boost</p>
@@ -203,9 +204,17 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     <h3>🍩 Item Maker</h3><p>Design your own things to eat (shape, colours, pattern, finish and extras). Switch them into the game and they appear in every level.</p>
     <h3>🎬 Replays</h3><p>After a level, watch your run again with cinematic cameras, and save the best ones in REPLAYS.</p>
     <h3>💾 Saves</h3><p>Save your whole game in a slot and load it back later, or make a code to move it to another device.</p>
+    <h3>🗺️ Campaign</h3><p>Play the levels in order: win a level to unlock the next one. Each level has 3 missions. Finish them for bonus tokens, which you can spend in the Upgrade Lab and the designer, and use in Free Play too. FREE PLAY lets you jump to any level.</p>
     <h3>🔥 Difficulty</h3><p>EASY, MEDIUM, HARD or EXTREME. Harder modes have tougher enemies, slower growth, a faster rival and more hazards, and they pay more tokens.</p>
   </div>
   <button class="btn" id="mnBack">GOT IT ▸</button>
+</div>
+<div id="camp" class="screen" hidden>
+  <div class="kicker">Win a level to unlock the next · missions pay bonus tokens</div>
+  <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">CAMPAIGN</h1>
+  <div class="tok" id="cpTok"></div>
+  <div id="cpList" class="mklist"></div>
+  <button class="btn ghost" id="cpBack">BACK</button>
 </div>
 <div id="replays" class="screen" hidden>
   <div class="kicker">Watch your runs again</div>
@@ -2080,7 +2089,7 @@ function updateRival(dt) {
     // touching: the bigger one wins
     if (dp < (hole.r + rival.r) * .75) {
       if (smaller) {
-        rival.alive = false; rivalG.visible = false; grow(rival.r * 1.6); hole.eaten++; hole.score += 20000 * LV.n;
+        rival.alive = false; rivalG.visible = false; RUN.rival = true; grow(rival.r * 1.6); hole.eaten++; hole.score += 20000 * LV.n;
         flash(); sfx.boom(); shake = 1; toast('YOU ATE THE RIVAL BLACK HOLE!', 3.2);
       } else if (bigger) { lose(); return; }
       else { hole.p.x += dx / dp * dt * 6; hole.p.z += dz / dp * dt * 6; rival.p.x -= dx / dp * dt * 6; rival.p.z -= dz / dp * dt * 6; }
@@ -2158,7 +2167,7 @@ joyZone.addEventListener('pointermove', e => {
 const joyEnd = e => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; joyBase.style.opacity = 0; };
 joyZone.addEventListener('pointerup', joyEnd); joyZone.addEventListener('pointercancel', joyEnd);
 $('boostBtn').addEventListener('pointerdown', e => { e.preventDefault(); tryBoost(); });
-function tryBoost() { if (state !== 'play' || hole.boostCd > 0) return; hole.boost = .7 * (1 + .01 * E('boost')); hole.boostCd = hole.boostMax = 2.6 * Math.max(.25, 1 - .005 * E('boost')); tone(220, .5, 'sawtooth', .08, 880); }
+function tryBoost() { if (state !== 'play' || hole.boostCd > 0) return; RUN.boosts++; hole.boost = .7 * (1 + .01 * E('boost')); hole.boostCd = hole.boostMax = 2.6 * Math.max(.25, 1 - .005 * E('boost')); tone(220, .5, 'sawtooth', .08, 880); }
 
 /* =================== UI helpers =================== */
 let toastQ = [], toastT = 0;
@@ -2181,6 +2190,7 @@ let BY_SIZE = [];
 // levels about twice as fast (Nico, 15 Dec): each bite grows you twice as much
 function grow(size) { hole.rT = Math.sqrt(hole.rT * hole.rT + .3 * DF().grow * (1 + .005 * E('growth')) * size * size); }
 function eat(it) {
+  if (state === 'play') RUN.eat[it.t.name] = (RUN.eat[it.t.name] || 0) + 1;
   it.alive = false; it.state = 2; it.t.alive--; writeMatrix(it, 0);
   grow(it.size); hole.eaten++; hole.score += Math.ceil(it.size * it.size * 120) + 5;
   emit(hole.p.x + rand(-1, 1) * hole.r, hole.p.y, hole.p.z + rand(-1, 1) * hole.r, pick([0xffb36b, 0xffe6c4, 0xb47cff]), 6 + Math.min(30, it.size * 12), PI);
@@ -2381,7 +2391,7 @@ function updateDrones(dt) {
     const dx = m.p.x - hole.p.x, dz = m.p.z - hole.p.z, l = Math.hypot(dx, dz) || 1, keep = m.patrol ? pullR + 2.5 + hole.r * 2.5 : pullR + 9;
     if (m.pulled) {
       m.pullT += dt; m.p.lerp(hole.p, Math.min(1, dt * (2 + m.pullT * 8))); m.g.scale.setScalar(m.sc * Math.max(.05, 1 - m.pullT * 1.2));
-      if (m.pullT > .8) { m.alive = false; m.g.visible = false; grow(m.patrol ? hole.r * .6 : 1.4); hole.eaten++; hole.score += m.patrol ? 500 : 1500; sfx.eat(2); emit(hole.p.x, hole.p.y, hole.p.z, 0xff3344, 20, PI); shake = .3; }
+      if (m.pullT > .8) { m.alive = false; m.g.visible = false; RUN.foes++; grow(m.patrol ? hole.r * .6 : 1.4); hole.eaten++; hole.score += m.patrol ? 500 : 1500; sfx.eat(2); emit(hole.p.x, hole.p.y, hole.p.z, 0xff3344, 20, PI); shake = .3; }
     } else {
       let tx, tz;
       if (l < keep) { tx = dx / l; tz = dz / l; } else { const a = Math.atan2(dz, dx) + .9; tx = Math.cos(a) * keep + hole.p.x - m.p.x; tz = Math.sin(a) * keep + hole.p.z - m.p.z; const ll = Math.hypot(tx, tz) || 1; tx /= ll; tz /= ll; }
@@ -2540,19 +2550,19 @@ function startGame() {
   holeG.visible = halo.visible = true; hole.p.copy(LV.def.start); hole.r = hole.rT = .3; hole.vel.set(0, 0, 0);
   if (LV.n === 1) { if (!alarmOn) setAlarm(true); setTimeout(() => { if (boss.phase === 'off') setAlarm(false); }, 5000); panicT = Math.max(panicT, 8); }
   $('hud').hidden = false; $('win').hidden = true; $('pause').hidden = true; $('start').hidden = true; joyZone.style.pointerEvents = 'auto'; playT = 0;
-  hole.shield = Math.floor(Math.min(UP.shield, 300) / 20); recStart(); $('wWatch').hidden = $('wSave').hidden = true;
+  hole.shield = Math.floor(Math.min(UP.shield, 300) / 20); campaignStart(); recStart(); $('wWatch').hidden = $('wSave').hidden = true;
   for (const tip of LV.def.tips) toast(tip, 3.4);
   if (IS_TOUCH) toast('Drag on the left to move. Tap BOOST to dash.', 3);
 }
 $('skipBtn').addEventListener('click', () => { if (state === 'intro' || state === 'lvlintro') { flash(); startGame(); } });
-$('playBtn').addEventListener('click', () => {
+$('playBtn').addEventListener('click', () => { MODE = 'free';
   audioInit(); if (AC && AC.state === 'suspended') AC.resume();
   try { if (IS_TOUCH && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
   startIntro();
 });
 for (const b of document.querySelectorAll('#lvlRow button')) b.addEventListener('click', () => {
   audioInit(); if (AC && AC.state === 'suspended') AC.resume();
-  const n = +b.dataset.l; if (n === 1) { startIntro(); return; }
+  MODE = 'free'; const n = +b.dataset.l; if (n === 1) { startIntro(); return; }
   loadLevel(n); startLevelIntro();
 });
 
@@ -2566,7 +2576,7 @@ $('pauseBtn').addEventListener('click', togglePause);
 function goMenu() {
   endFX(); setAlarm(false); loadLevel(1); state = 'menu';
   rpClear(); document.body.classList.remove('cine');
-  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer', 'saves', 'manual']) $(id).hidden = true; dsOpen = false;
+  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer', 'saves', 'manual', 'camp']) $(id).hidden = true; dsOpen = false;
   $('caption').className = ''; $('titleCard').classList.remove('on'); holeG.visible = halo.visible = false; joyZone.style.pointerEvents = 'none';
   beamA.m.visible = beamA.line.visible = beamB.m.visible = beamB.line.visible = false; beamLight.intensity = 0; window.__input = null;
   $('start').hidden = false;
@@ -2602,8 +2612,8 @@ function win() {
     $('wKick').textContent = `Level ${LV.n} complete`; $('wTitle').innerHTML = LV.def.winTitle; $('wSub').textContent = LV.def.next;
     $('nextBtn').hidden = LV.n >= LEVELS.length;
     const tm = playT < 120 ? 20 : playT < 180 ? 10 : 0, nh = hole.hits <= 3 ? 10 : 0, ea = hole.eaten / Math.max(1, LV.total) > .5 ? 10 : 0, lvK = 1 + (LV.n - 1) * .25, luck = 1 + .01 * E('lucky'), earn = Math.round((30 + tm + nh + ea) * DF().tok * lvK * luck);  // higher levels pay more (Nico, 16 Dec): Level 9 pays 3×
-    UP.tokens += earn; saveUp();
-    $('wTokens').innerHTML = `<b>+${earn} upgrade tokens · ◆${UP.tokens} to spend</b>` + (lvK > 1 ? `<span>Level ${LV.n} ×${lvK}</span>` : '') + (DF().tok > 1 ? `<span>${DF().name} ×${DF().tok}</span>` : '') + (luck > 1 ? `<span>Lucky ×${luck.toFixed(2)}</span>` : '') + `<span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '');
+    const cw = campaignWin(lvK); UP.tokens += earn + cw.tokens; saveUp();
+    $('wTokens').innerHTML = `<b>+${earn + cw.tokens} upgrade tokens · ◆${UP.tokens} to spend</b>` + (lvK > 1 ? `<span>Level ${LV.n} ×${lvK}</span>` : '') + (DF().tok > 1 ? `<span>${DF().name} ×${DF().tok}</span>` : '') + (luck > 1 ? `<span>Lucky ×${luck.toFixed(2)}</span>` : '') + `<span>Finished +30</span>` + (tm ? `<span>Speedy +${tm}</span>` : '') + (nh ? '<span>Hardly hurt +10</span>' : '') + (ea ? '<span>Big eater +10</span>' : '') + cw.html;
     $('hud').hidden = true; $('win').hidden = false;
   }, 1800);
 }
@@ -3076,6 +3086,75 @@ function openManual() { $('start').hidden = true; $('manual').hidden = false; $(
 $('manualBtn').addEventListener('click', () => { audioInit(); openManual(); });
 $('mnBack').addEventListener('click', () => { $('manual').hidden = true; $('start').hidden = false; try { localStorage.setItem('sr-manual', '1'); } catch (e) {} });
 
+/* =================== campaign mode (Nico, 17 Dec): win a level to unlock the next; missions pay bonus tokens =================== */
+// Missions were made up by Claude for now; Nico can swap any of them. Kinds: eat (a type, how many), time (win under s), hits (win with ≤ n),
+// foes (eat n enemies), pct (eat over n% of everything), rival (eat the red black hole), noboost (win without boosting).
+const MISSIONS = {
+  1: [['eat', 'scientist', 15, 'Eat 15 scientists'], ['time', 150, 'Win in under 2:30'], ['hits', 3, 'Win taking 3 hits or fewer']],
+  2: [['eat', 'sheep', 20, 'Eat 20 sheep'], ['eat', 'snowman', 10, 'Eat 10 snowmen'], ['foes', 6, 'Eat 6 enemies']],
+  3: [['eat', 'eiffel', 1, 'Eat the Eiffel Tower'], ['eat', 'castle', 5, 'Eat 5 castles'], ['time', 180, 'Win in under 3:00']],
+  4: [['eat', 'whale', 5, 'Eat 5 whales'], ['eat', 'hurricane', 3, 'Eat 3 hurricanes'], ['pct', 60, 'Eat more than 60% of everything']],
+  5: [['eat', 'astro', 10, 'Eat 10 astronauts'], ['eat', 'saturn', 1, 'Eat Saturn'], ['hits', 3, 'Win taking 3 hits or fewer']],
+  6: [['rival', 'Eat the red black hole'], ['eat', 'pulsar', 3, 'Eat 3 pulsars'], ['time', 210, 'Win in under 3:30']],
+  7: [['rival', 'Eat the red black hole'], ['eat', 'andromeda', 1, 'Eat the Andromeda Galaxy'], ['foes', 8, 'Eat 8 enemies']],
+  8: [['eat', 'mv_worm', 5, 'Eat 5 wormholes'], ['rival', 'Eat the red black hole'], ['noboost', 'Win without using BOOST']],
+  9: [['eat', 'q_quark', 30, 'Eat 30 quarks'], ['rival', 'Eat the red black hole'], ['hits', 5, 'Win taking 5 hits or fewer']]
+};
+let MODE = 'free';
+const RUN = { eat: {}, foes: 0, boosts: 0, rival: false };
+function runReset() { RUN.eat = {}; RUN.foes = 0; RUN.boosts = 0; RUN.rival = false; }
+UP.camp = Object.assign({ unlocked: 1, done: {} }, UP.camp || {});
+const mLabel = m => m[m.length - 1];
+function missionMet(m) {
+  const k = m[0];
+  if (k === 'eat') return (RUN.eat[m[1]] || 0) >= m[2];
+  if (k === 'time') return playT < m[1];
+  if (k === 'hits') return hole.hits <= m[1];
+  if (k === 'foes') return RUN.foes >= m[1];
+  if (k === 'pct') return hole.eaten / Math.max(1, LV.total) * 100 > m[1];
+  if (k === 'rival') return RUN.rival;
+  if (k === 'noboost') return RUN.boosts === 0;
+  return false;
+}
+// called from win(): unlock the next level and pay for newly completed missions; returns HTML for the win screen
+function campaignWin(lvK) {
+  if (MODE !== 'campaign') return { html: '', tokens: 0 };
+  const n = LV.n, list = MISSIONS[n] || [], pay = Math.round(40 * lvK); let tokens = 0, rows = '';
+  const newLevel = n + 1 <= LEVELS.length && UP.camp.unlocked < n + 1; UP.camp.unlocked = Math.max(UP.camp.unlocked, Math.min(LEVELS.length, n + 1));
+  list.forEach((m, i) => {
+    const key = n + '-' + i, had = !!UP.camp.done[key], met = missionMet(m);
+    if (met && !had) { UP.camp.done[key] = 1; tokens += pay; }
+    rows += `<span>${met || had ? '✅' : '⬜'} ${mLabel(m)}${met && !had ? ` +${pay}` : had ? ' (done before)' : ''}</span>`;
+  });
+  return { tokens, html: (newLevel ? `<span>🔓 Level ${n + 1} unlocked!</span>` : '') + rows };
+}
+function renderCamp() {
+  const c = UP.camp, done = Object.keys(c.done).length, total = Object.values(MISSIONS).reduce((a, l) => a + l.length, 0);
+  $('cpTok').textContent = `◆ ${UP.tokens.toLocaleString()} tokens · ${done} of ${total} missions done · ${DF().name}`;
+  $('cpList').innerHTML = LEVELS.map((L, i) => {
+    const n = i + 1, open = n <= c.unlocked, ms = MISSIONS[n] || [];
+    return `<div class="mkcard${open ? '' : ' cplock'}"><span class="dot" style="background:${open ? (ms.every((m, j) => c.done[n + '-' + j]) ? '#ffd43b' : '#69db7c') : '#555'}"></span>` +
+      `<div class="mkinfo"><b>Level ${n} · ${L.title}${open ? '' : ' 🔒'}</b><small>${ms.map((m, j) => (c.done[n + '-' + j] ? '✅ ' : '⬜ ') + mLabel(m)).join('<br>')}</small></div>` +
+      (open ? `<button class="chip on" data-l="${n}">▶ Play</button>` : `<small class="hint">Win Level ${n - 1} to unlock</small>`) + '</div>';
+  }).join('');
+}
+$('cpList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-l]'); if (!b) return; const n = +b.dataset.l;
+  audioInit(); if (AC && AC.state === 'suspended') AC.resume(); MODE = 'campaign'; $('camp').hidden = true;
+  if (n === 1) { if (LV.n !== 1) loadLevel(1); startIntro(); } else { loadLevel(n); startLevelIntro(); }
+});
+function openCamp() { $('start').hidden = true; $('camp').hidden = false; renderCamp(); }
+$('campBtn').addEventListener('click', () => { audioInit(); openCamp(); });
+$('cpBack').addEventListener('click', () => { $('camp').hidden = true; $('start').hidden = false; });
+// at the start of a campaign level, say what the missions are
+function campaignStart() {
+  runReset();
+  if (MODE !== 'campaign') return;
+  const ms = MISSIONS[LV.n] || [];
+  const todo = ms.filter((m, i) => !UP.camp.done[LV.n + '-' + i]);
+  toast(todo.length ? `🎯 Missions: ${todo.map(mLabel).join(' · ')}` : '🎯 All missions done here. Just win!', 5);
+}
+
 function renderDiff() { for (const b of document.querySelectorAll('#diffRow .chip')) b.classList.toggle('on', b.dataset.d === diff); }
 for (const b of document.querySelectorAll('#diffRow .chip')) b.addEventListener('click', () => { diff = b.dataset.d; try { localStorage.setItem('sr-diff', diff); } catch (e) {} renderDiff(); $('lvlTxt').textContent = `LEVEL ${LV.n} · ${LV.def.title} · ${DF().name}`; });
 renderDiff(); applySkin();
@@ -3120,5 +3199,5 @@ state = 'menu';
 $('loading').hidden = true; $('start').hidden = false;
 try { if (!localStorage.getItem('sr-manual')) openManual(); } catch (e) {}
 frame();
-window.__game = { get REC() { return REC; }, startReplay, RPDB, get MKS() { return MKS; }, get diff() { return diff; }, hole, items, boss, minions, rival, HZ, spawnHazard, TYPES, LEVELS, get state() { return state; }, get level() { return LV.n; }, startGame, triggerBoss, loadLevel, startLevelIntro, landAt };
+window.__game = { RUN, MISSIONS, get MODE() { return MODE; }, setMode: m => { MODE = m; }, win: () => win(), get REC() { return REC; }, startReplay, RPDB, get MKS() { return MKS; }, get diff() { return diff; }, hole, items, boss, minions, rival, HZ, spawnHazard, TYPES, LEVELS, get state() { return state; }, get level() { return LV.n; }, startGame, triggerBoss, loadLevel, startLevelIntro, landAt };
 </script>
