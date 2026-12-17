@@ -90,6 +90,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .up p{margin:0;font-size:13px;color:var(--dim)}
 .mklist{display:grid;gap:8px;width:min(620px,100%)}.mkcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left}.mkcard .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.4)}.mkinfo{flex:1;min-width:110px;display:grid}.mkinfo small{color:var(--dim)}.mkedit{display:flex;flex-direction:column;align-items:center;gap:10px}.mkedit[hidden]{display:none}#rpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:8px 12px;max-width:calc(100vw - 32px)}#rpBar[hidden]{display:none}#rpTxt{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--ink);margin-right:4px}body.cine::before,body.cine::after{content:'';position:fixed;left:0;right:0;height:9vh;background:#000;z-index:25;pointer-events:none}body.cine::before{top:0}body.cine::after{bottom:0}
 .mklab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:-4px}.mkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}.chip{font-family:var(--ui);font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;min-width:34px;min-height:34px}.chip.on{border-color:var(--plasma);box-shadow:0 0 0 2px var(--plasma)}#dsPrev{position:relative;inset:auto;width:180px;height:180px;flex:none}#designer{background:rgba(4,5,11,.88);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#dsName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}.chip.locked{opacity:.75;border-style:dashed}#dsCats input[type=color]{width:44px;height:30px;border:0;background:none;vertical-align:middle}
+#saves,#manual{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#svCode{font-family:monospace;font-size:12px;width:min(560px,90vw);border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:8px}.manual{max-width:620px;text-align:left;display:grid;gap:4px}.manual h3{margin:10px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.06em;color:var(--plasma)}.manual p{margin:0;color:var(--ink);line-height:1.5;font-size:15px}
 #mkPrev{position:relative;inset:auto;width:170px;height:170px;flex:none}#mkName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}#maker{gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}
 .lvbar{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.lvbar i{position:absolute;inset:0 auto 0 0;background:var(--plasma);box-shadow:0 0 8px var(--plasma)}.lvbar span{position:relative;font-size:11px;line-height:16px;display:block;text-align:center;font-weight:700}.buys{display:flex;gap:6px}.buys button{flex:1}.pips{display:flex;gap:4px}.pips i{width:18px;height:7px;border-radius:4px;background:rgba(255,255,255,.12)}.pips i.on{background:var(--plasma);box-shadow:0 0 8px var(--plasma)}
 .up button{justify-self:start;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;border-radius:999px;padding:9px 16px;border:0;background:linear-gradient(180deg,#ffe2bd,#ff8a2a);color:#180b02;cursor:pointer}
@@ -130,10 +131,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="kicker">A game by Nico · Prototype</div>
   <h1 class="logo">SINGULARITY<br>RISING</h1>
   <p class="sub">An experiment at CERN goes wrong. A tiny black hole is born. Eat everything and grow.</p>
-  <div class="row" id="diffRow"><span class="hint" style="align-self:center">Difficulty:</span><button class="chip" data-d="easy">EASY</button><button class="chip" data-d="medium">MEDIUM</button><button class="chip" data-d="hard">HARD</button></div>
+  <div class="row" id="diffRow"><span class="hint" style="align-self:center">Difficulty:</span><button class="chip" data-d="easy">EASY</button><button class="chip" data-d="medium">MEDIUM</button><button class="chip" data-d="hard">HARD</button><button class="chip" data-d="extreme">🔥 EXTREME</button></div>
   <button class="btn" id="playBtn">PLAY</button>
   <div class="row" id="lvlRow"><span class="hint" style="align-self:center">Jump to:</span><button class="btn ghost" data-l="1">1 · CERN</button><button class="btn ghost" data-l="2">2 · ALPS</button><button class="btn ghost" data-l="3">3 · EUROPE</button><button class="btn ghost" data-l="4">4 · EARTH</button><button class="btn ghost" data-l="5">5 · SPACE</button><button class="btn ghost" data-l="6">6 · GALAXY</button><button class="btn ghost" data-l="7">7 · UNIVERSE</button><button class="btn ghost" data-l="8">8 · MULTIVERSE</button><button class="btn ghost" data-l="9">9 · QUANTUM</button></div>
-  <div class="row"><button class="btn ghost" id="labBtn">UPGRADE LAB</button><button class="btn ghost" id="makerBtn">ITEM MAKER</button><button class="btn ghost" id="replaysBtn">REPLAYS</button><button class="btn ghost" id="designerBtn">MY BLACK HOLE</button></div>
+  <div class="row"><button class="btn ghost" id="labBtn">UPGRADE LAB</button><button class="btn ghost" id="makerBtn">ITEM MAKER</button><button class="btn ghost" id="replaysBtn">REPLAYS</button><button class="btn ghost" id="designerBtn">MY BLACK HOLE</button><button class="btn ghost" id="savesBtn">💾 SAVES</button><button class="btn ghost" id="manualBtn">📖 HOW TO PLAY</button></div>
   <p class="hint" id="startHint"><b>Tablet:</b> drag on the left side to move · tap <b>BOOST</b> to dash<br><b>Keyboard:</b> WASD or arrows · Space to boost</p>
 </div>
 
@@ -174,6 +175,37 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <input id="dsName" maxlength="16" placeholder="Name your black hole" autocomplete="off">
   <div id="dsCats" class="mkedit"></div>
   <button class="btn" id="dsBack">DONE ▸</button>
+</div>
+<div id="saves" class="screen" hidden>
+  <div class="kicker">Keep your game safe</div>
+  <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">SAVES</h1>
+  <div id="svList" class="mklist"></div>
+  <div class="mklab">Move your game to another device</div>
+  <textarea id="svCode" rows="3" placeholder="Tap MAKE CODE, copy it, then paste it here on the other device" spellcheck="false"></textarea>
+  <div class="row"><button class="chip" id="svMake">MAKE CODE</button><button class="chip" id="svUse">LOAD CODE</button></div>
+  <p class="hint">Saves keep tokens, upgrades, skins, your items and difficulty. Replays stay on the device they were made on.</p>
+  <button class="btn ghost" id="svBack">BACK</button>
+</div>
+<div id="manual" class="screen" hidden>
+  <div class="kicker">Singularity Rising</div>
+  <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">HOW TO PLAY</h1>
+  <div class="manual">
+    <h3>🕳️ The idea</h3><p>An experiment at CERN went wrong and you are the tiny black hole it made. Eat things smaller than you to grow, then eat bigger and bigger things, from bolts and cups all the way up to planets, galaxies and the whole multiverse.</p>
+    <h3>🎮 Moving</h3><p><b>Tablet or phone:</b> drag on the left side of the screen to move, and tap <b>BOOST</b> to dash. <b>Keyboard:</b> WASD or the arrow keys to move, Space to boost. The ⌂ button takes you back to the start, and II pauses.</p>
+    <h3>🍔 Eating</h3><p>The bar at the top shows how close you are to eating the next kind of thing. Too big to eat yet? Keep pushing against it and you suck it away bit by bit. Mountains and big things block your way.</p>
+    <h3>⚠️ Enemies</h3><p>Drones, helicopters, jets, spaceships and more come in waves and zap you, which shrinks you a little. Eat them to get rid of them. <b>Hide behind big things</b>, because they block enemy shots.</p>
+    <h3>👾 Bosses</h3><p>At the end of each level a boss arrives with a shield. Eat all its little helpers to break the shield, then eat the boss to win.</p>
+    <h3>⚪ Hazards</h3><p>A <b>white hole</b> pushes you away and shrinks you if you get too close. A <b>graviton star</b> drags you in, so boost away before it zaps you.</p>
+    <h3>🔴 The red black hole</h3><p>From Level 6 on, a rival black hole eats your food. If it is bigger than you, RUN, or it eats you. Once you are bigger, eat it for a huge bonus.</p>
+    <h3>◆ Tokens</h3><p>Win a level to earn tokens. Higher levels, harder modes and the Lucky upgrade all pay more. Fast wins, hardly getting hurt and eating lots give bonuses.</p>
+    <h3>⬆️ Upgrade Lab</h3><p>Spend tokens on Speed, Defence, Strength, More stuff, Boost, Growth, Shield, Lucky and Hazard armour, each up to 500.</p>
+    <h3>🎨 My Black Hole</h3><p>Buy and mix insides, ring colours, faces, hats and trails, and give your black hole a name.</p>
+    <h3>🍩 Item Maker</h3><p>Design your own things to eat (shape, colours, pattern, finish and extras). Switch them into the game and they appear in every level.</p>
+    <h3>🎬 Replays</h3><p>After a level, watch your run again with cinematic cameras, and save the best ones in REPLAYS.</p>
+    <h3>💾 Saves</h3><p>Save your whole game in a slot and load it back later, or make a code to move it to another device.</p>
+    <h3>🔥 Difficulty</h3><p>EASY, MEDIUM, HARD or EXTREME. Harder modes have tougher enemies, slower growth, a faster rival and more hazards, and they pay more tokens.</p>
+  </div>
+  <button class="btn" id="mnBack">GOT IT ▸</button>
 </div>
 <div id="replays" class="screen" hidden>
   <div class="kicker">Watch your runs again</div>
@@ -393,7 +425,8 @@ const dupK = () => DUP + .012 * Math.min(UP.density, 100) + .004 * clamp(UP.dens
 // difficulty modes (Nico, 15 Dec): Easy is how round 2 played. Harder modes: slower growth, tougher and more enemies, a faster rival, more hazards, more tokens.
 const DIFFS = { easy: { name: 'EASY', grow: 1, tough: 1, extra: 0, rival: 1, hz: 1, tok: 1.5 },  // more tokens on every mode, Easy too (Nico, 16 Dec); harder modes still pay most
   medium: { name: 'MEDIUM', grow: .8, tough: 1.5, extra: 1, rival: 1.12, hz: .75, tok: 2 },
-  hard: { name: 'HARD', grow: .55, tough: 3, extra: 3, rival: 1.4, hz: .45, tok: 3 } };  // made harder (Nico, 16 Dec)
+  hard: { name: 'HARD', grow: .55, tough: 3, extra: 3, rival: 1.4, hz: .45, tok: 3 },  // made harder (Nico, 16 Dec)
+  extreme: { name: 'EXTREME', grow: .42, tough: 5, extra: 5, rival: 1.65, hz: .3, tok: 5 } };  // Nico, 17 Dec: Hard stays, EXTREME is the really hard one
 let diff = 'medium'; try { diff = DIFFS[localStorage.getItem('sr-diff')] ? localStorage.getItem('sr-diff') : 'medium'; } catch (e) {}
 const DF = () => DIFFS[diff];
 const toughK = () => (1 + .6 * (E('speed') + E('defense') + E('strength') + E('boost') + E('growth') + E('shield')) / 600) * DF().tough;
@@ -2220,7 +2253,8 @@ function chew(it, dt) {
 function walk(it, dt, d) {
   const scared = (panicT > 0 && d < 40) || (d < 5 + hole.r * 3 && hole.r > it.size * .45);
   let sp = .9 * (it.t.spd || 1);
-  if (scared) { sp = 2.6; it.tgt.set(it.p.x - (hole.p.x - it.p.x), 0, it.p.z - (hole.p.z - it.p.z)); if (panicT > 0 && d >= 5 + hole.r * 3) it.tgt.set(it.p.x - it.p.x * .5, 0, it.p.z + (it.p.z > 0 ? 8 : -8)); }
+  if (scared) { sp = d < 2.5 + hole.r * 2 ? 7 + hole.r * 1.5 : 2.6;  // super close: they're terrified and sprint off (Nico, 17 Dec)
+    it.tgt.set(it.p.x - (hole.p.x - it.p.x), 0, it.p.z - (hole.p.z - it.p.z)); if (panicT > 0 && d >= 5 + hole.r * 3) it.tgt.set(it.p.x - it.p.x * .5, 0, it.p.z + (it.p.z > 0 ? 8 : -8)); }
   else { it.wait -= dt; if (it.wait < 0) { it.wait = rand(4, 9); it.tgt.set(clamp(it.home.x + rand(-12, 12), -76, 76), 0, clamp(it.home.z + rand(-10, 10), -46, 46)); } }
   const vx = it.tgt.x - it.p.x, vz = it.tgt.z - it.p.z, l = Math.hypot(vx, vz);
   if (l > .3) {
@@ -2532,7 +2566,7 @@ $('pauseBtn').addEventListener('click', togglePause);
 function goMenu() {
   endFX(); setAlarm(false); loadLevel(1); state = 'menu';
   rpClear(); document.body.classList.remove('cine');
-  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer']) $(id).hidden = true; dsOpen = false;
+  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer', 'saves', 'manual']) $(id).hidden = true; dsOpen = false;
   $('caption').className = ''; $('titleCard').classList.remove('on'); holeG.visible = halo.visible = false; joyZone.style.pointerEvents = 'none';
   beamA.m.visible = beamA.line.visible = beamB.m.visible = beamB.line.visible = false; beamLight.intensity = 0; window.__input = null;
   $('start').hidden = false;
@@ -2988,6 +3022,60 @@ $('designerBtn').addEventListener('click', () => { audioInit(); openDesigner('st
 $('shopDesigner').addEventListener('click', () => openDesigner('shop'));
 $('dsBack').addEventListener('click', () => { dsOpen = false; $('designer').hidden = true; if (dsFrom === 'shop') { $('shop').hidden = false; renderShop(); } else $('start').hidden = false; });
 
+/* =================== saves (Nico, 17 Dec): 5 save slots on this device, plus a save code to move a game to another device =================== */
+// A save holds tokens, upgrades, skins (sr-up), your items (sr-items) and the difficulty (sr-diff). Replays stay on the device they were made on.
+const SAVE_KEYS = ['sr-up', 'sr-items', 'sr-diff'];
+const SLOT_N = 5;
+const snapNow = () => { const o = {}; for (const k of SAVE_KEYS) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch (e) {} } return o; };
+const slotGet = i => { try { return JSON.parse(localStorage.getItem('sr-slot' + i) || 'null'); } catch (e) { return null; } };
+function restoreSnap(snap) { try { for (const k of SAVE_KEYS) { if (snap[k] != null) localStorage.setItem(k, snap[k]); else localStorage.removeItem(k); } } catch (e) {} location.reload(); }
+function snapInfo(snap) {
+  let u = {}, items = []; try { u = JSON.parse(snap['sr-up'] || '{}'); } catch (e) {} try { items = JSON.parse(snap['sr-items'] || '[]'); } catch (e) {}
+  const steps = UPS.reduce((n, x) => n + (u[x.k] || 0), 0);
+  return `◆${(u.tokens || 0).toLocaleString()} · ${steps} upgrade steps · ${items.length} item${items.length === 1 ? '' : 's'} · ${(snap['sr-diff'] || 'medium').toUpperCase()}`;
+}
+let svAsk = null, svMsg = '';
+function renderSaves() {
+  const rows = [];
+  for (let i = 1; i <= SLOT_N; i++) {
+    const s = slotGet(i), ask = a => svAsk === a + i;
+    rows.push(`<div class="mkcard"><span class="dot" style="background:${s ? '#3fa9ff' : 'transparent'}"></span><div class="mkinfo"><b>Slot ${i}${s && s.name ? ' · ' + esc(s.name) : ''}</b><small>${s ? snapInfo(s.data) + ' · saved ' + new Date(s.date).toLocaleDateString() : 'Empty'}</small></div>` +
+      `<button class="chip on" data-a="save" data-i="${i}">${ask('save') ? 'Sure? Tap again' : s ? '💾 Save over' : '💾 Save here'}</button>` +
+      (s ? `<button class="chip" data-a="load" data-i="${i}">${ask('load') ? 'Sure? Tap again' : '📂 Load'}</button><button class="chip" data-a="del" data-i="${i}">${ask('del') ? 'Sure? Tap again' : 'Delete'}</button>` : '') + '</div>');
+  }
+  $('svList').innerHTML = `<p class="hint">Now playing: ${snapInfo(snapNow())}</p>` + rows.join('') + (svMsg ? `<p class="hint"><b>${svMsg}</b></p>` : '');
+}
+$('svList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return; const a = b.dataset.a, i = +b.dataset.i, key = a + i, s = slotGet(i); svMsg = '';
+  if (a === 'save' && s && svAsk !== key) { svAsk = key; renderSaves(); return; }
+  if ((a === 'load' || a === 'del') && svAsk !== key) { svAsk = key; renderSaves(); return; }
+  svAsk = null;
+  if (a === 'save') { try { localStorage.setItem('sr-slot' + i, JSON.stringify({ date: Date.now(), name: UP.skin.name || '', data: snapNow() })); svMsg = `Saved in slot ${i}!`; sfx.unlock(); } catch (err) { svMsg = 'Could not save in this browser.'; } }
+  else if (a === 'load') { restoreSnap(s.data); return; }
+  else if (a === 'del') { try { localStorage.removeItem('sr-slot' + i); } catch (err) {} svMsg = `Slot ${i} emptied.`; }
+  renderSaves();
+});
+// save codes: the same data, as text you can copy to another device
+const toCode = o => 'SR1-' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const fromCode = c => { c = c.trim(); if (!c.startsWith('SR1-')) throw 0; const o = JSON.parse(decodeURIComponent(escape(atob(c.slice(4).replace(/\s/g, ''))))); if (typeof o !== 'object' || !o['sr-up']) throw 0; JSON.parse(o['sr-up']); return o; };
+$('svMake').addEventListener('click', async () => {
+  const code = toCode(snapNow()); $('svCode').value = code; $('svCode').select();
+  try { await navigator.clipboard.writeText(code); svMsg = 'Code copied! Paste it on the other device.'; } catch (e) { svMsg = 'Code made: select it all and copy it.'; } renderSaves();
+});
+$('svUse').addEventListener('click', () => {
+  let o; try { o = fromCode($('svCode').value); } catch (e) { svMsg = 'That code didn’t work. Check you copied all of it.'; renderSaves(); return; }
+  if (svAsk !== 'code') { svAsk = 'code'; svMsg = 'Tap LOAD CODE again to replace this game with the one in the code.'; renderSaves(); return; }
+  restoreSnap(o);
+});
+function openSaves() { $('start').hidden = true; $('saves').hidden = false; svAsk = null; svMsg = ''; $('svCode').value = ''; renderSaves(); }
+$('savesBtn').addEventListener('click', () => { audioInit(); openSaves(); });
+$('svBack').addEventListener('click', () => { $('saves').hidden = true; $('start').hidden = false; });
+
+/* =================== How to Play manual (Nico, 17 Dec): pops up the first time, and from the start screen =================== */
+function openManual() { $('start').hidden = true; $('manual').hidden = false; $('manual').scrollTop = 0; }
+$('manualBtn').addEventListener('click', () => { audioInit(); openManual(); });
+$('mnBack').addEventListener('click', () => { $('manual').hidden = true; $('start').hidden = false; try { localStorage.setItem('sr-manual', '1'); } catch (e) {} });
+
 function renderDiff() { for (const b of document.querySelectorAll('#diffRow .chip')) b.classList.toggle('on', b.dataset.d === diff); }
 for (const b of document.querySelectorAll('#diffRow .chip')) b.addEventListener('click', () => { diff = b.dataset.d; try { localStorage.setItem('sr-diff', diff); } catch (e) {} renderDiff(); $('lvlTxt').textContent = `LEVEL ${LV.n} · ${LV.def.title} · ${DF().name}`; });
 renderDiff(); applySkin();
@@ -3030,6 +3118,7 @@ function frame() {
 loadLevel(1);
 state = 'menu';
 $('loading').hidden = true; $('start').hidden = false;
+try { if (!localStorage.getItem('sr-manual')) openManual(); } catch (e) {}
 frame();
 window.__game = { get REC() { return REC; }, startReplay, RPDB, get MKS() { return MKS; }, get diff() { return diff; }, hole, items, boss, minions, rival, HZ, spawnHazard, TYPES, LEVELS, get state() { return state; }, get level() { return LV.n; }, startGame, triggerBoss, loadLevel, startLevelIntro, landAt };
 </script>
