@@ -1,5 +1,10 @@
 [
  {
+  "id": "v0",
+  "title": "Version 0 · June",
+  "desc": "The original 2D game, Lab Escape: 9 levels, 2-player co-op and the first bosses"
+ },
+ {
   "id": "v1",
   "title": "Version 1 · 2 Dec",
   "desc": "The first 5 levels: CERN, Alps, Europe, Earth and the Solar System"
