@@ -1,0 +1,22 @@
+[
+ {
+  "id": "v1",
+  "title": "Version 1 · 2 Dec",
+  "desc": "The first 5 levels: CERN, Alps, Europe, Earth and the Solar System"
+ },
+ {
+  "id": "v2",
+  "title": "Version 2 · 15 Dec",
+  "desc": "New enemies on every level, white holes, the Item Maker, Levels 6–7 and difficulty modes"
+ },
+ {
+  "id": "v3",
+  "title": "Version 3 · 16 Dec",
+  "desc": "Replays, Levels 8–9, the Black Hole Designer and upgrades up to 500"
+ },
+ {
+  "id": "v4",
+  "title": "Version 4 · 17 Dec",
+  "desc": "Saves, EXTREME mode, the How to Play manual and campaign mode"
+ }
+]

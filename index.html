@@ -90,8 +90,11 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .up p{margin:0;font-size:13px;color:var(--dim)}
 .mklist{display:grid;gap:8px;width:min(620px,100%)}.mkcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left}.mkcard .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.4)}.mkinfo{flex:1;min-width:110px;display:grid}.mkinfo small{color:var(--dim)}.mkedit{display:flex;flex-direction:column;align-items:center;gap:10px}.mkedit[hidden]{display:none}#rpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:8px 12px;max-width:calc(100vw - 32px)}#rpBar[hidden]{display:none}#rpTxt{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--ink);margin-right:4px}body.cine::before,body.cine::after{content:'';position:fixed;left:0;right:0;height:9vh;background:#000;z-index:25;pointer-events:none}body.cine::before{top:0}body.cine::after{bottom:0}
 .mklab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:-4px}.mkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}.chip{font-family:var(--ui);font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;min-width:34px;min-height:34px}.chip.on{border-color:var(--plasma);box-shadow:0 0 0 2px var(--plasma)}#dsPrev{position:relative;inset:auto;width:180px;height:180px;flex:none}#designer{background:rgba(4,5,11,.88);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#dsName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}.chip.locked{opacity:.75;border-style:dashed}#dsCats input[type=color]{width:44px;height:30px;border:0;background:none;vertical-align:middle}
+#legacy{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}
 #camp{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}.cplock{opacity:.55}#cpList small{line-height:1.5}
+#svQR{background:#fff;border-radius:12px;padding:6px;width:min(230px,60vw)}#svQR svg{display:block;width:100%;height:auto}.svbox{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(620px,100%);border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--glass)}#svName{font-family:var(--ui);font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);width:min(260px,60vw)}#import{background:rgba(4,5,11,.92)}
 #saves,#manual{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#svCode{font-family:monospace;font-size:12px;width:min(560px,90vw);border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:8px}.manual{max-width:620px;text-align:left;display:grid;gap:4px}.manual h3{margin:10px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.06em;color:var(--plasma)}.manual p{margin:0;color:var(--ink);line-height:1.5;font-size:15px}
+#mkDraw{display:flex;flex-direction:column;align-items:center;gap:8px}#mkDraw[hidden]{display:none}#mkDots{position:relative;inset:auto;width:min(260px,70vw);height:auto;aspect-ratio:1;flex:none;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;touch-action:none}
 #mkPrev{position:relative;inset:auto;width:170px;height:170px;flex:none}#mkName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}#maker{gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}
 .lvbar{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.lvbar i{position:absolute;inset:0 auto 0 0;background:var(--plasma);box-shadow:0 0 8px var(--plasma)}.lvbar span{position:relative;font-size:11px;line-height:16px;display:block;text-align:center;font-weight:700}.buys{display:flex;gap:6px}.buys button{flex:1}.pips{display:flex;gap:4px}.pips i{width:18px;height:7px;border-radius:4px;background:rgba(255,255,255,.12)}.pips i.on{background:var(--plasma);box-shadow:0 0 8px var(--plasma)}
 .up button{justify-self:start;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.1em;border-radius:999px;padding:9px 16px;border:0;background:linear-gradient(180deg,#ffe2bd,#ff8a2a);color:#180b02;cursor:pointer}
@@ -135,7 +138,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="row" id="diffRow"><span class="hint" style="align-self:center">Difficulty:</span><button class="chip" data-d="easy">EASY</button><button class="chip" data-d="medium">MEDIUM</button><button class="chip" data-d="hard">HARD</button><button class="chip" data-d="extreme">🔥 EXTREME</button></div>
   <div class="row"><button class="btn" id="campBtn">🗺️ CAMPAIGN</button><button class="btn ghost" id="playBtn">FREE PLAY</button></div>
   <div class="row" id="lvlRow"><span class="hint" style="align-self:center">Jump to:</span><button class="btn ghost" data-l="1">1 · CERN</button><button class="btn ghost" data-l="2">2 · ALPS</button><button class="btn ghost" data-l="3">3 · EUROPE</button><button class="btn ghost" data-l="4">4 · EARTH</button><button class="btn ghost" data-l="5">5 · SPACE</button><button class="btn ghost" data-l="6">6 · GALAXY</button><button class="btn ghost" data-l="7">7 · UNIVERSE</button><button class="btn ghost" data-l="8">8 · MULTIVERSE</button><button class="btn ghost" data-l="9">9 · QUANTUM</button></div>
-  <div class="row"><button class="btn ghost" id="labBtn">UPGRADE LAB</button><button class="btn ghost" id="makerBtn">ITEM MAKER</button><button class="btn ghost" id="replaysBtn">REPLAYS</button><button class="btn ghost" id="designerBtn">MY BLACK HOLE</button><button class="btn ghost" id="savesBtn">💾 SAVES</button><button class="btn ghost" id="manualBtn">📖 HOW TO PLAY</button></div>
+  <div class="row"><button class="btn ghost" id="labBtn">UPGRADE LAB</button><button class="btn ghost" id="makerBtn">ITEM MAKER</button><button class="btn ghost" id="replaysBtn">REPLAYS</button><button class="btn ghost" id="designerBtn">MY BLACK HOLE</button><button class="btn ghost" id="savesBtn">💾 SAVES</button><button class="btn ghost" id="manualBtn">📖 HOW TO PLAY</button><button class="btn ghost" id="legacyBtn">🕰️ LEGACY</button></div>
   <p class="hint" id="startHint"><b>Tablet:</b> drag on the left side to move · tap <b>BOOST</b> to dash<br><b>Keyboard:</b> WASD or arrows · Space to boost</p>
 </div>
 
@@ -158,6 +161,10 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     <canvas id="mkPrev" width="400" height="400"></canvas>
     <input id="mkName" maxlength="18" placeholder="Give it a name" autocomplete="off">
     <div class="mklab">Shape</div><div class="mkrow" id="mkShape"></div>
+    <div id="mkDraw" hidden><div class="hint">Tap dots to join them up. Tap the first dot again (or any time) to finish: it always closes up.</div>
+      <canvas id="mkDots" width="280" height="280"></canvas>
+      <div class="mkrow"><button class="chip" id="mkUndo">↩ Undo</button><button class="chip" id="mkClear">🗑 Clear</button></div>
+      <div class="mkrow" id="mkDmode"></div><div class="mkrow" id="mkDepth"></div></div>
     <div class="mklab">Main colour</div><div class="mkrow" id="mkCol"></div>
     <div class="mklab">Second colour (patterns and decorations)</div><div class="mkrow" id="mkCol2"></div>
     <div class="mklab">Pattern</div><div class="mkrow" id="mkPat"></div>
@@ -178,14 +185,26 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <button class="btn" id="dsBack">DONE ▸</button>
 </div>
 <div id="saves" class="screen" hidden>
-  <div class="kicker">Keep your game safe</div>
   <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">SAVES</h1>
-  <div id="svList" class="mklist"></div>
-  <div class="mklab">Move your game to another device</div>
-  <textarea id="svCode" rows="3" placeholder="Tap MAKE CODE, copy it, then paste it here on the other device" spellcheck="false"></textarea>
-  <div class="row"><button class="chip" id="svMake">MAKE CODE</button><button class="chip" id="svUse">LOAD CODE</button></div>
-  <p class="hint">Saves keep tokens, upgrades, skins, your items and difficulty. Replays stay on the device they were made on.</p>
+  <p class="hint" id="svNow"></p>
+  <div class="svbox"><div class="mklab">1 · Save your game</div>
+    <div class="row"><input id="svName" maxlength="24" placeholder="Name your save" autocomplete="off"><button class="btn" id="svSave">💾 SAVE</button></div>
+    <div id="svMsg" class="hint"></div>
+    <div id="svList" class="mklist"></div></div>
+  <div class="svbox"><div class="mklab">2 · Move your game to another tablet or computer</div>
+    <p class="hint">On the other device, point the camera at this code and tap the link. Or send the link with SHARE.</p>
+    <div id="svQR"></div>
+    <div class="row"><button class="chip on" id="svShare">📤 SHARE</button><button class="chip" id="svCopy">🔗 COPY LINK</button></div>
+    <details><summary class="hint">Got a link or code from another device? Paste it here</summary>
+      <textarea id="svCode" rows="2" spellcheck="false"></textarea><button class="chip" id="svUse">LOAD IT</button></details></div>
   <button class="btn ghost" id="svBack">BACK</button>
+</div>
+<div id="import" class="screen" hidden>
+  <div class="kicker">A game was sent to this device</div>
+  <h1 class="logo" style="font-size:clamp(24px,5vw,48px)">LOAD <span id="imName"></span>?</h1>
+  <p class="sub" id="imInfo"></p>
+  <p class="hint">This replaces the game on this device. Save it first in SAVES if you want to keep it.</p>
+  <div class="row"><button class="btn" id="imYes">YES, LOAD IT</button><button class="btn ghost" id="imNo">NO THANKS</button></div>
 </div>
 <div id="manual" class="screen" hidden>
   <div class="kicker">Singularity Rising</div>
@@ -203,7 +222,9 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     <h3>🎨 My Black Hole</h3><p>Buy and mix insides, ring colours, faces, hats and trails, and give your black hole a name.</p>
     <h3>🍩 Item Maker</h3><p>Design your own things to eat (shape, colours, pattern, finish and extras). Switch them into the game and they appear in every level.</p>
     <h3>🎬 Replays</h3><p>After a level, watch your run again with cinematic cameras, and save the best ones in REPLAYS.</p>
-    <h3>💾 Saves</h3><p>Save your whole game in a slot and load it back later, or make a code to move it to another device.</p>
+    <h3>✏️ Draw your own</h3><p>In the Item Maker pick ✏️ Draw my own, tap dots to join them into a shape, then make it Flat (like a cookie cutter) or Spin it round (like a vase).</p>
+    <h3>🕰️ Legacy</h3><p>Play older versions of the game from the LEGACY button. Each one keeps its own tokens and saves.</p>
+    <h3>💾 Saves</h3><p>Type a name and tap SAVE to keep your game. To move it to another tablet or computer, point that device’s camera at the QR code in SAVES (or tap SHARE), open the link, and say YES.</p>
     <h3>🗺️ Campaign</h3><p>Play the levels in order: win a level to unlock the next one. Each level has 3 missions. Finish them for bonus tokens, which you can spend in the Upgrade Lab and the designer, and use in Free Play too. FREE PLAY lets you jump to any level.</p>
     <h3>🔥 Difficulty</h3><p>EASY, MEDIUM, HARD or EXTREME. Harder modes have tougher enemies, slower growth, a faster rival and more hazards, and they pay more tokens.</p>
   </div>
@@ -215,6 +236,13 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="tok" id="cpTok"></div>
   <div id="cpList" class="mklist"></div>
   <button class="btn ghost" id="cpBack">BACK</button>
+</div>
+<div id="legacy" class="screen" hidden>
+  <div class="kicker">Play older versions of the game</div>
+  <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">LEGACY</h1>
+  <p class="hint">Each old version keeps its own separate tokens and saves, so it can’t mess up your game here.</p>
+  <div id="lgList" class="mklist"></div>
+  <button class="btn ghost" id="lgBack">BACK</button>
 </div>
 <div id="replays" class="screen" hidden>
   <div class="kicker">Watch your runs again</div>
@@ -248,6 +276,7 @@ addEventListener('error', function (e) {
     : 'This browser\u2019s 3D graphics are switched off, so the game can\u2019t start. Turn on \u201cgraphics acceleration\u201d in the browser\u2019s settings and restart it, or try a different browser.';
 }, true);
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -443,22 +472,24 @@ const hzK = () => Math.max(.1, 1 - .007 * E('hazard'));  // hazard armour: 30% a
 function defType(name, o) {
   const t = { name, label: o.label, size: o.size, cy: o.cy ?? o.size * .6, box: o.box || null, block: o.block !== false,
     tinted: !!o.tinted, meshes: [], used: 0, alive: 0, unlocked: false, rad: o.rad || 0,
-    dup: o.size < 3 && !NO_DUP.has(name), count: o.size < 3 && !NO_DUP.has(name) ? Math.ceil(o.count * (1.3 + dupK())) : o.count };
+    dup: o.size < 3 && !NO_DUP.has(name), count: o.size < 3 && !NO_DUP.has(name) ? Math.ceil(o.count * (1.3 + dupK()) * MAPK * MAPK) : o.count };
   const add = (geos, mat) => {
     if (!geos || !geos.length) return;
     const m = new THREE.InstancedMesh(mergeGeometries(geos), mat, t.count);
     const lit = mat === matMatte || mat === matMetal;
     m.castShadow = lit && o.shadow !== false; m.receiveShadow = lit; m.frustumCulled = false;
-    LV.group.add(m); t.meshes.push(m);
+    LV.itemG.add(m); t.meshes.push(m);
   };
   add(o.solid, o.metal ? matMetal : matMatte);
   if (o.solid2) add(o.solid2, o.metal ? matMatte : matMetal);
   add(o.glow, o.blink ? matBlink : matGlow);
-  if (o.alt) { const m = new THREE.InstancedMesh(mergeGeometries(o.alt), matMatte, t.count); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; LV.group.add(m); t.alt = [m]; }
+  if (o.alt) { const m = new THREE.InstancedMesh(mergeGeometries(o.alt), matMatte, t.count); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; LV.itemG.add(m); t.alt = [m]; }
   TYPES[name] = t; TYPE_LIST.push(t); return t;
 }
 const WHITE = new THREE.Color(1, 1, 1);
-const RX = 80, RZ = 50, RH = 40;
+let RX = 80, RZ = 50; const RH = 40;
+// bigger maps (Nico, 19 Dec): every level is spread out 1.5× wider each way, and filled with more things
+const MAPK = 1.5;
 let LV = { group: new THREE.Group(), def: null, n: 0 };
 function spawn(name, x, y, z, o = {}) {
   const t = TYPES[name]; if (t.used >= t.count) return null;
@@ -478,6 +509,14 @@ function writeMatrix(it, k = 1, jitter = 0) {
   if (alt) for (const m of alt) { m.setMatrixAt(it.i, it.stripped ? _m : ZERO_M); m.instanceMatrix.needsUpdate = true; }
 }
 const ZERO_M = new THREE.Matrix4().makeScale(0, 0, 0);
+const UP_Y = new THREE.Vector3(0, 1, 0), _dir = new THREE.Vector3();
+function writeStretch(it, k, dx, dy, dz, st) {
+  _dir.set(dx, dy, dz); if (_dir.lengthSq() < 1e-8) _dir.set(0, 1, 0); _dir.normalize(); _q.setFromUnitVectors(UP_Y, _dir);
+  const sc = it.s * k, th = sc / Math.sqrt(st); _m.compose(it.p, _q, _s.set(th, sc * st, th));
+  const alt = it.t.alt;
+  for (const m of it.t.meshes) { m.setMatrixAt(it.i, alt && it.stripped ? ZERO_M : _m); m.instanceMatrix.needsUpdate = true; }
+  if (alt) for (const m of alt) { m.setMatrixAt(it.i, it.stripped ? _m : ZERO_M); m.instanceMatrix.needsUpdate = true; }
+}
 let stripTold = false;
 function strip(it) {
   rec('x', it.k);
@@ -1678,11 +1717,32 @@ function densify() {
 }
 // a repeatable random-number stream, so a replay can rebuild exactly the same level
 function seeded(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function bigMap() {
+  LV.mk = MAPK; LV.group.scale.set(MAPK, 1, MAPK); RX = 80 * MAPK; RZ = 50 * MAPK;
+  const old = new Map(items.map(it => [it, it.p.clone()]));
+  for (const it of items) if (!it.parent) { it.p.x *= MAPK; it.p.z *= MAPK; }
+  for (const it of items) if (it.parent) { const po = old.get(it.parent), o = old.get(it); it.p.x = it.parent.p.x + (o.x - po.x); it.p.z = it.parent.p.z + (o.z - po.z); }
+  for (const it of items) { it.home.copy(it.p); it.tgt.copy(it.p); if (it.orbit) { it.orbit.a *= MAPK; it.orbit.b *= MAPK; } writeMatrix(it); }
+  // fill the new space with more of the small and medium things
+  const base = items.slice();
+  for (const t of TYPE_LIST) {
+    if (!t.dup) continue;
+    const mine = base.filter(it => it.t === t && !it.parent && !it.orbit); if (!mine.length) continue;
+    const want = Math.min(t.count - t.used, Math.round(mine.length * (MAPK * MAPK - 1)));
+    for (let n = 0, tries = 0; n < want && tries < want * 8; tries++) {
+      const src = pick(mine), x = rand(-RX + 3, RX - 3), z = rand(-RZ + 3, RZ - 3), ux = x / MAPK, uz = z / MAPK;
+      if (!free(ux, uz, src.size * .35)) continue;
+      if (LV.def.map && landAt(ux, uz) !== landAt(src.p.x / MAPK, src.p.z / MAPK)) continue;
+      if (src.walker && LV.def.okAt && !LV.def.okAt(ux, uz, src)) continue;
+      const c = spawn(t.name, x, src.p.y, z, { tint: src.tint, s: src.s, rx: src.rx }); if (!c) break; if (src.walker) c.walker = src.walker; n++;
+    }
+  }
+}
 function loadLevel(n, rp) {
   const L = LEVELS[n - 1];
-  scene.remove(LV.group); LV.group.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  scene.remove(LV.group); LV.group.traverse(o => { if (o.geometry) o.geometry.dispose(); }); if (LV.itemG) { scene.remove(LV.itemG); LV.itemG.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   for (const k in TYPES) delete TYPES[k]; TYPE_LIST.length = 0; items.length = 0; placed.length = 0; clearDrones(); clearHazards(); euClouds = null; galaxyBg = webBg = mvBg = qBg = null;
-  LV = { group: new THREE.Group(), def: L, n, wave: 0 }; scene.add(LV.group);
+  LV = { group: new THREE.Group(), itemG: new THREE.Group(), def: L, n, wave: 0, mk: 1 }; scene.add(LV.group, LV.itemG); RX = 80; RZ = 50;
   hole.p.copy(L.start); hole.r = hole.rT = hole.maxR = .3; hole.vel.set(0, 0, 0); hole.boost = hole.boostCd = 0; hole.eaten = 0;
   boss.phase = 'off'; boss.t = 0; boss.g.visible = false; boss.shield.visible = true; boss.shield.scale.setScalar(1); shieldMat.uniforms.uA.value = 1;
   boss.scale = 1; boss.g.rotation.set(0, 0, 0); boss.vel.set(0, 0, 0); boss.fireCd = 3; boss.spawned = 0;
@@ -1692,8 +1752,8 @@ function loadLevel(n, rp) {
   MAPC = null; applyEnv(L.env);
   LV.seed = rp ? rp.seed : Math.floor(Math.random() * 2e9); LV.density = rp ? rp.density : UP.density; LV.mks = rp ? rp.mks : MKS.filter(m => m.on).map(m => ({ ...m }));
   const rnd = Math.random, dens = UP.density; Math.random = seeded(LV.seed); UP.density = LV.density;
-  try { L.build(); L.populate(); addCustom(); densify(); } finally { Math.random = rnd; UP.density = dens; }
-  resetRival(); LV.total = items.length; hole.hits = 0;
+  try { L.build(); L.populate(); addCustom(); densify(); bigMap(); } finally { Math.random = rnd; UP.density = dens; }
+  hole.p.x *= MAPK; hole.p.z *= MAPK; resetRival(); LV.total = items.length; hole.hits = 0;
   for (const t of TYPE_LIST) for (const m of [...t.meshes, ...(t.alt || [])]) { m.count = t.used; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
   BY_SIZE = sortedTypes();
   $('lvlTxt').textContent = `LEVEL ${n} · ${L.title} · ${DF().name}`;
@@ -1974,7 +2034,7 @@ function spawnMinion(i, patrol) {
   const info = (LOOKS[D.look] || LOOKS.drone)(g, patrol ? patrolBodyMat : minionMat, patrol ? patrolMat : minionBandMat) || {};
   const sc = (patrol ? Math.max(.25, hole.r * .55) : 1.3) * (D.big || 1); g.scale.setScalar(sc); scene.add(g);
   let p = boss.p.clone();
-  if (patrol) { const a = rand(0, TAU), d = 14 + hole.r * 6; p = new THREE.Vector3(clamp(hole.p.x + Math.cos(a) * d, -76, 76), hole.p.y + sc * 1.4, clamp(hole.p.z + Math.sin(a) * d, -46, 46)); }
+  if (patrol) { const a = rand(0, TAU), d = 14 + hole.r * 6; p = new THREE.Vector3(clamp(hole.p.x + Math.cos(a) * d, -RX + 4, RX - 4), hole.p.y + sc * 1.4, clamp(hole.p.z + Math.sin(a) * d, -RZ + 4, RZ - 4)); }
   const m = { g, p, sc, patrol: !!patrol, vel: new THREE.Vector3(rand(-1, 1), 0, rand(-1, 1)).normalize().multiplyScalar(patrol ? 2 : 14), alive: true, pulled: false, pullT: 0, fireCd: rand(2.5, 5), ph: i, roll: info.roll, spin: info.spin, spinK: info.spinK || 14 };
   m.id = ++UID; minions.push(m);
 }
@@ -2000,7 +2060,7 @@ const hzGlow = (hex, k) => new THREE.MeshBasicMaterial({ color: glowCol(hex, k) 
 function spawnHazard(kind) {
   const white = kind === 'white', { g, rings } = hazardVisual(kind);
   const a = rand(0, TAU), d = 16 + hole.r * 7;
-  const p = new THREE.Vector3(clamp(hole.p.x + Math.cos(a) * d, -72, 72), hole.p.y, clamp(hole.p.z + Math.sin(a) * d, -42, 42));
+  const p = new THREE.Vector3(clamp(hole.p.x + Math.cos(a) * d, -RX + 8, RX - 8), hole.p.y, clamp(hole.p.z + Math.sin(a) * d, -RZ + 8, RZ - 8));
   const h = { kind, g, p, rings, R: Math.max(.6, hole.r * 1.1), life: 22, t: 0, id: ++UID };
   g.scale.setScalar(.01); HZ.push(h);
   toast(white ? '⚠ A WHITE HOLE! It pushes you away and spits stuff out of you. Keep clear!' : '⚠ A GRAVITON STAR! Its gravity drags you in. Boost away!', 3.2); sfx.alarm();
@@ -2018,7 +2078,7 @@ function updateHazards(dt) {
     h.R += (Math.max(.6, hole.r * 1.1) - h.R) * Math.min(1, dt * .5);
     const dx = hole.p.x - h.p.x, dz = hole.p.z - h.p.z, d = Math.hypot(dx, dz) || 1e-3, nx = dx / d, nz = dz / d, reach = h.R * 7 + hole.r * 2;
     // white holes drift towards you; graviton stars sit still
-    if (h.kind === 'white') { const v = (1 + hole.r * .5) * .45 * dt; h.p.x = clamp(h.p.x + nx * v, -76, 76); h.p.z = clamp(h.p.z + nz * v, -46, 46); }
+    if (h.kind === 'white') { const v = (1 + hole.r * .5) * .45 * dt; h.p.x = clamp(h.p.x + nx * v, -RX + 4, RX - 4); h.p.z = clamp(h.p.z + nz * v, -RZ + 4, RZ - 4); }
     h.p.y += (hole.p.y - h.p.y) * Math.min(1, dt * 2);
     if (state === 'play' && d < reach) {
       const f = 1 - d / reach;
@@ -2053,7 +2113,7 @@ rivalG.add(new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), new THREE.MeshBas
 const rival = { p: new THREE.Vector3(), r: 1, rT: 1, vel: new THREE.Vector3(), on: false, alive: false, target: null, retarget: 0, told: 0 };
 function resetRival() {
   const R = LV.def.rival; rival.on = rival.alive = !!R; rivalG.visible = !!R; if (!R) return;
-  rival.r = rival.rT = R.r; rival.p.set(R.x || 0, R.r, R.z ?? -28); rival.vel.set(0, 0, 0); rival.target = null; rival.retarget = 0; rival.told = 0;
+  rival.r = rival.rT = R.r; rival.p.set((R.x || 0) * MAPK, R.r, (R.z ?? -28) * MAPK); rival.vel.set(0, 0, 0); rival.target = null; rival.retarget = 0; rival.told = 0;
 }
 function updateRival(dt) {
   if (!rival.on || !rival.alive) return;
@@ -2208,9 +2268,11 @@ function updateItems(dt) {
     centerOf(it, _c); const dx = hole.p.x - _c.x, dy = hole.p.y - _c.y, dz = hole.p.z - _c.z; const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
     if (it.state === 1) {
       it.pullT += dt; const sp = (2.5 + r * 3.5) * (1 + it.pullT * it.pullT * 6) * dt; const k = Math.min(1, sp / Math.max(d, 1e-3));
-      it.p.x += dx * k; it.p.y += dy * k; it.p.z += dz * k; it.rx += dt * 7; it.rz += dt * 4;
+      it.p.x += dx * k; it.p.y += dy * k; it.p.z += dz * k;
+      // spaghettification (Nico, 19 Dec): swirl round the hole and stretch into a long thin noodle pointing at it
+      const tl = Math.hypot(dx, dz) || 1, sw = Math.min(tl * .5, (1.2 + r * 2) * dt * (1 + it.pullT * 2)); it.p.x += -dz / tl * sw; it.p.z += dx / tl * sw;
       const shrink = clamp((d - r * .4) / (r * 1.6 + it.size), .05, 1);
-      writeMatrix(it, shrink);
+      writeStretch(it, shrink, dx, dy, dz, 1 + Math.min(7, it.pullT * 10));
       if (Math.random() < .5) emit(_c.x, _c.y, _c.z, pick([0xffb36b, 0xb47cff, 0xffffff]), 1, .2);
       if (d < r * .55 + it.size * .25 || it.pullT > 3) eat(it);
       continue;
@@ -2265,12 +2327,12 @@ function walk(it, dt, d) {
   let sp = .9 * (it.t.spd || 1);
   if (scared) { sp = d < 2.5 + hole.r * 2 ? 7 + hole.r * 1.5 : 2.6;  // super close: they're terrified and sprint off (Nico, 17 Dec)
     it.tgt.set(it.p.x - (hole.p.x - it.p.x), 0, it.p.z - (hole.p.z - it.p.z)); if (panicT > 0 && d >= 5 + hole.r * 3) it.tgt.set(it.p.x - it.p.x * .5, 0, it.p.z + (it.p.z > 0 ? 8 : -8)); }
-  else { it.wait -= dt; if (it.wait < 0) { it.wait = rand(4, 9); it.tgt.set(clamp(it.home.x + rand(-12, 12), -76, 76), 0, clamp(it.home.z + rand(-10, 10), -46, 46)); } }
+  else { it.wait -= dt; if (it.wait < 0) { it.wait = rand(4, 9); it.tgt.set(clamp(it.home.x + rand(-12, 12), -RX + 4, RX - 4), 0, clamp(it.home.z + rand(-10, 10), -RZ + 4, RZ - 4)); } }
   const vx = it.tgt.x - it.p.x, vz = it.tgt.z - it.p.z, l = Math.hypot(vx, vz);
   if (l > .3) {
     const ox = it.p.x, oz = it.p.z;
-    it.p.x = clamp(it.p.x + vx / l * sp * dt, -77, 77); it.p.z = clamp(it.p.z + vz / l * sp * dt, -47, 47);
-    if (LV.def.okAt && !LV.def.okAt(it.p.x, it.p.z, it)) { it.p.x = ox; it.p.z = oz; it.wait = 0; if (scared) it.tgt.set(ox + rand(-6, 6), 0, oz + rand(-6, 6)); }
+    it.p.x = clamp(it.p.x + vx / l * sp * dt, -RX + 3, RX - 3); it.p.z = clamp(it.p.z + vz / l * sp * dt, -RZ + 3, RZ - 3);
+    if (LV.def.okAt && !LV.def.okAt(it.p.x / LV.mk, it.p.z / LV.mk, it)) { it.p.x = ox; it.p.z = oz; it.wait = 0; if (scared) it.tgt.set(ox + rand(-6, 6), 0, oz + rand(-6, 6)); }
     const want = Math.atan2(vx, vz); let da = want - it.ry; da = Math.atan2(Math.sin(da), Math.cos(da)); it.ry += da * Math.min(1, dt * 6);
     it.p.y = Math.abs(Math.sin(T * (scared ? 14 : 7) + it.i)) * .06; it.rz = scared ? Math.sin(T * 14 + it.i) * .08 : 0;
   } else it.p.y = 0;
@@ -2357,7 +2419,7 @@ function updateBoss(dt) {
     const dx = boss.p.x - hole.p.x, dz = boss.p.z - hole.p.z, l = Math.hypot(dx, dz) || 1;
     const sp = (2.2 + hole.r * 1.25) * .55 * BD.spd;
     boss.vel.x += ((dx / l) * sp + Math.cos(T * .7) * sp * .5 - boss.vel.x) * Math.min(1, dt * 2); boss.vel.z += ((dz / l) * sp + Math.sin(T * .9) * sp * .5 - boss.vel.z) * Math.min(1, dt * 2);
-    boss.p.x = clamp(boss.p.x + boss.vel.x * dt, -70, 70); boss.p.z = clamp(boss.p.z + boss.vel.z * dt, -42, 42); boss.p.y = lerp(boss.p.y, 9, dt);
+    boss.p.x = clamp(boss.p.x + boss.vel.x * dt, -RX + 10, RX - 10); boss.p.z = clamp(boss.p.z + boss.vel.z * dt, -RZ + 8, RZ - 8); boss.p.y = lerp(boss.p.y, 9, dt);
     const d3 = boss.p.distanceTo(hole.p);
     if (d3 < pullR + 5) { boss.phase = 'pulled'; boss.t = 0; sfx.alarm(); }
   } else if (boss.phase === 'pulled') {
@@ -2396,7 +2458,7 @@ function updateDrones(dt) {
       let tx, tz;
       if (l < keep) { tx = dx / l; tz = dz / l; } else { const a = Math.atan2(dz, dx) + .9; tx = Math.cos(a) * keep + hole.p.x - m.p.x; tz = Math.sin(a) * keep + hole.p.z - m.p.z; const ll = Math.hypot(tx, tz) || 1; tx /= ll; tz /= ll; }
       const sp = hs * (m.patrol ? .68 * (PD.spd || 1) : .78 * BD.spd); m.vel.x += (tx * sp - m.vel.x) * Math.min(1, dt * 3); m.vel.z += (tz * sp - m.vel.z) * Math.min(1, dt * 3);
-      m.p.x = clamp(m.p.x + m.vel.x * dt, -77, 77); m.p.z = clamp(m.p.z + m.vel.z * dt, -47, 47);
+      m.p.x = clamp(m.p.x + m.vel.x * dt, -RX + 3, RX - 3); m.p.z = clamp(m.p.z + m.vel.z * dt, -RZ + 3, RZ - 3);
       m.p.y = lerp(m.p.y, m.patrol ? hole.p.y + m.sc * (1.4 + Math.sin(T * 2 + m.ph) * .3) : hole.p.y * .6 + 2 + Math.sin(T * 2 + m.ph) * .8, Math.min(1, dt * 2));
       m.g.lookAt(hole.p); if (m.roll) m.g.rotation.z += dt * 3; if (m.spin) m.spin.rotation.y += dt * m.spinK;
       m.fireCd -= dt; if (m.fireCd < 0) { m.fireCd = (m.patrol ? rand(PD.cd[0], PD.cd[1]) : rand(3.2, 5.5) * BD.fire) / toughK(); if (l < (m.patrol ? 20 + hole.r * 8 : 55)) { fire(m.p, false, m.patrol ? m.sc : 0); sfx.zap(); } }
@@ -2547,7 +2609,7 @@ function startGame() {
   if (state === 'play') return;
   state = 'play'; endFX(); tunnel.visible = false; $('skipBtn').hidden = true; $('caption').className = ''; $('titleCard').classList.remove('on');
   beamA.m.visible = beamA.line.visible = beamB.m.visible = beamB.line.visible = false; beamLight.intensity = 0;
-  holeG.visible = halo.visible = true; hole.p.copy(LV.def.start); hole.r = hole.rT = .3; hole.vel.set(0, 0, 0);
+  holeG.visible = halo.visible = true; hole.p.copy(LV.def.start); hole.p.x *= LV.mk; hole.p.z *= LV.mk; hole.r = hole.rT = .3; hole.vel.set(0, 0, 0);
   if (LV.n === 1) { if (!alarmOn) setAlarm(true); setTimeout(() => { if (boss.phase === 'off') setAlarm(false); }, 5000); panicT = Math.max(panicT, 8); }
   $('hud').hidden = false; $('win').hidden = true; $('pause').hidden = true; $('start').hidden = true; joyZone.style.pointerEvents = 'auto'; playT = 0;
   hole.shield = Math.floor(Math.min(UP.shield, 300) / 20); campaignStart(); recStart(); $('wWatch').hidden = $('wSave').hidden = true;
@@ -2576,7 +2638,7 @@ $('pauseBtn').addEventListener('click', togglePause);
 function goMenu() {
   endFX(); setAlarm(false); loadLevel(1); state = 'menu';
   rpClear(); document.body.classList.remove('cine');
-  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer', 'saves', 'manual', 'camp']) $(id).hidden = true; dsOpen = false;
+  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer', 'saves', 'manual', 'camp', 'import', 'legacy']) $(id).hidden = true; dsOpen = false;
   $('caption').className = ''; $('titleCard').classList.remove('on'); holeG.visible = halo.visible = false; joyZone.style.pointerEvents = 'none';
   beamA.m.visible = beamA.line.visible = beamB.m.visible = beamB.line.visible = false; beamLight.intensity = 0; window.__input = null;
   $('start').hidden = false;
@@ -2636,14 +2698,14 @@ function adapt(dt) {
 // saved in this browser; it turns up in every level, sized to fit that level
 const MK_SHAPES = [['cube', 'Cube'], ['ball', 'Ball'], ['pyramid', 'Pyramid'], ['can', 'Can'], ['donut', 'Donut'], ['star', 'Star'], ['gem', 'Gem'], ['burger', 'Burger'],
   ['heart', 'Heart'], ['icecream', 'Ice cream'], ['cake', 'Cake'], ['pizza', 'Pizza'], ['mushroom', 'Mushroom'], ['rocket', 'Rocket'], ['house', 'House'], ['tree', 'Tree'],
-  ['robot', 'Robot'], ['ghost', 'Ghost'], ['car', 'Car'], ['crown', 'Crown']];
+  ['robot', 'Robot'], ['ghost', 'Ghost'], ['car', 'Car'], ['crown', 'Crown'], ['draw', '✏️ Draw my own']];
 const MK_COLS = [0xff3b4e, 0xff8a2a, 0xffd43b, 0xb6ff3b, 0x69db7c, 0x22c3a6, 0x9fd8ff, 0x3fa9ff, 0x7c5cff, 0xff5ec4, 0x8b5a2b, 0xe8b923, 0xffffff, 0x2a2d33];
 const MK_SIZES = ['Tiny', 'Small', 'Medium', 'Big', 'Huge'];
 const MK_PATTERNS = [['plain', 'Plain'], ['spots', 'Spots'], ['stripes', 'Stripes'], ['checks', 'Checks']];
 const MK_FINISH = [['matte', 'Normal'], ['shiny', 'Shiny metal'], ['glow', 'Glowing']];
 const MK_EXTRAS = [['eyes', 'Googly eyes'], ['smile', 'Smile'], ['hat', 'Party hat'], ['wings', 'Wings'], ['shades', 'Sunglasses']];
 // many items (Nico, 15 Dec): each can be switched in or out of the game, edited or deleted. More shapes and options (Nico, 16 Dec).
-const MK_NEW = () => ({ on: true, name: '', shape: 'donut', col: 0xff5ec4, acc: 0xffffff, pattern: 'plain', finish: 'matte', size: 2, eyes: true, smile: false, hat: false, wings: false, shades: false });
+const MK_NEW = () => ({ pts: [], dmode: 'flat', depth: 1, on: true, name: '', shape: 'donut', col: 0xff5ec4, acc: 0xffffff, pattern: 'plain', finish: 'matte', size: 2, eyes: true, smile: false, hat: false, wings: false, shades: false });
 const MK_MAX = 30;
 let MKS = [];
 try { MKS = JSON.parse(localStorage.getItem('sr-items') || 'null') || []; } catch (e) {}
@@ -2708,6 +2770,20 @@ function mkGeo(c, R) {
     ep(B(.8 * R, .3 * R, .02 * R), 0x9fd8ff, { y: .95 * R, z: .33 * R }); for (const x of [-.3, .3]) ep(S(.08 * R, 8, 6), 0xfff4c8, { x: x * R, y: .5 * R, z: .95 * R }); top = 1.15; eyeY = .95; front = .36; }
   else if (sh === 'crown') { bp(CY(.75 * R, .75 * R, .55 * R, 24), { y: .28 * R }); for (let k = 0; k < 6; k++) { const a = k * TAU / 6; bp(C(0, .16 * R, .45 * R, 8), { x: Math.cos(a) * .7 * R, y: .75 * R, z: Math.sin(a) * .7 * R }); ep(S(.1 * R, 8, 6), acc, { x: Math.cos(a + .52) * .77 * R, y: .3 * R, z: Math.sin(a + .52) * .77 * R }); }
     top = 1; eyeY = .32; front = .77; }
+  else if (sh === 'draw') {
+    // Nico's own shape (19 Dec): dots joined on a 7×7 grid, then made 3D. 'flat' pushes the outline out like a cookie cutter; 'spin' turns it round like a vase.
+    const pts = (c.pts || []).map(([x, y]) => [(x - 3) / 3 * R, (6 - y) / 3 * R]);
+    if (pts.length >= 3) {
+      if (c.dmode === 'spin') {
+        const prof = pts.map(([x, y]) => new THREE.Vector2(Math.max(.02 * R, Math.abs(x)), y)); prof.push(prof[0].clone());
+        bp(new THREE.LatheGeometry(prof, 28)); top = Math.max(...pts.map(p => p[1])) / R; eyeY = top * .62; front = Math.max(...pts.map(p => Math.abs(p[0]))) / R * .9;
+      } else {
+        const shp = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), dep = [.25, .5, 1][c.depth ?? 1] * R;
+        bp(new THREE.ExtrudeGeometry(shp, { depth: dep, bevelEnabled: true, bevelThickness: .04 * R, bevelSize: .04 * R, bevelSegments: 1 }), { z: -dep / 2 });
+        top = Math.max(...pts.map(p => p[1])) / R; eyeY = top * .62; front = dep / 2 / R + .05;
+      }
+    } else { bp(new THREE.BoxGeometry(1.4 * R, 1.4 * R, 1.4 * R, 6, 6, 6), { y: .7 * R }); }
+  }
   // extras
   const fy = eyeY * R, fz = front * R;
   if (c.eyes) for (const x of [-.32, .32]) ep(S(.24 * R, 12, 10), 0xffffff, { x: x * R, y: fy, z: fz }), ep(S(.12 * R, 10, 8), 0x101010, { x: x * R, y: fy + .03 * R, z: fz + .19 * R });
@@ -2766,6 +2842,9 @@ $('mkList').addEventListener('click', e => {
 function mkRender() {
   const chips = (id, list, cur, fn) => { $(id).innerHTML = list.map(([v, l, st]) => `<button class="chip${v === cur ? ' on' : ''}" data-v="${v}" ${st ? `style="${st}"` : ''}>${l}</button>`).join(''); $(id).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); mkRender(); } }; };
   chips('mkShape', MK_SHAPES, MK.shape, v => MK.shape = v);
+  $('mkDraw').hidden = MK.shape !== 'draw';
+  if (MK.shape === 'draw') { chips('mkDmode', [['flat', '🍪 Flat (cookie cutter)'], ['spin', '🏺 Spin round (vase)']], MK.dmode, v => MK.dmode = v); $('mkDepth').hidden = MK.dmode !== 'flat';
+    chips('mkDepth', [['0', 'Thin'], ['1', 'Medium'], ['2', 'Thick']], String(MK.depth ?? 1), v => MK.depth = +v); drawDots(); }
   chips('mkCol', MK_COLS.map(c => [String(c), '', `background:${hex6(c)}`]), String(MK.col), v => MK.col = +v);
   chips('mkCol2', MK_COLS.map(c => [String(c), '', `background:${hex6(c)}`]), String(MK.acc), v => MK.acc = +v);
   chips('mkPat', MK_PATTERNS, MK.pattern, v => MK.pattern = v);
@@ -2775,8 +2854,27 @@ function mkRender() {
   for (const b of $('mkExtra').children) b.classList.toggle('on', !!MK[b.dataset.v]);
   mkPreview();
 }
+// the dot grid for drawing your own shape
+function drawDots() {
+  const cv = $('mkDots'), g = cv.getContext('2d'), W = cv.width, st = W / 8, P = MK.pts || [];
+  g.clearRect(0, 0, W, W);
+  if (P.length >= 3) { g.fillStyle = hex6(MK.col) + '55'; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo((x + 1) * st, (y + 1) * st) : g.moveTo((x + 1) * st, (y + 1) * st)); g.closePath(); g.fill(); }
+  g.strokeStyle = '#ffd9a8'; g.lineWidth = 4; g.lineJoin = 'round'; g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo((x + 1) * st, (y + 1) * st) : g.moveTo((x + 1) * st, (y + 1) * st)); if (P.length >= 3) g.closePath(); g.stroke();
+  if (MK.dmode === 'spin') { g.strokeStyle = 'rgba(108,240,255,.6)'; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath(); g.moveTo(4 * st, st * .5); g.lineTo(4 * st, W - st * .5); g.stroke(); g.setLineDash([]); }
+  for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) { const on = P.some(p => p[0] === x && p[1] === y), first = P.length && P[0][0] === x && P[0][1] === y;
+    g.fillStyle = first ? '#ff8a2a' : on ? '#ffd9a8' : 'rgba(255,255,255,.55)'; g.beginPath(); g.arc((x + 1) * st, (y + 1) * st, on ? 8 : 5, 0, TAU); g.fill(); }
+}
+$('mkDots').addEventListener('pointerdown', e => {
+  const cv = $('mkDots'), r = cv.getBoundingClientRect(), st = r.width / 8, x = Math.round((e.clientX - r.left) / st) - 1, y = Math.round((e.clientY - r.top) / st) - 1;
+  if (x < 0 || y < 0 || x > 6 || y > 6) return; MK.pts = MK.pts || [];
+  const last = MK.pts[MK.pts.length - 1]; if (last && last[0] === x && last[1] === y) return;
+  if (MK.pts.length >= 3 && MK.pts[0][0] === x && MK.pts[0][1] === y) { sfx.unlock(); mkRender(); return; }  // back to the start: finished
+  if (MK.pts.length < 24) MK.pts.push([x, y]); tone(500 + MK.pts.length * 30, .08, 'triangle', .05); drawDots(); mkPreview();
+});
+$('mkUndo').addEventListener('click', () => { (MK.pts || []).pop(); drawDots(); mkPreview(); });
+$('mkClear').addEventListener('click', () => { MK.pts = []; drawDots(); mkPreview(); });
 function mkEdit(i) {
-  mkEditing = i; MK = i >= 0 ? Object.assign(MK_NEW(), MKS[i]) : MK_NEW();
+  mkEditing = i; MK = i >= 0 ? Object.assign(MK_NEW(), JSON.parse(JSON.stringify(MKS[i]))) : MK_NEW();
   $('mkList').hidden = $('mkListBtns').hidden = true; $('mkEdit').hidden = false; $('mkName').value = MK.name; mkRender();
 }
 function openMaker() { $('start').hidden = true; $('maker').hidden = false; mkDelAsk = -1; if (MKS.length) mkList(); else mkEdit(-1); mkOpen = true; mkLoop(); }
@@ -3032,55 +3130,96 @@ $('designerBtn').addEventListener('click', () => { audioInit(); openDesigner('st
 $('shopDesigner').addEventListener('click', () => openDesigner('shop'));
 $('dsBack').addEventListener('click', () => { dsOpen = false; $('designer').hidden = true; if (dsFrom === 'shop') { $('shop').hidden = false; renderShop(); } else $('start').hidden = false; });
 
-/* =================== saves (Nico, 17 Dec): 5 save slots on this device, plus a save code to move a game to another device =================== */
-// A save holds tokens, upgrades, skins (sr-up), your items (sr-items) and the difficulty (sr-diff). Replays stay on the device they were made on.
+/* =================== saves (Nico, 17 Dec; made simpler for kids the same day) =================== */
+// SAVE: type a name, tap SAVE, it goes into the next free slot. MOVE: the screen shows a QR code and a share link
+// for the current game straight away; opening that link on another device offers to load the game.
+// A save holds tokens, upgrades, skins, campaign progress (sr-up), your items (sr-items) and the difficulty (sr-diff). Replays stay put.
 const SAVE_KEYS = ['sr-up', 'sr-items', 'sr-diff'];
-const SLOT_N = 5;
+const SLOT_N = 8;
 const snapNow = () => { const o = {}; for (const k of SAVE_KEYS) { try { const v = localStorage.getItem(k); if (v != null) o[k] = v; } catch (e) {} } return o; };
 const slotGet = i => { try { return JSON.parse(localStorage.getItem('sr-slot' + i) || 'null'); } catch (e) { return null; } };
-function restoreSnap(snap) { try { for (const k of SAVE_KEYS) { if (snap[k] != null) localStorage.setItem(k, snap[k]); else localStorage.removeItem(k); } } catch (e) {} location.reload(); }
+function restoreSnap(snap) { try { for (const k of SAVE_KEYS) { if (snap[k] != null) localStorage.setItem(k, snap[k]); else localStorage.removeItem(k); } } catch (e) {} location.replace(location.pathname); }
 function snapInfo(snap) {
   let u = {}, items = []; try { u = JSON.parse(snap['sr-up'] || '{}'); } catch (e) {} try { items = JSON.parse(snap['sr-items'] || '[]'); } catch (e) {}
-  const steps = UPS.reduce((n, x) => n + (u[x.k] || 0), 0);
-  return `◆${(u.tokens || 0).toLocaleString()} · ${steps} upgrade steps · ${items.length} item${items.length === 1 ? '' : 's'} · ${(snap['sr-diff'] || 'medium').toUpperCase()}`;
+  const steps = UPS.reduce((n, x) => n + (u[x.k] || 0), 0), lv = (u.camp && u.camp.unlocked) || 1;
+  return `◆${(u.tokens || 0).toLocaleString()} · ${steps} upgrades · ${items.length} item${items.length === 1 ? '' : 's'} · campaign level ${lv}`;
 }
-let svAsk = null, svMsg = '';
+// the code is the save squashed small (deflate) and written with web-safe letters
+const b64u = bytes => { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = t => { const s = atob(t.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+async function packSave(o) {
+  const raw = new TextEncoder().encode(JSON.stringify(o));
+  try { const z = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + b64u(new Uint8Array(z)); }
+  catch (e) { return 'j' + b64u(raw); }
+}
+async function unpackSave(code) {
+  code = code.trim(); const m = code.match(/#g=([zj][A-Za-z0-9_-]+)/); if (m) code = m[1];
+  if (code.startsWith('SR1-')) return JSON.parse(decodeURIComponent(escape(atob(code.slice(4).replace(/\s/g, '')))));  // older codes
+  const bytes = unb64u(code.slice(1));
+  const txt = code[0] === 'z' ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : new TextDecoder().decode(bytes);
+  const o = JSON.parse(txt); if (!o || typeof o !== 'object' || !o['sr-up']) throw 0; JSON.parse(o['sr-up']); return o;
+}
+const gameLink = code => location.origin + location.pathname + '#g=' + code;
+let svAsk = null, svMsg = '', svLink = '';
 function renderSaves() {
   const rows = [];
   for (let i = 1; i <= SLOT_N; i++) {
-    const s = slotGet(i), ask = a => svAsk === a + i;
-    rows.push(`<div class="mkcard"><span class="dot" style="background:${s ? '#3fa9ff' : 'transparent'}"></span><div class="mkinfo"><b>Slot ${i}${s && s.name ? ' · ' + esc(s.name) : ''}</b><small>${s ? snapInfo(s.data) + ' · saved ' + new Date(s.date).toLocaleDateString() : 'Empty'}</small></div>` +
-      `<button class="chip on" data-a="save" data-i="${i}">${ask('save') ? 'Sure? Tap again' : s ? '💾 Save over' : '💾 Save here'}</button>` +
-      (s ? `<button class="chip" data-a="load" data-i="${i}">${ask('load') ? 'Sure? Tap again' : '📂 Load'}</button><button class="chip" data-a="del" data-i="${i}">${ask('del') ? 'Sure? Tap again' : 'Delete'}</button>` : '') + '</div>');
+    const s = slotGet(i); if (!s) continue; const ask = a => svAsk === a + i;
+    rows.push(`<div class="mkcard"><span class="dot" style="background:#3fa9ff"></span><div class="mkinfo"><b>${esc(s.name || 'Save ' + i)}</b><small>${snapInfo(s.data)} · ${new Date(s.date).toLocaleDateString()}</small></div>` +
+      `<button class="chip on" data-a="load" data-i="${i}">${ask('load') ? 'Sure? Tap again' : '📂 Load'}</button><button class="chip" data-a="del" data-i="${i}">${ask('del') ? 'Sure? Tap again' : 'Delete'}</button></div>`);
   }
-  $('svList').innerHTML = `<p class="hint">Now playing: ${snapInfo(snapNow())}</p>` + rows.join('') + (svMsg ? `<p class="hint"><b>${svMsg}</b></p>` : '');
+  $('svList').innerHTML = rows.length ? rows.join('') : '<p class="hint">No saves yet.</p>';
+  $('svMsg').innerHTML = svMsg ? `<b>${svMsg}</b>` : '';
+  $('svNow').textContent = 'Your game now: ' + snapInfo(snapNow());
 }
-$('svList').addEventListener('click', e => {
-  const b = e.target.closest('button[data-a]'); if (!b) return; const a = b.dataset.a, i = +b.dataset.i, key = a + i, s = slotGet(i); svMsg = '';
-  if (a === 'save' && s && svAsk !== key) { svAsk = key; renderSaves(); return; }
-  if ((a === 'load' || a === 'del') && svAsk !== key) { svAsk = key; renderSaves(); return; }
-  svAsk = null;
-  if (a === 'save') { try { localStorage.setItem('sr-slot' + i, JSON.stringify({ date: Date.now(), name: UP.skin.name || '', data: snapNow() })); svMsg = `Saved in slot ${i}!`; sfx.unlock(); } catch (err) { svMsg = 'Could not save in this browser.'; } }
-  else if (a === 'load') { restoreSnap(s.data); return; }
-  else if (a === 'del') { try { localStorage.removeItem('sr-slot' + i); } catch (err) {} svMsg = `Slot ${i} emptied.`; }
+$('svSave').addEventListener('click', () => {
+  const name = ($('svName').value.trim() || UP.skin.name || 'My game').slice(0, 24);
+  let slot = 0; for (let i = 1; i <= SLOT_N; i++) { const s = slotGet(i); if (s && s.name === name) { slot = i; break; } }  // same name: save over it
+  if (!slot) for (let i = 1; i <= SLOT_N; i++) if (!slotGet(i)) { slot = i; break; }
+  if (!slot) { svMsg = `All ${SLOT_N} save spaces are full. Delete one first, or use the same name as an old save to save over it.`; renderSaves(); return; }
+  try { localStorage.setItem('sr-slot' + slot, JSON.stringify({ date: Date.now(), name, data: snapNow() })); svMsg = `Saved “${esc(name)}”!`; sfx.unlock(); makeMove(); } catch (e) { svMsg = 'Could not save in this browser.'; }
   renderSaves();
 });
-// save codes: the same data, as text you can copy to another device
-const toCode = o => 'SR1-' + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-const fromCode = c => { c = c.trim(); if (!c.startsWith('SR1-')) throw 0; const o = JSON.parse(decodeURIComponent(escape(atob(c.slice(4).replace(/\s/g, ''))))); if (typeof o !== 'object' || !o['sr-up']) throw 0; JSON.parse(o['sr-up']); return o; };
-$('svMake').addEventListener('click', async () => {
-  const code = toCode(snapNow()); $('svCode').value = code; $('svCode').select();
-  try { await navigator.clipboard.writeText(code); svMsg = 'Code copied! Paste it on the other device.'; } catch (e) { svMsg = 'Code made: select it all and copy it.'; } renderSaves();
+$('svList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return; const a = b.dataset.a, i = +b.dataset.i, key = a + i, s = slotGet(i); svMsg = '';
+  if (svAsk !== key) { svAsk = key; renderSaves(); return; }
+  svAsk = null;
+  if (a === 'load') { restoreSnap(s.data); return; }
+  try { localStorage.removeItem('sr-slot' + i); } catch (err) {} svMsg = `Deleted “${esc(s.name || '')}”.`; renderSaves();
 });
-$('svUse').addEventListener('click', () => {
-  let o; try { o = fromCode($('svCode').value); } catch (e) { svMsg = 'That code didn’t work. Check you copied all of it.'; renderSaves(); return; }
-  if (svAsk !== 'code') { svAsk = 'code'; svMsg = 'Tap LOAD CODE again to replace this game with the one in the code.'; renderSaves(); return; }
-  restoreSnap(o);
-});
-function openSaves() { $('start').hidden = true; $('saves').hidden = false; svAsk = null; svMsg = ''; $('svCode').value = ''; renderSaves(); }
+// moving a game: QR code and link made straight away
+async function makeMove() {
+  const name = ($('svName').value.trim() || UP.skin.name || 'My game').slice(0, 24), code = await packSave({ ...snapNow(), name }); svLink = gameLink(code);
+  $('svQR').innerHTML = '';
+  try { const q = qrcode(0, 'L'); q.addData(svLink); q.make(); $('svQR').innerHTML = q.createSvgTag({ cellSize: 3, margin: 3, scalable: true }); }
+  catch (e) { $('svQR').innerHTML = '<p class="hint">This game is too big for a QR code. Use SHARE or COPY LINK instead.</p>'; }
+  $('svShare').hidden = !navigator.share;
+}
+$('svShare').addEventListener('click', async () => { try { await navigator.share({ title: 'My Singularity Rising game', url: svLink }); } catch (e) {} });
+$('svCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(svLink); svMsg = 'Link copied! Paste it on the other device.'; } catch (e) { $('svCode').value = svLink; svMsg = 'Copy the link from the box below.'; } renderSaves(); });
+$('svUse').addEventListener('click', async () => { try { const o = await unpackSave($('svCode').value); offerImport(o); } catch (e) { svMsg = 'That code or link didn’t work. Check you copied all of it.'; renderSaves(); } });
+function openSaves() { $('start').hidden = true; $('saves').hidden = false; svAsk = null; svMsg = ''; $('svCode').value = ''; $('svName').value = UP.skin.name || ''; renderSaves(); makeMove(); }
 $('savesBtn').addEventListener('click', () => { audioInit(); openSaves(); });
 $('svBack').addEventListener('click', () => { $('saves').hidden = true; $('start').hidden = false; });
+// opening a game link: ask before replacing this device's game
+let importSnap = null;
+function offerImport(o) {
+  importSnap = o; for (const id of ['start', 'saves', 'manual']) $(id).hidden = true;
+  $('imName').textContent = o.name || 'a saved game'; $('imInfo').textContent = snapInfo(o); $('import').hidden = false;
+}
+$('imYes').addEventListener('click', () => { const o = { ...importSnap }; delete o.name; restoreSnap(o); });
+$('imNo').addEventListener('click', () => { $('import').hidden = true; $('start').hidden = false; history.replaceState(null, '', location.pathname); });
+async function checkLink() { const m = location.hash.match(/^#g=([zj][A-Za-z0-9_-]+)$/); if (!m) return false; try { offerImport(await unpackSave(m[1])); return true; } catch (e) { history.replaceState(null, '', location.pathname); return false; } }
 
+/* =================== LEGACY (Nico, 19 Dec): play earlier big versions, each kept in legacy/<id>/ with its own storage =================== */
+async function openLegacy() {
+  $('start').hidden = true; $('legacy').hidden = false; $('lgList').innerHTML = '<p class="hint">Loading…</p>';
+  try { const list = await (await fetch('legacy/versions.json', { cache: 'no-cache' })).json();
+    $('lgList').innerHTML = list.slice().reverse().map(v => `<div class="mkcard"><span class="dot" style="background:#ffd9a8"></span><div class="mkinfo"><b>${esc(v.title)}</b><small>${esc(v.desc)}</small></div><a class="chip on" href="legacy/${v.id}/" style="text-decoration:none">▶ Play</a></div>`).join(''); }
+  catch (e) { $('lgList').innerHTML = '<p class="hint">Old versions are only on the public website.</p>'; }
+}
+$('legacyBtn').addEventListener('click', () => { audioInit(); openLegacy(); });
+$('lgBack').addEventListener('click', () => { $('legacy').hidden = true; $('start').hidden = false; });
 /* =================== How to Play manual (Nico, 17 Dec): pops up the first time, and from the start screen =================== */
 function openManual() { $('start').hidden = true; $('manual').hidden = false; $('manual').scrollTop = 0; }
 $('manualBtn').addEventListener('click', () => { audioInit(); openManual(); });
@@ -3197,7 +3336,7 @@ function frame() {
 loadLevel(1);
 state = 'menu';
 $('loading').hidden = true; $('start').hidden = false;
-try { if (!localStorage.getItem('sr-manual')) openManual(); } catch (e) {}
+checkLink().then(sent => { if (!sent) try { if (!localStorage.getItem('sr-manual')) openManual(); } catch (e) {} });
 frame();
 window.__game = { RUN, MISSIONS, get MODE() { return MODE; }, setMode: m => { MODE = m; }, win: () => win(), get REC() { return REC; }, startReplay, RPDB, get MKS() { return MKS; }, get diff() { return diff; }, hole, items, boss, minions, rival, HZ, spawnHazard, TYPES, LEVELS, get state() { return state; }, get level() { return LV.n; }, startGame, triggerBoss, loadLevel, startLevelIntro, landAt };
 </script>
