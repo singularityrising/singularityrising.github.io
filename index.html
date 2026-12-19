@@ -91,6 +91,14 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .mklist{display:grid;gap:8px;width:min(620px,100%)}.mkcard{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:8px 10px;text-align:left}.mkcard .dot{width:26px;height:26px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.4)}.mkinfo{flex:1;min-width:110px;display:grid}.mkinfo small{color:var(--dim)}.mkedit{display:flex;flex-direction:column;align-items:center;gap:10px}.mkedit[hidden]{display:none}#rpBar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:35;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:8px 12px;max-width:calc(100vw - 32px)}#rpBar[hidden]{display:none}#rpTxt{font-family:var(--display);font-size:12px;letter-spacing:.12em;color:var(--ink);margin-right:4px}body.cine::before,body.cine::after{content:'';position:fixed;left:0;right:0;height:9vh;background:#000;z-index:25;pointer-events:none}body.cine::before{top:0}body.cine::after{bottom:0}
 .mklab{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:-4px}.mkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}.chip{font-family:var(--ui);font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;min-width:34px;min-height:34px}.chip.on{border-color:var(--plasma);box-shadow:0 0 0 2px var(--plasma)}#dsPrev{position:relative;inset:auto;width:180px;height:180px;flex:none}#designer{background:rgba(4,5,11,.88);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#dsName{font-family:var(--ui);font-size:16px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);width:min(320px,80vw);text-align:center}.chip.locked{opacity:.75;border-style:dashed}#dsCats input[type=color]{width:44px;height:30px;border:0;background:none;vertical-align:middle}
 #legacy{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}
+#wsTabs{position:fixed;top:max(10px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:6px 8px;max-width:calc(100vw - 24px)}#wsTabs[hidden]{display:none}
+body.ws #shop,body.ws #designer,body.ws #maker{padding-top:72px}
+.bigbtn{font-size:clamp(18px,3.4vw,26px);padding:16px 34px}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;width:min(640px,100%)}
+.lvgrid button{font-family:var(--display);font-weight:800;letter-spacing:.06em;border-radius:16px;padding:14px 10px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;text-align:center}
+.lvgrid button small{display:block;font-family:var(--ui);font-weight:600;letter-spacing:0;color:var(--dim);margin-top:4px}
+.lvgrid button.on{border-color:var(--plasma);box-shadow:0 0 0 2px var(--plasma)}
+#free,#diffPick{background:rgba(4,5,11,.88);overflow-y:auto;justify-content:safe center}
 #camp{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}.cplock{opacity:.55}#cpList small{line-height:1.5}
 #svQR{background:#fff;border-radius:12px;padding:6px;width:min(230px,60vw)}#svQR svg{display:block;width:100%;height:auto}.svbox{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(620px,100%);border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--glass)}#svName{font-family:var(--ui);font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);width:min(260px,60vw)}#import{background:rgba(4,5,11,.92)}
 #saves,#manual{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#svCode{font-family:monospace;font-size:12px;width:min(560px,90vw);border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:8px}.manual{max-width:620px;text-align:left;display:grid;gap:4px}.manual h3{margin:10px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.06em;color:var(--plasma)}.manual p{margin:0;color:var(--ink);line-height:1.5;font-size:15px}
@@ -135,13 +143,25 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
   <div class="kicker">A game by Nico · Prototype</div>
   <h1 class="logo">SINGULARITY<br>RISING</h1>
   <p class="sub">An experiment at CERN goes wrong. A tiny black hole is born. Eat everything and grow.</p>
-  <div class="row" id="diffRow"><span class="hint" style="align-self:center">Difficulty:</span><button class="chip" data-d="easy">EASY</button><button class="chip" data-d="medium">MEDIUM</button><button class="chip" data-d="hard">HARD</button><button class="chip" data-d="extreme">🔥 EXTREME</button></div>
-  <div class="row"><button class="btn" id="campBtn">🗺️ CAMPAIGN</button><button class="btn ghost" id="playBtn">FREE PLAY</button></div>
-  <div class="row" id="lvlRow"><span class="hint" style="align-self:center">Jump to:</span><button class="btn ghost" data-l="1">1 · CERN</button><button class="btn ghost" data-l="2">2 · ALPS</button><button class="btn ghost" data-l="3">3 · EUROPE</button><button class="btn ghost" data-l="4">4 · EARTH</button><button class="btn ghost" data-l="5">5 · SPACE</button><button class="btn ghost" data-l="6">6 · GALAXY</button><button class="btn ghost" data-l="7">7 · UNIVERSE</button><button class="btn ghost" data-l="8">8 · MULTIVERSE</button><button class="btn ghost" data-l="9">9 · QUANTUM</button></div>
-  <div class="row"><button class="btn ghost" id="labBtn">UPGRADE LAB</button><button class="btn ghost" id="makerBtn">ITEM MAKER</button><button class="btn ghost" id="replaysBtn">REPLAYS</button><button class="btn ghost" id="designerBtn">MY BLACK HOLE</button><button class="btn ghost" id="savesBtn">💾 SAVES</button><button class="btn ghost" id="manualBtn">📖 HOW TO PLAY</button><button class="btn ghost" id="legacyBtn">🕰️ LEGACY</button></div>
+  <div class="row"><button class="btn bigbtn" id="campBtn">▶ PLAY</button><button class="btn ghost bigbtn" id="playBtn">FREE PLAY</button></div>
+  <button class="btn ghost" id="workshopBtn">🛠️ WORKSHOP</button>
+  <div class="row"><button class="chip" id="replaysBtn">🎬 Replays</button><button class="chip" id="savesBtn">💾 Saves</button><button class="chip" id="manualBtn">📖 How to play</button><button class="chip" id="legacyBtn">🕰️ Legacy</button></div>
   <p class="hint" id="startHint"><b>Tablet:</b> drag on the left side to move · tap <b>BOOST</b> to dash<br><b>Keyboard:</b> WASD or arrows · Space to boost</p>
 </div>
 
+<div id="wsTabs" hidden><button class="chip" id="labBtn">⬆️ Upgrades</button><button class="chip" id="designerBtn">🎨 My Black Hole</button><button class="chip" id="makerBtn">🍩 Item Maker</button><button class="chip" id="wsClose">✕</button></div>
+<div id="free" class="screen" hidden>
+  <div class="kicker">Jump into any level</div>
+  <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">FREE PLAY</h1>
+  <div class="lvgrid" id="freeList"></div>
+  <button class="btn ghost" id="freeBack">BACK</button>
+</div>
+<div id="diffPick" class="screen" hidden>
+  <div class="kicker" id="dpWhat"></div>
+  <h1 class="logo" style="font-size:clamp(26px,5.5vw,56px)">HOW HARD?</h1>
+  <div class="lvgrid" id="dpList"></div>
+  <button class="btn ghost" id="dpBack">BACK</button>
+</div>
 <div id="shop" class="screen" hidden>
   <div class="kicker">Spend your tokens</div>
   <h1 class="logo" style="font-size:clamp(28px,6vw,60px)">UPGRADE LAB</h1>
@@ -226,7 +246,7 @@ button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     <h3>🕰️ Legacy</h3><p>Play older versions of the game from the LEGACY button. Each one keeps its own tokens and saves.</p>
     <h3>💾 Saves</h3><p>Type a name and tap SAVE to keep your game. To move it to another tablet or computer, point that device’s camera at the QR code in SAVES (or tap SHARE), open the link, and say YES.</p>
     <h3>🗺️ Campaign</h3><p>Play the levels in order: win a level to unlock the next one. Each level has 3 missions. Finish them for bonus tokens, which you can spend in the Upgrade Lab and the designer, and use in Free Play too. FREE PLAY lets you jump to any level.</p>
-    <h3>🔥 Difficulty</h3><p>EASY, MEDIUM, HARD or EXTREME. Harder modes have tougher enemies, slower growth, a faster rival and more hazards, and they pay more tokens.</p>
+    <h3>🔥 Difficulty</h3><p>After you pick a level you choose EASY, MEDIUM, HARD or EXTREME. Harder modes have tougher enemies, slower growth, a faster rival and more hazards, and they pay more tokens.</p>
   </div>
   <button class="btn" id="mnBack">GOT IT ▸</button>
 </div>
@@ -2617,16 +2637,34 @@ function startGame() {
   if (IS_TOUCH) toast('Drag on the left to move. Tap BOOST to dash.', 3);
 }
 $('skipBtn').addEventListener('click', () => { if (state === 'intro' || state === 'lvlintro') { flash(); startGame(); } });
-$('playBtn').addEventListener('click', () => { MODE = 'free';
+// simpler menus (Nico, 19 Dec): PLAY = campaign, FREE PLAY = pick any level; difficulty is picked after choosing a level
+function startLevel(n, mode) {
   audioInit(); if (AC && AC.state === 'suspended') AC.resume();
   try { if (IS_TOUCH && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
-  startIntro();
-});
-for (const b of document.querySelectorAll('#lvlRow button')) b.addEventListener('click', () => {
-  audioInit(); if (AC && AC.state === 'suspended') AC.resume();
-  MODE = 'free'; const n = +b.dataset.l; if (n === 1) { startIntro(); return; }
-  loadLevel(n); startLevelIntro();
-});
+  MODE = mode; for (const id of ['free', 'diffPick', 'camp', 'start']) $(id).hidden = true;
+  if (n === 1) { if (LV.n !== 1) loadLevel(1); startIntro(); } else { loadLevel(n); startLevelIntro(); }
+}
+const LV_SHORT = ['CERN', 'ALPS', 'EUROPE', 'EARTH', 'SPACE', 'GALAXY', 'UNIVERSE', 'MULTIVERSE', 'QUANTUM'];
+let dpGo = null, dpFrom = 'start';
+function chooseDiff(label, from, go) {
+  dpGo = go; dpFrom = from; for (const id of ['free', 'camp', 'start']) $(id).hidden = true; $('diffPick').hidden = false; $('dpWhat').textContent = label;
+  const tips = { easy: 'Relaxed. Enemies are gentle.', medium: 'A good challenge.', hard: 'Tough enemies, slower growth.', extreme: 'Super tough. Most tokens!' };
+  $('dpList').innerHTML = Object.entries(DIFFS).map(([k, d]) => `<button data-d="${k}" class="${k === diff ? 'on' : ''}">${k === 'extreme' ? '🔥 ' : ''}${d.name}<small>${tips[k]} · tokens ×${d.tok}</small></button>`).join('');
+}
+$('dpList').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; diff = b.dataset.d; try { localStorage.setItem('sr-diff', diff); } catch (err) {} renderDiff(); if (dpGo) dpGo(); });
+$('dpBack').addEventListener('click', () => { $('diffPick').hidden = true; $(dpFrom).hidden = false; if (dpFrom === 'camp') renderCamp(); });
+$('playBtn').addEventListener('click', () => { audioInit(); $('start').hidden = true; $('free').hidden = false;
+  $('freeList').innerHTML = LEVELS.map((L, i) => `<button data-l="${i + 1}">${i + 1} · ${LV_SHORT[i] || L.title}<small>${L.title}</small></button>`).join(''); });
+$('freeList').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b) return; const n = +b.dataset.l; chooseDiff(`Free play · Level ${n} · ${LEVELS[n - 1].title}`, 'free', () => startLevel(n, 'free')); });
+$('freeBack').addEventListener('click', () => { $('free').hidden = true; $('start').hidden = false; });
+// the Workshop: Upgrades, My Black Hole and Item Maker share a tab bar
+$('workshopBtn').addEventListener('click', () => { audioInit(); openShop(0); });
+$('wsClose').addEventListener('click', () => goMenu());
+setInterval(() => {
+  const tabs = { shop: !$('shop').hidden && !shopNext, designer: !$('designer').hidden, maker: !$('maker').hidden }, on = tabs.shop || tabs.designer || tabs.maker;
+  if ($('wsTabs').hidden === on) { $('wsTabs').hidden = !on; document.body.classList.toggle('ws', on); }
+  $('labBtn').classList.toggle('on', tabs.shop); $('designerBtn').classList.toggle('on', tabs.designer); $('makerBtn').classList.toggle('on', tabs.maker);
+}, 150);
 
 /* =================== pause / win =================== */
 function togglePause() {
@@ -2638,7 +2676,7 @@ $('pauseBtn').addEventListener('click', togglePause);
 function goMenu() {
   endFX(); setAlarm(false); loadLevel(1); state = 'menu';
   rpClear(); document.body.classList.remove('cine');
-  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer', 'saves', 'manual', 'camp', 'import', 'legacy']) $(id).hidden = true; dsOpen = false;
+  for (const id of ['hud', 'pause', 'win', 'shop', 'skipBtn', 'replays', 'rpBar', 'maker', 'designer', 'saves', 'manual', 'camp', 'import', 'legacy', 'free', 'diffPick', 'wsTabs']) $(id).hidden = true; document.body.classList.remove('ws'); dsOpen = false;
   $('caption').className = ''; $('titleCard').classList.remove('on'); holeG.visible = halo.visible = false; joyZone.style.pointerEvents = 'none';
   beamA.m.visible = beamA.line.visible = beamB.m.visible = beamB.line.visible = false; beamLight.intensity = 0; window.__input = null;
   $('start').hidden = false;
@@ -2658,7 +2696,7 @@ function renderShop() {
   $('shopGo').textContent = shopNext ? `START LEVEL ${shopNext} ▸` : 'BACK ▸';
 }
 function cost10(lv) { let t = 0; for (let i = lv; i < Math.min(COST.length, lv + 10); i++) t += COST[i]; return t; }
-function openShop(next) { shopNext = next; $('win').hidden = true; $('start').hidden = true; $('shop').hidden = false; renderShop(); }
+function openShop(next) { shopNext = next; $('win').hidden = true; $('start').hidden = true; $('designer').hidden = $('maker').hidden = true; dsOpen = mkOpen = false; $('shop').hidden = false; renderShop(); }
 $('ups').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const u = UPS.find(x => x.k === b.dataset.k), n = +b.dataset.n || 1;
   for (let i = 0; i < n && UP[u.k] < u.max && UP.tokens >= COST[UP[u.k]]; i++) { UP.tokens -= COST[UP[u.k]]; UP[u.k]++; }
   saveUp(); sfx.unlock(); renderShop(); });
@@ -2877,7 +2915,7 @@ function mkEdit(i) {
   mkEditing = i; MK = i >= 0 ? Object.assign(MK_NEW(), JSON.parse(JSON.stringify(MKS[i]))) : MK_NEW();
   $('mkList').hidden = $('mkListBtns').hidden = true; $('mkEdit').hidden = false; $('mkName').value = MK.name; mkRender();
 }
-function openMaker() { $('start').hidden = true; $('maker').hidden = false; mkDelAsk = -1; if (MKS.length) mkList(); else mkEdit(-1); mkOpen = true; mkLoop(); }
+function openMaker() { $('start').hidden = $('shop').hidden = $('designer').hidden = true; dsOpen = false; $('maker').hidden = false; mkDelAsk = -1; if (MKS.length) mkList(); else mkEdit(-1); mkOpen = true; mkLoop(); }
 function closeMaker() { mkOpen = false; $('maker').hidden = true; $('start').hidden = false; }
 $('makerBtn').addEventListener('click', () => { audioInit(); openMaker(); });
 $('mkName').addEventListener('input', e => { MK.name = e.target.value.slice(0, 18); });
@@ -3124,7 +3162,7 @@ $('dsCats').addEventListener('input', e => {
   saveUp(); applySkin();
 });
 $('dsName').addEventListener('input', e => { UP.skin.name = e.target.value.slice(0, 16); saveUp(); });
-function openDesigner(from) { dsFrom = from; for (const id of ['start', 'shop']) $(id).hidden = true; $('designer').hidden = false; dsAsk = null; dsMsg = ''; dsPreview(); applySkin(); dsRender(); dsOpen = true; dsLoop(); }
+function openDesigner(from) { dsFrom = from; for (const id of ['start', 'shop', 'maker']) $(id).hidden = true; mkOpen = false; $('designer').hidden = false; dsAsk = null; dsMsg = ''; dsPreview(); applySkin(); dsRender(); dsOpen = true; dsLoop(); }
 let dsFrom = 'start';
 $('designerBtn').addEventListener('click', () => { audioInit(); openDesigner('start'); });
 $('shopDesigner').addEventListener('click', () => openDesigner('shop'));
@@ -3279,8 +3317,7 @@ function renderCamp() {
 }
 $('cpList').addEventListener('click', e => {
   const b = e.target.closest('button[data-l]'); if (!b) return; const n = +b.dataset.l;
-  audioInit(); if (AC && AC.state === 'suspended') AC.resume(); MODE = 'campaign'; $('camp').hidden = true;
-  if (n === 1) { if (LV.n !== 1) loadLevel(1); startIntro(); } else { loadLevel(n); startLevelIntro(); }
+  chooseDiff(`Campaign · Level ${n} · ${LEVELS[n - 1].title}`, 'camp', () => startLevel(n, 'campaign'));
 });
 function openCamp() { $('start').hidden = true; $('camp').hidden = false; renderCamp(); }
 $('campBtn').addEventListener('click', () => { audioInit(); openCamp(); });
