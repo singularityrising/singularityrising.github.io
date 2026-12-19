@@ -100,6 +100,7 @@ body.ws #shop,body.ws #designer,body.ws #maker{padding-top:72px}
 .lvgrid button.on{border-color:var(--plasma);box-shadow:0 0 0 2px var(--plasma)}
 #free,#diffPick{background:rgba(4,5,11,.88);overflow-y:auto;justify-content:safe center}
 #camp{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}.cplock{opacity:.55}#cpList small{line-height:1.5}
+#clBox{display:flex;flex-direction:column;align-items:center;gap:6px}.clcode{font-family:var(--display);font-size:clamp(28px,6vw,44px);letter-spacing:.12em;color:#ffd9a8;background:rgba(0,0,0,.35);border:1px dashed var(--plasma);border-radius:14px;padding:8px 18px}#clIn{font-family:var(--display);font-size:18px;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);width:150px;text-align:center}
 #svQR{background:#fff;border-radius:12px;padding:6px;width:min(230px,60vw)}#svQR svg{display:block;width:100%;height:auto}.svbox{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(620px,100%);border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--glass)}#svName{font-family:var(--ui);font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);width:min(260px,60vw)}#import{background:rgba(4,5,11,.92)}
 #saves,#manual{background:rgba(4,5,11,.9);gap:10px;overflow-y:auto;justify-content:flex-start;padding-top:max(20px,env(safe-area-inset-top,0px))}#svCode{font-family:monospace;font-size:12px;width:min(560px,90vw);border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--ink);padding:8px}.manual{max-width:620px;text-align:left;display:grid;gap:4px}.manual h3{margin:10px 0 0;font-family:var(--display);font-size:15px;letter-spacing:.06em;color:var(--plasma)}.manual p{margin:0;color:var(--ink);line-height:1.5;font-size:15px}
 #mkDraw{display:flex;flex-direction:column;align-items:center;gap:8px}#mkDraw[hidden]{display:none}#mkDots{position:relative;inset:auto;width:min(260px,70vw);height:auto;aspect-ratio:1;flex:none;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;touch-action:none}
@@ -217,6 +218,10 @@ body.ws #shop,body.ws #designer,body.ws #maker{padding-top:72px}
     <div class="row"><button class="chip on" id="svShare">📤 SHARE</button><button class="chip" id="svCopy">🔗 COPY LINK</button></div>
     <details><summary class="hint">Got a link or code from another device? Paste it here</summary>
       <textarea id="svCode" rows="2" spellcheck="false"></textarea><button class="chip" id="svUse">LOAD IT</button></details></div>
+  <div class="svbox"><div class="mklab">3 · ☁️ Cloud save (keeps your game online)</div>
+    <div id="clBox"></div>
+    <details><summary class="hint">I have a cloud code</summary>
+      <div class="row"><input id="clIn" maxlength="9" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters"><button class="chip on" id="clLoad">LOAD</button></div></details></div>
   <button class="btn ghost" id="svBack">BACK</button>
 </div>
 <div id="import" class="screen" hidden>
@@ -244,6 +249,7 @@ body.ws #shop,body.ws #designer,body.ws #maker{padding-top:72px}
     <h3>🎬 Replays</h3><p>After a level, watch your run again with cinematic cameras, and save the best ones in REPLAYS.</p>
     <h3>✏️ Draw your own</h3><p>In the Item Maker pick ✏️ Draw my own, tap dots to join them into a shape, then make it Flat (like a cookie cutter) or Spin it round (like a vase).</p>
     <h3>🕰️ Legacy</h3><p>Play older versions of the game from the LEGACY button. Each one keeps its own tokens and saves.</p>
+    <h3>☁️ Cloud save</h3><p>In SAVES, tap MAKE MY CLOUD SAVE and write down your code. Your game then saves online by itself, and you can get it back on any device by typing the code.</p>
     <h3>💾 Saves</h3><p>Type a name and tap SAVE to keep your game. To move it to another tablet or computer, point that device’s camera at the QR code in SAVES (or tap SHARE), open the link, and say YES.</p>
     <h3>🗺️ Campaign</h3><p>Play the levels in order: win a level to unlock the next one. Each level has 3 missions. Finish them for bonus tokens, which you can spend in the Upgrade Lab and the designer, and use in Free Play too. FREE PLAY lets you jump to any level.</p>
     <h3>🔥 Difficulty</h3><p>After you pick a level you choose EASY, MEDIUM, HARD or EXTREME. Harder modes have tougher enemies, slower growth, a faster rival and more hazards, and they pay more tokens.</p>
@@ -476,7 +482,7 @@ const UP = { tokens: 0, speed: 0, defense: 0, strength: 0, density: 0, boost: 0,
 try { Object.assign(UP, JSON.parse(localStorage.getItem('sr-up') || '{}')); } catch (e) {}
 // saves from the 6-step lab: scale steps and tokens up to the 100-step lab
 if (!UP.v) { UP.speed *= 16; UP.defense *= 16; UP.strength *= 16; UP.density *= 25; UP.tokens *= 10; UP.v = 2; }
-const saveUp = () => { try { localStorage.setItem('sr-up', JSON.stringify(UP)); } catch (e) {} };
+const saveUp = () => { try { localStorage.setItem('sr-up', JSON.stringify(UP)); } catch (e) {} try { cloudSoon(); } catch (e) {} };
 // at 100: twice the speed, 80% less damage, twice the pull range, eat things 5% bigger than you. Density tops out where it did, to keep tablets smooth.
 const dupK = () => DUP + .012 * Math.min(UP.density, 100) + .004 * clamp(UP.density - 100, 0, 100) + .001 * Math.max(0, UP.density - 200), spdK = () => 1 + .01 * E('speed'), defK = () => Math.max(.05, 1 - .008 * E('defense')), pullK = () => 1 + .01 * E('strength'), edK = () => .95 + .001 * E('strength');
 // enemies toughen as you upgrade, so the game doesn't get too easy (up to 60% more damage and faster fire)
@@ -2750,7 +2756,7 @@ try { MKS = JSON.parse(localStorage.getItem('sr-items') || 'null') || []; } catc
 if (!MKS.length) { try { const old = JSON.parse(localStorage.getItem('sr-item') || 'null'); if (old && (old.on || old.name)) MKS = [Object.assign(MK_NEW(), old)]; } catch (e) {} }
 // items saved before 16 Dec had a glow on/off switch instead of a finish
 MKS = MKS.map(m => { const n = Object.assign(MK_NEW(), m); if (m.glow && !m.finish) n.finish = 'glow'; delete n.glow; return n; });
-const saveMK = () => { try { localStorage.setItem('sr-items', JSON.stringify(MKS)); } catch (e) {} };
+const saveMK = () => { try { localStorage.setItem('sr-items', JSON.stringify(MKS)); } catch (e) {} try { cloudSoon(); } catch (e) {} };
 let MK = MK_NEW(), mkEditing = -1;  // the item on the drawing board; -1 = a new one
 const ni = g => g.index ? g.toNonIndexed() : g;
 const CY = (rt, rb, h, s = 20) => new THREE.CylinderGeometry(rt, rb, h, s, 8);
@@ -3236,16 +3242,17 @@ async function makeMove() {
 $('svShare').addEventListener('click', async () => { try { await navigator.share({ title: 'My Singularity Rising game', url: svLink }); } catch (e) {} });
 $('svCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(svLink); svMsg = 'Link copied! Paste it on the other device.'; } catch (e) { $('svCode').value = svLink; svMsg = 'Copy the link from the box below.'; } renderSaves(); });
 $('svUse').addEventListener('click', async () => { try { const o = await unpackSave($('svCode').value); offerImport(o); } catch (e) { svMsg = 'That code or link didn’t work. Check you copied all of it.'; renderSaves(); } });
-function openSaves() { $('start').hidden = true; $('saves').hidden = false; svAsk = null; svMsg = ''; $('svCode').value = ''; $('svName').value = UP.skin.name || ''; renderSaves(); makeMove(); }
+function openSaves() { $('start').hidden = true; $('saves').hidden = false; renderCloud(); svAsk = null; svMsg = ''; $('svCode').value = ''; $('svName').value = UP.skin.name || ''; renderSaves(); makeMove(); }
 $('savesBtn').addEventListener('click', () => { audioInit(); openSaves(); });
 $('svBack').addEventListener('click', () => { $('saves').hidden = true; $('start').hidden = false; });
 // opening a game link: ask before replacing this device's game
 let importSnap = null;
-function offerImport(o) {
-  importSnap = o; for (const id of ['start', 'saves', 'manual']) $(id).hidden = true;
+let importCloud = null;
+function offerImport(o, cloud) {
+  importSnap = o; importCloud = cloud || null; for (const id of ['start', 'saves', 'manual']) $(id).hidden = true;
   $('imName').textContent = o.name || 'a saved game'; $('imInfo').textContent = snapInfo(o); $('import').hidden = false;
 }
-$('imYes').addEventListener('click', () => { const o = { ...importSnap }; delete o.name; restoreSnap(o); });
+$('imYes').addEventListener('click', () => { const o = { ...importSnap }; delete o.name; try { if (importCloud) localStorage.setItem('sr-cloud', importCloud); else localStorage.removeItem('sr-cloud'); } catch (e) {} restoreSnap(o); });
 $('imNo').addEventListener('click', () => { $('import').hidden = true; $('start').hidden = false; history.replaceState(null, '', location.pathname); });
 async function checkLink() { const m = location.hash.match(/^#g=([zj][A-Za-z0-9_-]+)$/); if (!m) return false; try { offerImport(await unpackSave(m[1])); return true; } catch (e) { history.replaceState(null, '', location.pathname); return false; } }
 
@@ -3258,6 +3265,55 @@ async function openLegacy() {
 }
 $('legacyBtn').addEventListener('click', () => { audioInit(); openLegacy(); });
 $('lgBack').addEventListener('click', () => { $('legacy').hidden = true; $('start').hidden = false; });
+/* =================== ☁️ cloud save (Joe and Nico, 19 Dec): progress kept online under a short code, so it survives any browser =================== */
+// Uses the free Firebase database the original 2D game already has (Firestore, collection 'saves', one document per code), over its REST API.
+// The code is 8 letters/numbers (about 10^12 combinations); anyone with the code can load that save. Only game data is stored.
+const CLOUD = { project: 'blackhole-ee3dd', key: 'AIzaSyCY7_5I2M5HdFjdyTV142DvxNqq3LysgJo' };
+const CLOUD_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const cloudURL = code => `https://firestore.googleapis.com/v1/projects/${CLOUD.project}/databases/(default)/documents/saves/${code}?key=${CLOUD.key}`;
+const fmtCode = c => c.slice(0, 4) + '-' + c.slice(4);
+const cleanCode = t => (t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+let cloudCode = null; try { cloudCode = localStorage.getItem('sr-cloud'); } catch (e) {}
+let cloudState = '', cloudT = null;
+async function cloudPush() {
+  if (!cloudCode) return false;
+  cloudState = 'Saving…'; renderCloud();
+  try {
+    const body = { fields: { data: { stringValue: await packSave({ ...snapNow(), name: UP.skin.name || 'My game' }) }, updated: { timestampValue: new Date().toISOString() } } };
+    const r = await fetch(cloudURL(cloudCode), { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw r.status;
+    cloudState = `Saved to the cloud ✓ ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`; renderCloud(); return true;
+  } catch (e) { cloudState = 'Couldn’t reach the cloud. It will try again next time.'; renderCloud(); return false; }
+}
+// saves to the cloud a few seconds after anything changes (wins, upgrades, skins, items)
+function cloudSoon() { if (!cloudCode) return; clearTimeout(cloudT); cloudT = setTimeout(cloudPush, 4000); }
+async function cloudPull(code) {
+  const r = await fetch(cloudURL(code)); if (r.status === 404) throw 'none'; if (!r.ok) throw r.status;
+  const j = await r.json(); return unpackSave(j.fields.data.stringValue);
+}
+function renderCloud() {
+  const el = $('clBox'); if (!el) return;
+  el.innerHTML = cloudCode
+    ? `<div class="clcode">${fmtCode(cloudCode)}</div><p class="hint">This is your cloud code. <b>Write it down!</b> Your game saves to the cloud by itself. On another device, tap “I have a code” and type it in.</p>
+       <div class="row"><button class="chip on" id="clNow">☁️ Save now</button></div><p class="hint">${cloudState}</p>`
+    : `<p class="hint">Keep your game safe online. Then you can get it back on any tablet or computer, even if this browser forgets it.</p>
+       <div class="row"><button class="btn" id="clMake">☁️ MAKE MY CLOUD SAVE</button></div><p class="hint">${cloudState}</p>`;
+}
+$('saves').addEventListener('click', async e => {
+  const id = e.target.id;
+  if (id === 'clMake') {
+    let c = ''; const rnd = crypto.getRandomValues(new Uint32Array(8)); for (const v of rnd) c += CLOUD_ABC[v % CLOUD_ABC.length];
+    cloudCode = c; try { localStorage.setItem('sr-cloud', c); } catch (err) {}
+    if (!(await cloudPush())) { cloudCode = null; try { localStorage.removeItem('sr-cloud'); } catch (err) {} cloudState = 'Couldn’t reach the cloud right now. Try again in a minute.'; renderCloud(); }
+  } else if (id === 'clNow') cloudPush();
+  else if (id === 'clLoad') {
+    const code = cleanCode($('clIn').value); if (code.length !== 8) { cloudState = 'A cloud code has 8 letters and numbers, like ABCD-2345.'; renderCloud(); return; }
+    cloudState = 'Looking for that save…'; renderCloud();
+    try { const o = await cloudPull(code); offerImport(o, code); }
+    catch (err) { cloudState = err === 'none' ? 'No cloud save has that code. Check the letters.' : 'Couldn’t reach the cloud right now. Try again in a minute.'; renderCloud(); }
+  }
+});
+
 /* =================== How to Play manual (Nico, 17 Dec): pops up the first time, and from the start screen =================== */
 function openManual() { $('start').hidden = true; $('manual').hidden = false; $('manual').scrollTop = 0; }
 $('manualBtn').addEventListener('click', () => { audioInit(); openManual(); });
